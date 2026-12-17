@@ -1,0 +1,6 @@
+﻿data/raw/
+data/processed/*
+!data/processed/defect_log.csv
+.venv/
+__pycache__/
+*.log
