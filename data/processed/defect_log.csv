@@ -18,3 +18,14 @@ ProfitMargins,4282,71,1.66
 Country,4282,71,1.66
 OperatingMargins,4282,71,1.66
 Ticker,4282,0,0.0
+
+---
+## Question 5 (Healthcare Sector) - 2026-12-22
+- **Scope**: Filtered 885 Healthcare companies out of 4,282 NASDAQ companies (3,397 excluded); OM-ROA pairs: 832 (53 excluded due to missing ROA).
+- **Key Metrics**: Operating Margin mean = -71.5512, median = 0.0000, std = 660.9876, min = -13416.9340, max = 962.5901; Positive OM (>0): 165 (18.6%), Negative/zero OM (<=0): 720 (81.4%).
+- **Correlation & Regression**: Spearman r = 0.4600 (p = 0.0000); OLS polyfit ROA = 0.000039 * OM - 0.321299 (flattened by extreme outliers).
+- **Missingness**: ShortName 2/885 (0.23%), ROA 53/885 (5.99%), Beta 93/885 (10.51%), MarketCap 6/885 (0.68%).
+- **Tooling / Workflow Defects**:
+  - Claude Code auto-mode blocked/stalled inline Python execution (Stage 2 classifier error); resolved by running script directly in PowerShell.
+  - Local folder named question 5 vs repo convention question_5; mirrored artifacts into question_5/output/.
+- **Artifacts**: question_5/question5_healthcare_analysis.py, question_5/output/question5_healthcare_results.csv, question_5/output/question5_healthcare_summary.csv, question_5/output/question5_healthcare_quintile_roa.csv, and 5 charts.
