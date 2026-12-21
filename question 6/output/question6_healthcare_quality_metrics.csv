@@ -1,0 +1,14 @@
+﻿metric,value
+total_healthcare_companies,880
+healthcare_tickers_in_source,885
+excluded_non_healthcare,0
+profitable_count,148
+unprofitable_count,732
+profitable_pct,16.818181818181817
+net_profitable_pct,
+avg_operating_income,16019719.982954545
+median_operating_income,-26226257.5
+avg_net_income,-13997505.892045455
+avg_operating_margin,-66.40938024557335
+avg_net_margin,-70.19606191028353
+eps_available,False
