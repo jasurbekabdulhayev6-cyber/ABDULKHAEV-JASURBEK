@@ -29,7 +29,15 @@ if c_m:
     hc[c_m] = pd.to_numeric(hc[c_m], errors="coerce")
     hc = hc.sort_values(c_m, ascending=False)
 
-hc = hc.dropna(subset=[c_t]).drop_duplicates(subset=[c_t]).head(100)
+common_path = ROOT / "data" / "raw" / "nasdaq_common_tickers.csv"
+if common_path.exists():
+    ct = pd.read_csv(common_path)
+    ct_cols = {c.lower().strip(): c for c in ct.columns}
+    ct_t = next((ct_cols[k] for k in ["ticker", "symbol"] if k in ct_cols), ct.columns[0])
+    valid_tickers = set(ct[ct_t].dropna().astype(str).str.strip().str.upper())
+    hc[c_t] = hc[c_t].astype(str).str.strip().str.upper()
+    hc = hc[hc[c_t].isin(valid_tickers)].copy()
+hc = hc.dropna(subset=[c_t]).drop_duplicates(subset=[c_t])
 print(f"Tanlangan Health Care kompaniyalari: {len(hc)}")
 
 rows = []

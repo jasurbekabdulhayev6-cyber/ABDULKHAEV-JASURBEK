@@ -222,7 +222,7 @@ md = [
     f"- **1%-trimmed `{main_col}`:** mean = {trim_main.mean():.5f}, median = {trim_main.median():.5f}",
     f"- **Raw `e_abs_actual`:** mean = {raw_abs.mean():.5f}, median = {raw_abs.median():.5f}",
     f"- **1%-trimmed `e_abs_actual`:** mean = {trim_abs.mean():.5f}, median = {trim_abs.median():.5f}",
-    "- Alpha Vantage free tier (25 requests/day) limits revision histories to the largest 100 Health Care firms (large-firm bias).",
+    "- Alpha Vantage free tier (25 requests/day) was expanded to the full Health Care common stock universe (yfinance earnings-dates coverage and missing-price exclusions still apply).",
 ]
 (OUT_DIR / "summary.md").write_text("\n".join(md), encoding="utf-8")
 print("TAYYOR! Natijalar saqlandi:", OUT_DIR)

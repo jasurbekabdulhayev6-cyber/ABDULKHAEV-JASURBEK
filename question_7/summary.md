@@ -16,13 +16,13 @@ In which Health Care industry were analysts' EPS estimates most wrong? How were 
 
 ## 4. Data & Cleaning
 - Source file: `question_7\data\eps_errors.csv`
-- Valid observations (excluding `Unknown` industry): **2197**
+- Valid observations (excluding `Unknown` industry): **15003**
 - Main metric used: `e_price_scaled`
 
 ## 5. Results
-- **Highest median error industry:** Medical Care Facilities (-0.00020)
-- **Lowest median error industry:** Drug Manufacturers - Specialty & Generic (-0.00188)
-- **Optimistic share ($Est > Actual$):** 34.6% (761/2197), binomial test vs 50%: **p = 0.0000**
+- **Highest median error industry:** Pharmaceutical Retailers (0.00426)
+- **Lowest median error industry:** Healthcare Plans (-0.00224)
+- **Optimistic share ($Est > Actual$):** 40.6% (6089/15003), binomial test vs 50%: **p = 0.0000**
 - **Consensus path:** Revision columns (`est_90d`, `est_60d`, `est_30d`, `est_7d`) were not found in the input CSV; consensus path plot skipped.
 - Outputs: `figures/q7_error_boxplot_by_industry.png`, `data/q7_industry_summary.csv`, `data/q7_errors_calculated.csv`.
 
@@ -30,8 +30,8 @@ In which Health Care industry were analysts' EPS estimates most wrong? How were 
 - Under Easterwood & Nutt (1999), a share of positive errors above 50% indicates optimism (analysts overestimate earnings).
 
 ## 7. Sensitivity & Limitations
-- **Raw `e_price_scaled`:** mean = 0.00187, median = -0.00055
-- **1%-trimmed `e_price_scaled`:** mean = -0.00070, median = -0.00055
-- **Raw `e_abs_actual`:** mean = -0.19093, median = -0.05405
-- **1%-trimmed `e_abs_actual`:** mean = -0.09377, median = -0.05405
-- Alpha Vantage free tier (25 requests/day) limits revision histories to the largest 100 Health Care firms (large-firm bias).
+- **Raw `e_price_scaled`:** mean = -0.13080, median = -0.00077
+- **1%-trimmed `e_price_scaled`:** mean = -0.00089, median = -0.00077
+- **Raw `e_abs_actual`:** mean = -0.46212, median = -0.04110
+- **1%-trimmed `e_abs_actual`:** mean = -0.18361, median = -0.04104
+- Alpha Vantage free tier (25 requests/day) was expanded to the full Health Care common stock universe (yfinance earnings-dates coverage and missing-price exclusions still apply).
