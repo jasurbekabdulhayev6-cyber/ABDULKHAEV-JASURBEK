@@ -1,0 +1,31 @@
+﻿ticker,sector,cap_start,cap_end,rank_end,abs_rank_move,status
+AAPL,Technology,,4761905528832.0,1.0,,Top-30 End
+GOOGL,Communication Services,,3228035448832.0,2.0,,Top-30 End
+GOOG,Communication Services,,3183162425344.0,3.0,,Top-30 End
+MSFT,Technology,,3135933251584.0,4.0,,Top-30 End
+NVDA,Technology,,2861280002048.0,5.0,,Top-30 End
+AMZN,Consumer Cyclical,,2712691802112.0,6.0,,Top-30 End
+SPCX,Industrials,,2026973822976.0,7.0,,Top-30 End
+ANT,Technology,,1727237586944.0,8.0,,Top-30 End
+META,Communication Services,,1681290821632.0,9.0,,Top-30 End
+AVGO,Technology,,1670531907584.0,10.0,,Top-30 End
+TSLA,Consumer Cyclical,,1447420887040.0,11.0,,Top-30 End
+WMT,Consumer Defensive,,953067044864.0,12.0,,Top-30 End
+MU,Technology,,843551277056.0,13.0,,Top-30 End
+SKHY,Technology,,828296527872.0,14.0,,Top-30 End
+AMD,Technology,,688159719424.0,15.0,,Top-30 End
+ASML,Technology,,490247487488.0,16.0,,Top-30 End
+CSCO,Technology,,466943574016.0,17.0,,Top-30 End
+COST,Consumer Defensive,,449042284544.0,18.0,,Top-30 End
+PLTR,Technology,,428794216448.0,19.0,,Top-30 End
+PANW,Technology,,360944467968.0,20.0,,Top-30 End
+INTC,Technology,,272765796352.0,21.0,,Top-30 End
+AMGN,Healthcare,,251026194432.0,22.0,,Top-30 End
+NFLX,Communication Services,,240507518976.0,23.0,,Top-30 End
+CRWD,Technology,,238840741888.0,24.0,,Top-30 End
+TXN,Technology,,236703072256.0,25.0,,Top-30 End
+AMAT,Technology,,228369317888.0,26.0,,Top-30 End
+LIN,Basic Materials,,223977799680.0,27.0,,Top-30 End
+SHOP,Technology,,216804687872.0,28.0,,Top-30 End
+LRCX,Technology,,213945516032.0,29.0,,Top-30 End
+GILD,Healthcare,,191545475072.0,30.0,,Top-30 End

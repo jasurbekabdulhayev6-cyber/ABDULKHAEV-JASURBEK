@@ -1,26 +1,22 @@
-# Question 3 (Common 3) — 7-Step Analysis: Do Sectors Move Together?
+# Question 3 (Common 3) — 7-Step Analysis (NASDAQ Common Stocks)
 
 ## 1. Question
-How strongly do sectors co-move on average, and does correlation truly increase on sharp market days after adjusting for volatility?
+Do NASDAQ sectors move together, and does sharp-day correlation remain elevated after volatility adjustment?
 
 ## 2. Prior Research
-- **Forbes, K. J., & Rigobon, R. (2002).** *No contagion, only interdependence.* Journal of Finance, 57(5), 2223–2261.
-- Demonstrates that raw correlations rise mechanically during high-volatility episodes.
+- Forbes, K. J., & Rigobon, R. (2002). *No contagion, only interdependence.* Journal of Finance.
 
 ## 3. Definitions, Calculation Method & Formulas
-- Sharp days: top 10% of $|R_{m,t}|$ using Nasdaq Composite (`^IXIC`).
-- Volatility-adjusted correlation: $ho^* = ho / \sqrt{1 + \delta(1-ho^2)}$, where $\delta = 	ext{Var}(R_m|	ext{sharp})/	ext{Var}(R_m|	ext{calm}) - 1$.
+- Forbes-Rigobon adjustment: $\rho^* = \rho / \sqrt{1 + \delta(1-\rho^2)}$ on NASDAQ sector return series.
 
 ## 4. Data & Cleaning
-- Daily aligned returns: **750** trading days across 11 sector ETFs + `^IXIC`.
+- Computed from NASDAQ common-stock sector panels (no ETF proxies).
 
 ## 5. Results
-- **Calm-day avg pairwise corr:** 0.2965
-- **Sharp-day raw avg corr:** 0.6481
-- **Forbes-Rigobon adjusted sharp-day corr:** 0.2189
+- **Calm-day avg corr:** 0.1368 | **Sharp raw:** 0.6188 | **Forbes-Rigobon adj:** 0.1841
 
 ## 6. Comparison with Prior Research
-- Comparing raw vs. adjusted correlations tests whether sharp-day spikes reflect true contagion or simply higher market variance.
+- Tests mechanical volatility inflation vs. genuine co-movement on NASDAQ stocks.
 
 ## 7. Sensitivity & Limitations
-- Uses 11 liquid Sector ETF proxies and a fixed 60-day rolling window.
+- Equal/cap-weighted sector composites depend on constituent coverage.
