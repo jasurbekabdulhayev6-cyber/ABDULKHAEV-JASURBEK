@@ -25,8 +25,10 @@ How persistent are NASDAQ market-cap rankings, which sectors supply Top-30 newco
 ## Formulas & Persistence Metric (Chan et al., 2003 adaptation)
 - Market-cap rank: $R_{i,t} = \mathrm{rank}(-\mathrm{MarketCap}_{i,t})$
 - Rank shift: $\Delta R_i = R_{i,\mathrm{end}} - R_{i,\mathrm{start}}$, absolute mobility: $|\Delta R_i|$
-- Random baseline: $\overline{|\Delta R|}_{\mathrm{perm}} = \frac{1}{N}\sum_{i=1}^N \left|R_{i,\mathrm{start}} - \pi(R_{i,\mathrm{end}})\right|$
-- Top-30 turnover: $\mathrm{Turnover}_{30} = \frac{|\mathrm{Top30}_{\mathrm{end}} \setminus \mathrm{Top30}_{\mathrm{start}}|}{30}$
+- Random baseline:
+  $$\overline{|\Delta R|}_{\mathrm{perm}} = \frac{1}{N}\sum_{i=1}^{N} \left|R_{i,\mathrm{start}} - \pi(R_{i,\mathrm{end}})\right|$$
+- Top-30 turnover:
+  $$\mathrm{Turnover}_{30} = \frac{|\mathrm{Top30}_{\mathrm{end}} \setminus \mathrm{Top30}_{\mathrm{start}}|}{30}$$
 
 ## Top-30 Company-Level Comparison (~Dec 2023 vs. Dec 2026)
 - **Survivors (in both Top-30):** 24

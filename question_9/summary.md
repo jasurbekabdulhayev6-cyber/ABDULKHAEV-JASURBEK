@@ -12,7 +12,7 @@ What happened to NASDAQ Health Care common-stock companies with Price-to-Book Ra
   $$\text{PBR} = \frac{\text{Price}}{\text{Equity}/\text{Shares}}$$
 - **Return on Equity:**
   $$\text{ROE} = \frac{\text{NetIncome}}{\text{Equity}}$$
-- **Cohort & recovery rule:** Initial cohort satisfies $0 < \text{PBR}_{start} < 1$; *recovered* means ending $\text{PBR}_{end} \ge 1$, *stayed low* means ending $\text{PBR}_{end} < 1$, and *disappeared* covers delisted or missing ending prices.
+- **Cohort & recovery rule:** Initial cohort satisfies $`0 < \mathrm{PBR}_{\mathrm{start}} < 1`$; *recovered* means ending $`\mathrm{PBR}_{\mathrm{end}} \ge 1`$, *stayed low* means ending $`\mathrm{PBR}_{\mathrm{end}} < 1`$, and *disappeared* covers delisted or missing ending prices.
 
 ## 4. Data & Cleaning
 - Universe: NASDAQ Health Care common stocks (excluding `Unknown` industry; industries with fewer than 5 firms merged into `Other Health Care`).
