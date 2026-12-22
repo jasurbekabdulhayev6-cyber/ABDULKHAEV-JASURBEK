@@ -10,8 +10,11 @@ In which Health Care industry were analysts' EPS estimates most wrong? How were 
 ## 3. Definitions, Calculation Method & Formulas
 - **Course guide formula (unstable when Actual EPS is near zero):**
   $$e_{i,q} = \frac{Est_{i,q} - Actual_{i,q}}{|Actual_{i,q}|}$$
-- **Main price-scaled formula:**
-  $$e^{P}_{i,q} = \frac{Est_{i,q} - Actual_{i,q}}{P_{i,t^*-11}}$$
+- Main price-scaled formula:
+
+$$
+e^{P}_{i,q} = \frac{\mathrm{Est}_{i,q} - \mathrm{Actual}_{i,q}}{P_{i,t^*-11}}
+$$
 - **Optimism / Lean test:** Share of positive errors ($`Est > Actual`$) tested against 50% using a two-sided binomial test.
 
 ## 4. Data & Cleaning
