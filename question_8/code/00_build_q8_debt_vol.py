@@ -41,7 +41,7 @@ if c_m:
     hc = hc.sort_values(c_m, ascending=False)
 
 # Eng yirik 150 ta Health Care oddiy aksiyasi (butun sektor uchun 'head(150)' ni olib tashlash mumkin)
-hc = hc.drop_duplicates(subset=[c_t]).head(150)
+hc = hc.drop_duplicates(subset=[c_t])
 print(f"Tanlangan Health Care oddiy aksiyalari: {len(hc)}")
 
 # 2. annual_financials ichida liabilities/equity bo'lsa, oldindan olish
