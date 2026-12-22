@@ -174,21 +174,6 @@ $$
 - **Company-level chart:** `figures/q1_top30_company_rank_comparison.png`
 - **Company-level table:** `data/q1_top30_company_comparison.csv`
 
-#### Newcomers and Dropouts Analysis (Top-30 Structural Turnover)
-
-Beyond overall rank correlation, the core economic insight of Common 1 (Q1) lies in separating **incumbent retention** from **boundary turnover** between ~Dec 2023 and Dec 2026:
-
-- **Survivors (24 firms):** Firms present in both the initial and terminal Top-30 sets ($S_{\text{start}} \cap S_{\text{end}}$), capturing mega-cap incumbency.
-- **Newcomers (6 firms):** Firms entering the Top-30 ($S_{\text{end}} \setminus S_{\text{start}}$), reflecting capital inflows, relative outperformance, or index-weight expansion.
-- **Dropouts (6 firms):** Firms exiting the Top-30 ($S_{\text{start}} \setminus S_{\text{end}}$), reflecting relative stagnation, competitive displacement, or delisting/status changes.
-
-$$
-\mathrm{Turnover}_{30} = \frac{|S_{\text{end}} \setminus S_{\text{start}}|}{30} = \frac{6}{30} = 20\%, \qquad
-\mathrm{Churn}_{30} = \frac{|S_{\text{end}} \setminus S_{\text{start}}| + |S_{\text{start}} \setminus S_{\text{end}}|}{60} = 20\%
-$$
-
-**Interpretation:** Six entrants and six exits represent a **20%** boundary turnover rate, yet the observed mean absolute rank move (**14.18**) remains far below the 1,000-shuffle permutation baseline (**33.05**, empirical $p = 0.0000$). Crucially, dropouts must be distinguished from delisted firms so that survivorship filtering does not understate true market mobility.
-
 #### 6. Comparison with Prior Research and Baseline
 Consistent with Chan et al. (2003), leadership is far from random: 24 of 30 firms remain in the Top-30, and observed mean absolute rank mobility (14.18) is less than half of the 1,000-shuffle baseline (33.05, empirical p = 0.0000). The stronger persistence relative to broad multi-decade samples reflects the shorter 3-year window and mega-cap concentration.
 
