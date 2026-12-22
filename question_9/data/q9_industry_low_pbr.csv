@@ -1,0 +1,12 @@
+﻿industry_grp,n_valid,n_low_pbr,low_pbr_share
+Pharmaceutical Retailers,4,0,0.0
+Other Health Care,3,0,0.0
+Medical Instruments & Supplies,32,1,0.03125
+Medical Care Facilities,20,1,0.05
+Health Information Services,30,2,0.06666666666666667
+Medical Devices,95,8,0.08421052631578947
+Biotechnology,474,43,0.09071729957805907
+Drug Manufacturers - General,8,1,0.125
+Drug Manufacturers - Specialty & Generic,54,10,0.18518518518518517
+Diagnostics & Research,26,6,0.23076923076923078
+Medical Distribution,6,2,0.3333333333333333
