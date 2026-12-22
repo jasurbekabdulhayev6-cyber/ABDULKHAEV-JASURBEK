@@ -1,0 +1,23 @@
+month,sector,ret_m,cum_ret,month_idx
+t_start,Utilities,0.0,0.0,0
+t_start,Communication Services,0.0,0.0,0
+t_start,Basic Materials,0.0,0.0,0
+t_start,Financial Services,0.0,0.0,0
+t_start,Energy,0.0,0.0,0
+t_start,Technology,0.0,0.0,0
+t_start,Consumer Cyclical,0.0,0.0,0
+t_start,Consumer Defensive,0.0,0.0,0
+t_start,Healthcare,0.0,0.0,0
+t_start,Industrials,0.0,0.0,0
+t_start,Real Estate,0.0,0.0,0
+t_end,Utilities,0.5531688421770832,0.5531688421770832,1
+t_end,Communication Services,0.2750688571008523,0.2750688571008523,1
+t_end,Basic Materials,0.0963482487325582,0.0963482487325582,1
+t_end,Financial Services,-0.11779600597714654,-0.11779600597714654,1
+t_end,Energy,-0.4452218269906835,-0.4452218269906835,1
+t_end,Technology,-0.5256390942912225,-0.5256390942912225,1
+t_end,Consumer Cyclical,-0.8295071043856496,-0.8295071043856496,1
+t_end,Consumer Defensive,-0.9788603657783831,-0.9788603657783831,1
+t_end,Healthcare,-0.9977295316157606,-0.9977295316157606,1
+t_end,Industrials,-0.9994851548916082,-0.9994851548916082,1
+t_end,Real Estate,-0.9999980323241396,-0.9999980323241396,1
