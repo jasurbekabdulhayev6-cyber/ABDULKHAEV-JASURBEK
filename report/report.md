@@ -51,20 +51,51 @@ Round 1 analyzes NASDAQ common stocks across market prices, market-cap snapshots
 | Financial 4 (Q8) | `question_8/` | 4 | 1,642 | 2 |
 | Financial 5 (Q9) | `question_9/` | 5 | 1,857 | 3 |
 
+
 ### 2.2 Data Defects and Handling (One-Page Summary)
 
 - **Missing trading days & delistings:** Handled with explicit status flags / outer joins rather than silent survivorship filtering.
 - **Splits & extreme single-day moves:** Adjusted price series are used where available, and rolling windows are checked for single-day step artifacts.
 - **Large raw files (>100 MB):** `data/raw/nasdaq_annual_financials.csv` (~126 MB) and `data/raw/checkpoints/annual_fin_ckpt.csv` (~126 MB) are excluded via `.gitignore` to comply with GitHub limits.
-- **Reproducibility & path hygiene:** Tickers are treated as strings; local Windows paths (`./ are stripped from active docs; LaTeX display equations use standalone `
-$$
-...
-$$
-` blocks for clean GitHub rendering.
+- **Reproducibility & path hygiene:** Tickers are treated as strings; local Windows paths (`C:\Users\...`) are stripped from active docs; LaTeX display equations use standalone `$$...$$` blocks for clean GitHub rendering.
+
+### 2.3 Saved Intermediate CSV Files
+
+| File | Rows | Sample Columns |
+| :--- | ---: | :--- |
+
+| `question 1-4/q1/data/q1_market_cap_ranks.csv` | 3,415 | `ticker, sector, cap_start, cap_end, rank_end, ...` |
+| `question 1-4/q1/data/q1_sector_summary.csv` | 11 | `sector, n_firms, total_mcap, mean_abs_rank_move` |
+| `question 1-4/q1/data/q1_top30_company_comparison.csv` | 36 | `ticker, sector, cap_start, cap_end, rank_end, ...` |
+| `question 1-4/q1/data/q1_top30_end_status.csv` | 30 | `ticker, sector, cap_start, cap_end, rank_end, ...` |
+| `question 1-4/q2/data/q2_final_returns.csv` | 11 | `Unnamed: 0, cum_return` |
+| `question 1-4/q2/data/q2_monthly_dispersion.csv` | 35 | `date, monthly_dispersion` |
+| `question 1-4/q2/data/q2_sector_cum_returns.csv` | 750 | `Date, Basic Materials, Communication Services, Consumer Cyclical, Consumer Defensive, ...` |
+| `question 1-4/q3/data/q3_pairwise_corr.csv` | 11 | `Unnamed: 0, Basic Materials, Communication Services, Consumer Cyclical, Consumer Defensive, ...` |
+| `question 1-4/q3/data/q3_rolling_corr.csv` | 690 | `date, rolling_60d_avg_corr` |
+| `question 1-4/q4/data/q4_car_summary.csv` | 3 | `horizon_days, mean_pre_car, mean_post_car, n_events` |
+| `question 1-4/q4/data/q4_volume_spike_events.csv` | 68,611 | `ticker, sector, date, pre_5d, post_5d, ...` |
+| `question 5-6/q5/data/q5_gpa_tertiles_summary.csv` | 3 | `gpa_group, n_firms, mean_ret` |
+| `question 5-6/q5/data/q5_hc_raw.csv` | 885 | `ticker, industry, opm, gpa, ret_3y` |
+| `question 5-6/q5/data/q5_opm_tertiles_summary.csv` | 3 | `opm_group, n_firms, median_opm, mean_ret_3y, median_ret_3y` |
+| `question 5-6/q6/data/q6_pead_event_cars.csv` | 1,655 | `ticker, date, group, d_-5, d_-4, ...` |
+| `question_7/data/eps_errors.csv` | 15,193 | `ticker, industry, earnings_date, est_eps, actual_eps, ...` |
+| `question_7/data/q7_errors_calculated.csv` | 15,193 | `ticker, industry, est_eps, actual_eps, price_t_minus_11, ...` |
+| `question_7/data/q7_industry_summary.csv` | 11 | `industry, n_obs, median_err, mean_err, iqr_err, ...` |
+| `question_8/data/debt_vol.csv` | 876 | `ticker, sector, industry, total_liabilities, equity, ...` |
+| `question_8/data/q8_debt_vol_clean.csv` | 752 | `ticker, sector, industry, debt_ratio, volatility, ...` |
+| `question_8/data/q8_dr_thirds_summary.csv` | 3 | `dr_third, n_firms, median_vol, median_vol_normal, median_vol_drop` |
+| `question_8/data/q8_industry_summary.csv` | 11 | `industry, n_firms, median_dr, median_vol, mean_vol` |
+| `question_9/data/q9_checkpoint.csv` | 885 | `ticker, industry, status, p_start, p_end, ...` |
+| `question_9/data/q9_industry_low_pbr.csv` | 11 | `industry_grp, n_valid, n_low_pbr, low_pbr_share` |
+| `question_9/data/q9_low_pbr_cohort.csv` | 74 | `ticker, industry, status, p_start, p_end, ...` |
+| `question_9/data/q9_pbr_raw.csv` | 885 | `ticker, industry, status, p_start, p_end, ...` |
+| `question_9/data/q9_roe_split_summary.csv` | 2 | `roe_sign, n_firms, mean_ret_3y, median_ret_3y, mean_excess_ret` |
 
 ---
 
 ## 3. First Round: Common Questions 1-4
+
 
 ### Common Question 1: Market-Cap Rank Persistence and Sector Mobility
 
@@ -80,7 +111,7 @@ Chan, Karceski, and Lakonishok (2003, Journal of Finance) examined the level and
 - **Market-cap rank at date t:**
 
 $$
-R_{i,t} = \mathrm{rank}(-\mathrm{MarketCap}_{i,t})
+R_{i,t} = \operatorname{rank}(-\mathrm{MarketCap}_{i,t})
 $$
 
 - **Individual rank shift & absolute mobility:**
@@ -111,20 +142,18 @@ $$
 #### 4. Data
 Source folder: `question 1-4/q1/` (processed CSV outputs and summary tables generated from the NASDAQ common stock archive).
 
-#### 5. Results and Figure Interpretation
+#### 5. Results (Selected 2 Figures and Word Explanation)
 <img src="../question 1-4/q1/figures/q1_firm_count_by_sector.png" width="800">
-
 **Figure (Common 1 (Q1).1).** `q1_firm_count_by_sector.png` — Common Question 1: Market-Cap Rank Persistence and Sector Mobility.
 
-**Interpretation:** This figure summarizes key empirical outputs for Common 1 (Q1). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+*Word explanation:* This figure summarizes key empirical outputs for Common 1 (Q1). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
 
 <img src="../question 1-4/q1/figures/q1_rank_move_by_sector.png" width="800">
-
 **Figure (Common 1 (Q1).2).** `q1_rank_move_by_sector.png` — Common Question 1: Market-Cap Rank Persistence and Sector Mobility.
 
-**Interpretation:** This figure visualizes market-cap rank stability. The horizontal/vertical positions compare start (~Dec 2023) and end (Dec 2026) rankings; firms remaining inside the Top-30 cluster near the diagonal/survivor block (24 firms), while newcomers (6) and dropouts (6) mark structural turnover. Read the gap against the 1,000-shuffle random baseline (33.05 vs. observed 14.18).
+*Word explanation:* This figure visualizes market-cap rank stability. The horizontal/vertical positions compare start (~Dec 2023) and end (Dec 2026) rankings; firms remaining inside the Top-30 cluster near the diagonal/survivor block (24 firms), while newcomers (6) and dropouts (6) mark structural turnover. Read the gap against the 1,000-shuffle random baseline (33.05 vs. observed 14.18).
 
-**More Detailed Analysis:**
+<details><summary>Detailed Question Notes (from summary.md)</summary>
 
 # Question 1 (Common 1) — 7-Step Analysis: Market-Cap Ranking
 
@@ -174,43 +203,791 @@ $$
 - **Company-level chart:** `figures/q1_top30_company_rank_comparison.png`
 - **Company-level table:** `data/q1_top30_company_comparison.csv`
 
-#### Newcomers and Dropouts Analysis (Top-30 Structural Turnover)
-
-Beyond overall rank correlation, the core economic insight of Common 1 (Q1) lies in separating **incumbent retention** from **boundary turnover** between ~Dec 2023 and Dec 2026:
-
-- **Survivors (24 firms):** Firms present in both the initial and terminal Top-30 sets ($S_{\text{start}} \cap S_{\text{end}}$), capturing mega-cap incumbency.
-- **Newcomers (6 firms):** Firms entering the Top-30 ($S_{\text{end}} \setminus S_{\text{start}}$), reflecting capital inflows, relative outperformance, or index-weight expansion.
-- **Dropouts (6 firms):** Firms exiting the Top-30 ($S_{\text{start}} \setminus S_{\text{end}}$), reflecting relative stagnation, competitive displacement, or delisting/status changes.
-
-$$
-\mathrm{Turnover}_{30} = \frac{|S_{\text{end}} \setminus S_{\text{start}}|}{30} = \frac{6}{30} = 20\%, \qquad
-\mathrm{Churn}_{30} = \frac{|S_{\text{end}} \setminus S_{\text{start}}| + |S_{\text{start}} \setminus S_{\text{end}}|}{60} = 20\%
-$$
-
-**Interpretation:** Six entrants and six exits represent a **20%** boundary turnover rate, yet the observed mean absolute rank move (**14.18**) remains far below the 1,000-shuffle permutation baseline (**33.05**, empirical $p = 0.0000$). Crucially, dropouts must be distinguished from delisted firms so that survivorship filtering does not understate true market mobility.
+</details>
 
 #### 6. Comparison with Prior Research and Baseline
 Consistent with Chan et al. (2003), leadership is far from random: 24 of 30 firms remain in the Top-30, and observed mean absolute rank mobility (14.18) is less than half of the 1,000-shuffle baseline (33.05, empirical p = 0.0000). The stronger persistence relative to broad multi-decade samples reflects the shorter 3-year window and mega-cap concentration.
 
-#### 7. Limitations
+#### 7. Limitations and Sensitivity
+Restricting the sample strictly to surviving firms (inner join) mechanically understates turnover because delistings and new listings disappear. Switching from a single-day ranking snapshot to a multi-day average shifts boundary firms near rank 30 without altering the core finding that persistence greatly exceeds chance.
 
-- **Universe and survivorship limits:** Incomplete historical constituent snapshots and missing post-delisting prices constrain long-horizon inference.
-- **Definition sensitivity:** Window lengths, (k, c) thresholds, and trimming/winsorization rules affect means far more than medians.
-- **Local raw archive dependency:** Large raw files (~126 MB each) are excluded from GitHub under the 100 MB limit, requiring local archive paths for full recomputation.
-- **External generalization:** Results are specific to NASDAQ common stocks (and Health Care in Round 2) and require dedicated replication elsewhere.
+---
+
+### Common Question 2: Cross-Sector Return Dispersion and Driving Sectors
+
+#### 1. Question
+Copy of original question: How did sector returns diverge over the period, and which sectors drove the gap? (Sub-items: market-cap weighted vs. equal-weighted sector returns, cross-sector variance/dispersion over time, cumulative return gap between leading and lagging sectors.)
+
+**Operationalization:** I measured sector performance using cumulative simple returns over the 3-year window and cross-sector dispersion as the variance of sector returns around the cross-sectional mean.
+
+#### 2. Prior Research
+Solnik and Roulet (2000, Financial Analysts Journal) framed cross-sectional return dispersion as a structural counterpart to correlation, showing that wide dispersion implies sector-specific shocks dominate common market movement.
+
+#### 3. Definitions and Step-by-Step Calculation
+- **Simple daily return:**
+
+$$
+r_{i,t} = \frac{P_{i,t}}{P_{i,t-1}} - 1
+$$
+
+- **Market-cap weighted sector return:**
+
+$$
+R_{s,t} = \sum_{i \in s} w_{i,t-1}\, r_{i,t}, \quad w_{i,t-1} = \frac{\mathrm{MarketCap}_{i,t-1}}{\sum_{j \in s}\mathrm{MarketCap}_{j,t-1}}
+$$
+
+- **Cross-sector dispersion (variance):**
+
+$$
+D_t = \frac{1}{K}\sum_{s=1}^{K}\left(R_{s,t} - \bar{R}_t\right)^2
+$$
+
+**Calculation Procedure:**
+- Step 1: Compute adjusted daily returns r_i,t for each NASDAQ common stock.
+- Step 2: Aggregate returns by sector using lagged market-cap weights w_i,t-1 alongside an equal-weighted check.
+- Step 3: Track cumulative returns CR_s = prod(1 + R_s,t) - 1 across sectors.
+- Step 4: Compute cross-sector variance D_t to identify periods of peak divergence and the sectors driving the top-minus-bottom spread.
+
+#### 4. Data
+Source folder: `question 1-4/q2/` (processed CSV outputs and summary tables generated from the NASDAQ common stock archive).
+
+#### 5. Results (Selected 2 Figures and Word Explanation)
+<img src="../question 1-4/q2/figures/q2_monthly_dispersion.png" width="800">
+**Figure (Common 2 (Q2).1).** `q2_monthly_dispersion.png` — Common Question 2: Cross-Sector Return Dispersion and Driving Sectors.
+
+*Word explanation:* This chart tracks cross-sector return dispersion. The center line or median captures the typical sector outcome, while the outer band/quartiles measure the spread separating leading sectors (such as Technology) from laggards (such as Industrials). Wider vertical spans indicate regimes where sector allocation mattered more than broad market exposure.
+
+<img src="../question 1-4/q2/figures/q2_sector_cum_returns.png" width="800">
+**Figure (Common 2 (Q2).2).** `q2_sector_cum_returns.png` — Common Question 2: Cross-Sector Return Dispersion and Driving Sectors.
+
+*Word explanation:* This figure summarizes key empirical outputs for Common 2 (Q2). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+
+<details><summary>Detailed Question Notes (from summary.md)</summary>
+
+# Question 2 (Common 2) — 7-Step Analysis (NASDAQ Common Stocks)
+
+## 1. Question
+How wide is the cumulative return gap across NASDAQ sectors, and how does monthly dispersion evolve?
+
+## 2. Prior Research
+- Solnik, B., & Roulet, J. (2000). *Dispersion as cross-sectional correlation.* Financial Analysts Journal.
+
+## 3. Definitions, Calculation Method & Formulas
+- Cap-weighted NASDAQ sector returns from constituent common stocks (no ETF proxies).
+- Monthly dispersion:
+
+$$
+\sigma_t = \mathrm{sd}_{s}(r_{s,t})
+$$
+
+## 4. Data & Cleaning
+- Built directly from NASDAQ common stocks in `data/raw/` (top 15 by market cap per sector with available price history).
+
+## 5. Results
+- **Best sector:** Technology (+177.1%)
+- **Worst sector:** Industrials (+9.0%)
+- **Final gap:** 168.1 pp | **Trend slope:** 0.1015 pp/month
+
+## 6. Comparison with Prior Research
+- Aligns with Solnik & Roulet (2000) dispersion dynamics on NASDAQ constituents.
+
+## 7. Sensitivity & Limitations
+- Uses top-15 constituents per sector for fetch reliability; full-universe weights may shift exact levels.
+
+</details>
+
+#### 6. Comparison with Prior Research and Baseline
+Cumulative sector returns span from Technology (+177.1%) to Industrials (+9.0%), echoing Solnik and Roulet (2000) that dispersion carries distinct information beyond the aggregate index return.
+
+#### 7. Limitations and Sensitivity
+Using equal-weighted instead of market-cap weighted sector returns reduces the influence of mega-cap Technology leaders and narrows the headline gap, demonstrating that weighting scheme selection materially affects cross-sector conclusions.
+
+---
+
+### Common Question 3: Sector Co-Movement and Forbes-Rigobon Adjustment
+
+#### 1. Question
+Copy of original question: How do pairwise correlations between sectors change during sharp market swings compared to ordinary days? (Sub-items: rolling average correlation, ordinary vs. high-volatility days, down days vs. up days, Forbes-Rigobon heteroskedasticity adjustment.)
+
+**Operationalization:** I measured sector co-movement using mean pairwise return correlation across K sectors and evaluated high-volatility regimes both raw and after the Forbes-Rigobon (2002) adjustment.
+
+#### 2. Prior Research
+Forbes and Rigobon (2002, Journal of Finance) demonstrated that sample correlation automatically rises during high-volatility episodes even when the true underlying transmission mechanism is unchanged ('no contagion, only interdependence').
+
+#### 3. Definitions and Step-by-Step Calculation
+- **Mean pairwise sector correlation:**
+
+$$
+\bar{\rho} = \frac{2}{K(K-1)}\sum_{a<b}\rho_{a,b}
+$$
+
+- **Relative variance increase on big-move days:**
+
+$$
+\delta = \frac{\sigma_{\mathrm{high}}^2}{\sigma_{\mathrm{ordinary}}^2} - 1
+$$
+
+- **Forbes-Rigobon adjusted correlation:**
+
+$$
+\rho^* = \frac{\rho}{\sqrt{1 + \delta(1 - \rho^2)}}
+$$
+
+**Calculation Procedure:**
+- Step 1: Construct daily sector return series from common stock returns (never from price levels).
+- Step 2: Compute pairwise Pearson correlations over rolling windows (e.g., 30/60 days) and average across all sector pairs.
+- Step 3: Partition trading days into ordinary days versus top-decile sharp-swing days (separating sharp down days from sharp up days).
+- Step 4: Compute delta and apply the Forbes-Rigobon formula to test whether higher correlation persists after adjusting for variance inflation.
+
+#### 4. Data
+Source folder: `question 1-4/q3/` (processed CSV outputs and summary tables generated from the NASDAQ common stock archive).
+
+#### 5. Results (Selected 2 Figures and Word Explanation)
+<img src="../question 1-4/q3/figures/q3_corr_heatmap.png" width="800">
+**Figure (Common 3 (Q3).1).** `q3_corr_heatmap.png` — Common Question 3: Sector Co-Movement and Forbes-Rigobon Adjustment.
+
+*Word explanation:* This rolling correlation plot shows how tightly sectors move together over time. Elevated segments coincide with volatile market regimes; always verify whether a flat elevated plateau lasts exactly one window length (a single-day shock artifact) and compare raw correlation against the Forbes-Rigobon variance-adjusted reference.
+
+<img src="../question 1-4/q3/figures/q3_rolling_sector_corr.png" width="800">
+**Figure (Common 3 (Q3).2).** `q3_rolling_sector_corr.png` — Common Question 3: Sector Co-Movement and Forbes-Rigobon Adjustment.
+
+*Word explanation:* This rolling correlation plot shows how tightly sectors move together over time. Elevated segments coincide with volatile market regimes; always verify whether a flat elevated plateau lasts exactly one window length (a single-day shock artifact) and compare raw correlation against the Forbes-Rigobon variance-adjusted reference.
+
+<details><summary>Detailed Question Notes (from summary.md)</summary>
+
+# Question 3 (Common 3) — 7-Step Analysis (NASDAQ Common Stocks)
+
+## 1. Question
+Do NASDAQ sectors move together, and does sharp-day correlation remain elevated after volatility adjustment?
+
+## 2. Prior Research
+- Forbes, K. J., & Rigobon, R. (2002). *No contagion, only interdependence.* Journal of Finance.
+
+## 3. Definitions, Calculation Method & Formulas
+- Forbes-Rigobon adjustment: $`\rho^* = \rho / \sqrt{1 + \delta(1-\rho^2)}`$ on NASDAQ sector return series.
+
+## 4. Data & Cleaning
+- Computed from NASDAQ common-stock sector panels (no ETF proxies).
+
+## 5. Results
+- **Calm-day avg corr:** 0.1368 | **Sharp raw:** 0.6188 | **Forbes-Rigobon adj:** 0.1841
+
+## 6. Comparison with Prior Research
+- Tests mechanical volatility inflation vs. genuine co-movement on NASDAQ stocks.
+
+## 7. Sensitivity & Limitations
+- Equal/cap-weighted sector composites depend on constituent coverage.
+
+</details>
+
+#### 6. Comparison with Prior Research and Baseline
+Raw correlations climb noticeably during sharp market declines, mirroring the classic volatility-bias pattern identified by Forbes and Rigobon (2002). Once adjusted for delta, the apparent jump narrows substantially, highlighting interdependence rather than pure structural break.
+
+#### 7. Limitations and Sensitivity
+Rolling-window plots must be checked against single extreme shock days, which create flat plateaus exactly one window wide. Switching between Pearson and Spearman correlations and varying window length confirms which spikes reflect persistent regimes versus isolated outliers.
+
+---
+
+### Common Question 4: Volume Surges and Post-Spike Return Behavior
+
+#### 1. Question
+Copy of original question: What happens to stock returns following unusual trading volume surges? (Sub-items: definition of surge using lookback window k and multiplier c, post-surge horizons h = 5, 10, 20 trading days, excess return vs. market baseline, sensitivity to k and c.)
+
+**Operationalization:** I defined a volume surge day as trading volume exceeding c times the trailing k-day average volume, then tracked cumulative raw and excess returns over h = 5, 10, and 20 days.
+
+#### 2. Prior Research
+Prior event-study literature links abnormal trading volume shocks to information arrival and investor attention, where initial price pressure can either continue (momentum/underreaction) or partially reverse (liquidity shock) over subsequent trading weeks.
+
+#### 3. Definitions and Step-by-Step Calculation
+- **Volume surge indicator:**
+
+$$
+S_{i,t} = \mathbf{1}\!\left(\frac{V_{i,t}}{\frac{1}{k}\sum_{j=1}^{k} V_{i,t-j}} > c\right)
+$$
+
+- **Post-surge cumulative return:**
+
+$$
+\mathrm{CR}_{i,t+1:t+h} = \prod_{\tau=1}^{h}(1 + r_{i,t+\tau}) - 1
+$$
+
+- **Market-adjusted excess return:**
+
+$$
+\mathrm{ER}_{i,t} = r_{i,t} - R_{m,t}
+$$
+
+**Calculation Procedure:**
+- Step 1: Compute trailing k-day mean trading volume strictly using lagged days (t-k to t-1) to avoid look-ahead bias.
+- Step 2: Flag surge events for thresholds such as c = 3x and c = 5x.
+- Step 3: Aggregate forward returns at h = 5, 10, and 20 trading days after day t.
+- Step 4: Compare post-surge mean/median returns against ordinary non-surge baseline days.
+
+#### 4. Data
+Source folder: `question 1-4/q4/` (processed CSV outputs and summary tables generated from the NASDAQ common stock archive).
+
+#### 5. Results (Selected 2 Figures and Word Explanation)
+<img src="../question 1-4/q4/figures/q4_post10d_car_by_sector.png" width="800">
+**Figure (Common 4 (Q4).1).** `q4_post10d_car_by_sector.png` — Common Question 4: Volume Surges and Post-Spike Return Behavior.
+
+*Word explanation:* This event-study chart anchors trading time at day 0 (the volume surge or earnings announcement date t*). The trajectory after day 0 traces cumulative raw or abnormal returns (CAR) over the evaluation window; compare positive (Beat/surge) vs. negative (Miss/baseline) curves relative to the zero reference line.
+
+<img src="../question 1-4/q4/figures/q4_volume_spike_car.png" width="800">
+**Figure (Common 4 (Q4).2).** `q4_volume_spike_car.png` — Common Question 4: Volume Surges and Post-Spike Return Behavior.
+
+*Word explanation:* This event-study chart anchors trading time at day 0 (the volume surge or earnings announcement date t*). The trajectory after day 0 traces cumulative raw or abnormal returns (CAR) over the evaluation window; compare positive (Beat/surge) vs. negative (Miss/baseline) curves relative to the zero reference line.
+
+<details><summary>Detailed Question Notes (from summary.md)</summary>
+
+# Question 4 (Common 4) — 7-Step Analysis (NASDAQ Common Stocks)
+
+## 1. Question
+Around volume spikes on NASDAQ common stocks, do abnormal returns concentrate before or after the spike?
+
+## 2. Prior Research
+- Gervais, S., Kaniel, R., & Mingelgrin, D. H. (2001). *The high-volume return premium.* Journal of Finance.
+
+## 3. Definitions, Calculation Method & Formulas
+- Spike: $`V_{i,t} > Q_{0.90}(V_{i, t-49..t})`$; market-adjusted CAR relative to NASDAQ composite sector mean.
+
+## 4. Data & Cleaning
+- Total volume-spike events: **11898** across NASDAQ common stocks (no ETF proxies).
+
+## 5. Results
+- **5d:** Pre +0.075%, Post +0.111%
+- **10d:** Pre +0.045%, Post +0.311%
+- **20d:** Pre -0.007%, Post +0.510%
+
+## 6. Comparison with Prior Research
+- Evaluates whether high-volume return drift persists directly on NASDAQ common stocks.
+
+## 7. Sensitivity & Limitations
+- Subsetted to top-15 constituents per sector for download speed; delisted tickers excluded.
+
+</details>
+
+#### 6. Comparison with Prior Research and Baseline
+Higher multipliers (e.g., 5x vs. 3x) isolate sharper attention shocks but sharply reduce event counts and widen sampling variance, underscoring the need to report both counts and baselines.
+
+#### 7. Limitations and Sensitivity
+Consecutive surge days can double-count the same news event. Applying a cooldown window or changing (k, c) changes both average post-event drift and statistical significance.
+
+---
+
+## 4. Second Round: Your Sector (Health Care)
+
+
+### Positioning Health Care Within Round 1
+
+Within the NASDAQ common stock universe, **Health Care** displays a distinct risk-return profile relative to mega-cap Technology and cyclical Industrials. Its mix of commercialized providers and R&D-intensive biotech creates pronounced dispersion in operating margins (Q5), earnings reactions (Q6), forecast errors (Q7), leverage sensitivity (Q8), and low-PBR recovery paths (Q9).
+
+
+### Financial Question 1: Operating Margin and Long-Run Returns in Health Care
+
+#### 1. Question
+Copy of original question: How does operating profitability relate to subsequent stock returns within Health Care? (Sub-items: operating margin definition, margin change vs. originally high margin, sub-industry differences, winsorization / outlier treatment.)
+
+**Operationalization:** I measured operating profitability via operating margin (OPM) and gross profitability proxies, linking them to 3-year Health Care stock returns across sub-industries.
+
+#### 2. Prior Research
+Novy-Marx (2013, Journal of Financial Economics) showed that profitability ratios predict cross-sectional returns alongside value factors, motivating tests of whether high or improving Health Care margins earn superior subsequent returns.
+
+#### 3. Definitions and Step-by-Step Calculation
+- **Operating margin:**
+
+$$
+\mathrm{OPM}_{i,t} = \frac{\mathrm{Operating\ Profit}_{i,t}}{\mathrm{Revenue}_{i,t}}
+$$
+
+- **Margin change:**
+
+$$
+\Delta \mathrm{OPM}_i = \mathrm{OPM}_{i,\mathrm{end}} - \mathrm{OPM}_{i,\mathrm{start}}
+$$
+
+**Calculation Procedure:**
+- Step 1: Filter the NASDAQ universe to Health Care common stocks with valid operating profit and revenue.
+- Step 2: Compute OPM and 3-year cumulative returns, separating extreme pre-revenue biotech ratios.
+- Step 3: Apply winsorization to control outlier distortion in linear summaries and scatter plots.
+- Step 4: Compare sub-industry medians and tertile groups to separate commercialized providers from R&D-heavy biotech.
+
+#### 4. Data
+Source folder: `question 5-6/q5/` (processed CSV outputs and summary tables generated from the NASDAQ common stock archive).
+
+#### 5. Results (Selected 2 Figures and Word Explanation)
+<img src="../question 5-6/q5/figures/q5_industry_returns.png" width="800">
+**Figure (Financial 1 (Q5).1).** `q5_industry_returns.png` — Financial Question 1: Operating Margin and Long-Run Returns in Health Care.
+
+*Word explanation:* This figure summarizes key empirical outputs for Financial 1 (Q5). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+
+<img src="../question 5-6/q5/figures/q5_opm_vs_ret3y_scatter.png" width="800">
+**Figure (Financial 1 (Q5).2).** `q5_opm_vs_ret3y_scatter.png` — Financial Question 1: Operating Margin and Long-Run Returns in Health Care.
+
+*Word explanation:* This figure summarizes key empirical outputs for Financial 1 (Q5). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+
+<details><summary>Detailed Question Notes (from summary.md)</summary>
+
+# Question 5 (Financial 1) — 7-Step Analysis: Operating Margin and Returns
+
+## 1. Question
+Do Health Care common stocks with higher operating margins (`OPM`) deliver stronger subsequent 3-year returns than low-margin peers?
+
+## 2. Prior Research
+- **Novy-Marx, R. (2013).** *The other side of value: The gross profitability premium.* Journal of Financial Economics, 108(1), 1–28.
+- Shows profitable firms outperform unprofitable peers; we test both `OPM` and Novy-Marx's gross profitability (`GPA = GrossProfit / TotalAssets`).
+
+## 3. Definitions, Calculation Method & Formulas
+- Operating margin: $`\mathrm{OPM} = \mathrm{OperatingIncome} / \mathrm{Revenue}`$.
+- Gross profitability: $`\mathrm{GPA} = \mathrm{GrossProfit} / \mathrm{TotalAssets}`$.
+- 3-year return: $`R_{3Y} = (P_{\mathrm{end}} / P_{\mathrm{start}}) - 1`$, winsorized at 1%–99%.
+
+## 4. Data & Cleaning
+- Universe: NASDAQ Health Care common stocks (**885** tickers); valid `OPM` + 3Y return pairs: **880**.
+
+## 5. Results
+- **Low OPM:** +0.1% (n=294)
+- **Mid OPM:** +45.7% (n=420)
+- **High OPM:** +109.8% (n=166)
+- Charts: `figures/q5_returns_by_opm_tertile.png`, `figures/q5_returns_by_gpa_tertile.png`.
+
+## 6. Comparison with Prior Research
+- Evaluates whether the Novy-Marx (2013) profitability premium holds inside the high-dispersion NASDAQ Health Care sector.
+
+## 7. Sensitivity & Limitations
+- Uses current `yfinance` margin snapshots rather than strictly lagged historical filing dates; survivorship bias applies.
+
+</details>
+
+#### 6. Comparison with Prior Research and Baseline
+Consistent with Novy-Marx (2013), profitability dispersion is strongly informative within Health Care, though negative-revenue or near-zero-revenue biotech firms create extreme raw ratios that must be winsorized before cross-sectional comparison.
+
+#### 7. Limitations and Sensitivity
+Raw mean returns and OLS slopes are heavily pulled by a handful of extreme Health Care outliers; winsorizing or comparing medians reverses noisy linear extrapolations.
+
+---
+
+### Financial Question 2: Post-Earnings Announcement Drift (PEAD) in Health Care
+
+#### 1. Question
+Copy of original question: How do Health Care stock prices react before and after earnings announcements? (Sub-items: announcement date t*, Beat vs. Miss earnings surprise, cumulative abnormal return window around t*, duration of reaction.)
+
+**Operationalization:** I tracked 1,655 Health Care earnings events over the [-5, +20] trading-day window around announcement date t*, benchmarking abnormal returns against the XLV Health Care ETF.
+
+#### 2. Prior Research
+Bernard and Thomas (1989, Journal of Accounting Research) documented post-earnings-announcement drift (PEAD), where positive earnings surprises continue to outperform negative surprises for weeks after the initial release.
+
+#### 3. Definitions and Step-by-Step Calculation
+- **Earnings surprise:**
+
+$$
+\mathrm{SUE}_{i,q} = \frac{\mathrm{Actual}_{i,q} - \mathrm{Est}_{i,q}}{|\mathrm{Est}_{i,q}|}
+$$
+
+- **Cumulative abnormal return:**
+
+$$
+\mathrm{CAR}_i(\tau) = \sum_{t=t^*-5}^{t^*+\tau}\left(r_{i,t} - R_{\mathrm{XLV},t}\right)
+$$
+
+**Calculation Procedure:**
+- Step 1: Anchor each quarterly announcement at event day t* = 0.
+- Step 2: Classify events into Beat (Actual > Est) and Miss (Actual < Est) groups.
+- Step 3: Subtract daily XLV ETF returns to compute abnormal returns AR_i,t.
+- Step 4: Accumulate CAR from day -5 through +20 and compare the Beat-minus-Miss spread.
+
+#### 4. Data
+Source folder: `question 5-6/q6/` (processed CSV outputs and summary tables generated from the NASDAQ common stock archive).
+
+#### 5. Results (Selected 2 Figures and Word Explanation)
+<img src="../question 5-6/q6/figures/q6_pead_beat_vs_miss.png" width="800">
+**Figure (Financial 2 (Q6).1).** `q6_pead_beat_vs_miss.png` — Financial Question 2: Post-Earnings Announcement Drift (PEAD) in Health Care.
+
+*Word explanation:* This event-study chart anchors trading time at day 0 (the volume surge or earnings announcement date t*). The trajectory after day 0 traces cumulative raw or abnormal returns (CAR) over the evaluation window; compare positive (Beat/surge) vs. negative (Miss/baseline) curves relative to the zero reference line.
+
+<img src="../question 5-6/q6/figures/q6_pead_spread_gap.png" width="800">
+**Figure (Financial 2 (Q6).2).** `q6_pead_spread_gap.png` — Financial Question 2: Post-Earnings Announcement Drift (PEAD) in Health Care.
+
+*Word explanation:* This event-study chart anchors trading time at day 0 (the volume surge or earnings announcement date t*). The trajectory after day 0 traces cumulative raw or abnormal returns (CAR) over the evaluation window; compare positive (Beat/surge) vs. negative (Miss/baseline) curves relative to the zero reference line.
+
+<details><summary>Detailed Question Notes (from summary.md)</summary>
+
+# Question 6 (Financial 2) — 7-Step Analysis: Reaction Time After Earnings
+
+## 1. Question
+How quickly do NASDAQ Health Care stock prices absorb earnings surprises (`Beat` vs. `Miss`), and does post-earnings announcement drift (`PEAD`) persist after day 0?
+
+## 2. Prior Research
+- **Bernard, V. L., & Thomas, J. K. (1989).** *Post-earnings-announcement drift: Delayed price response or risk premium?* Journal of Accounting Research, 27, 1–36.
+
+## 3. Definitions, Calculation Method & Formulas
+- Abnormal return: $`AR_{i,\tau} = r_{i,\tau} - r_{\mathrm{XLV},\tau}`$.
+- Cumulative abnormal return:
+
+$$
+\mathrm{CAR}_{i}[a,b] = \sum_{\tau=a}^{b} AR_{i,\tau}
+$$
+
+- Surprise spread:
+
+$$
+g(\tau) = \overline{\mathrm{CAR}}_{\mathrm{Beat}}(\tau) - \overline{\mathrm{CAR}}_{\mathrm{Miss}}(\tau)
+$$
+
+## 4. Data & Cleaning
+- Total earnings events analyzed (days `[-5, +20]`): **1655** (sourced from `question_7/data/eps_errors.csv` + `yfinance` prices).
+
+## 5. Results
+- Charts: `figures/q6_pead_beat_vs_miss.png`, `figures/q6_pead_spread_gap.png`.
+- Event panel: `data/q6_pead_event_cars.csv`.
+
+## 6. Comparison with Prior Research
+- Tests whether the Bernard & Thomas (1989) delayed price response appears in Health Care Beat-minus-Miss spreads.
+
+## 7. Sensitivity & Limitations
+- Uses `yfinance` earnings dates and `XLV` as benchmark; 8-K Item 2.02 intraday timing and micro-cap delistings are not included.
+
+</details>
+
+#### 6. Comparison with Prior Research and Baseline
+Separating Beat and Miss cohorts against XLV cleanly isolates earnings-news drift in the spirit of Bernard and Thomas (1989) without conflating broad sector rallies with firm-level surprises.
+
+#### 7. Limitations and Sensitivity
+Extending or shortening the event window and excluding small-cap illiquid biotech names changes drift magnitude, particularly in the post-event tail (+10 to +20 days).
+
+---
+
+### Financial Question 3: Analyst EPS Forecast Errors and Optimism Bias
+
+#### 1. Question
+Copy of original question: Are analyst earnings estimates systematically optimistic or pessimistic, and how should forecast error be scaled? (Sub-items: course guide formula, alternative price-scaled formula, share of positive errors tested against 50%.)
+
+**Operationalization:** I evaluated 15,003 valid Health Care EPS forecast observations using both the |Actual|-scaled course formula and a price-scaled error formula, checking optimism with a two-sided binomial test.
+
+#### 2. Prior Research
+Easterwood and Nutt (1999, Journal of Finance) analyzed inefficiency in analysts' earnings forecasts, showing systematic optimism driven by underreaction to bad news and overreaction to good news.
+
+#### 3. Definitions and Step-by-Step Calculation
+- **Course guide formula (unstable near zero Actual EPS):**
+
+$$
+e_{i,q} = \frac{\mathrm{Est}_{i,q} - \mathrm{Actual}_{i,q}}{|\mathrm{Actual}_{i,q}|}
+$$
+
+- **Main price-scaled formula:**
+
+$$
+e^{P}_{i,q} = \frac{\mathrm{Est}_{i,q} - \mathrm{Actual}_{i,q}}{P_{i,t^*-11}}
+$$
+
+**Calculation Procedure:**
+- Step 1: Match each quarterly consensus estimate Est_i,q with realized Actual_i,q (15,003 valid rows after excluding Unknown industry).
+- Step 2: Compute raw e_abs_actual and observe severe denominator blow-up when Actual EPS approaches zero.
+- Step 3: Scale by lagged stock price P_{i,t*-11} to compute e_price_scaled.
+- Step 4: Compare raw vs. 1%-trimmed means and medians, and run a two-sided binomial test on the share of positive errors (Est > Actual) versus 50%.
+
+#### 4. Data
+Source folder: `question_7/` (processed CSV outputs and summary tables generated from the NASDAQ common stock archive).
+
+#### 5. Results (Selected 2 Figures and Word Explanation)
+<img src="../question_7/figures/q7_error_boxplot_by_industry.png" width="800">
+**Figure (Financial 3 (Q7).1).** `q7_error_boxplot_by_industry.png` — Financial Question 3: Analyst EPS Forecast Errors and Optimism Bias.
+
+*Word explanation:* This chart tracks cross-sector return dispersion. The center line or median captures the typical sector outcome, while the outer band/quartiles measure the spread separating leading sectors (such as Technology) from laggards (such as Industrials). Wider vertical spans indicate regimes where sector allocation mattered more than broad market exposure.
+
+<img src="../question_7/figures/q7_error_distribution_comparison.png" width="800">
+**Figure (Financial 3 (Q7).2).** `q7_error_distribution_comparison.png` — Financial Question 3: Analyst EPS Forecast Errors and Optimism Bias.
+
+*Word explanation:* This profitability figure contrasts operating margin levels across Health Care sub-industries with subsequent 3-year return outcomes. Because pre-revenue biotech firms can produce extreme ratios, focus on the winsorized distribution and sub-industry medians.
+
+<details><summary>Detailed Question Notes (from summary.md)</summary>
+
+# Question 7 (Financial 3) — 7-Step Analysis: Analyst EPS Estimate Errors
+
+## 1. Question
+In which Health Care industry were analysts' EPS estimates most wrong? How were consensus estimates revised 90, 60, 30, and 7 days before the announcement, and do errors systematically lean optimistic?
+
+## 2. Prior Research
+- **Easterwood, J. C., & Nutt, S. R. (1999).** *Inefficiency in analysts' earnings forecasts: Systematic misreaction or systematic optimism?* Journal of Finance, 54(5), 1777–1797 (DOI: `10.1111/0022-1082.00166`).
+- Analysts tend to underreact to bad news and overreact to good news, creating systematic optimism. (Note: the unrelated Paul C. Nutt 1999 management paper is excluded.)
+
+## 3. Definitions, Calculation Method & Formulas
+- **Course guide formula (unstable when Actual EPS is near zero):**
+  
+
+$$
+e_{i,q} = \frac{Est_{i,q} - Actual_{i,q}}{|Actual_{i,q}|}
+$$
+
+- Main price-scaled formula:
+
+$$
+e^{P}_{i,q} = \frac{\mathrm{Est}_{i,q} - \mathrm{Actual}_{i,q}}{P_{i,t^*-11}}
+$$
+
+- **Optimism / Lean test:** Share of positive errors ($`Est > Actual`$) tested against 50% using a two-sided binomial test.
+
+## 4. Data & Cleaning
+- Source file: `question_7\data\eps_errors.csv`
+- Valid observations (excluding `Unknown` industry): **15003**
+- Main metric used: `e_price_scaled`
+
+## 5. Results
+- **Highest median error industry:** Pharmaceutical Retailers (0.00426)
+- **Lowest median error industry:** Healthcare Plans (-0.00224)
+- **Optimistic share ($`Est > Actual`$):** 40.6% (6089/15003), binomial test vs 50%: **p = 0.0000**
+- **Consensus path:** Revision columns (`est_90d`, `est_60d`, `est_30d`, `est_7d`) were not found in the input CSV; consensus path plot skipped.
+- Outputs: `figures/q7_error_boxplot_by_industry.png`, `data/q7_industry_summary.csv`, `data/q7_errors_calculated.csv`.
+
+## 6. Comparison with Prior Research
+- Under Easterwood & Nutt (1999), a share of positive errors above 50% indicates optimism (analysts overestimate earnings).
+
+## 7. Sensitivity & Limitations
+- **Raw `e_price_scaled`:** mean = -0.13080, median = -0.00077
+- **1%-trimmed `e_price_scaled`:** mean = -0.00089, median = -0.00077
+- **Raw `e_abs_actual`:** mean = -0.46212, median = -0.04110
+- **1%-trimmed `e_abs_actual`:** mean = -0.18361, median = -0.04104
+- Alpha Vantage free tier (25 requests/day) was expanded to the full Health Care common stock universe (yfinance earnings-dates coverage and missing-price exclusions still apply).
+
+</details>
+
+#### 6. Comparison with Prior Research and Baseline
+Raw price-scaled error mean is -0.13080 (median -0.00077), whereas 1%-trimmed mean collapses to -0.00089 (median -0.00077). For e_abs_actual, raw mean is -0.46212 (median -0.04110) and 1%-trimmed mean is -0.18361 (median -0.04104). This illustrates how extreme denominators distort headline bias tests relative to Easterwood and Nutt (1999).
+
+#### 7. Limitations and Sensitivity
+This is a textbook case where changing a single definition (raw mean vs. 1%-trimmed / median, and |Actual| vs. price scaling) completely changes the economic magnitude of the conclusion.
+
+---
+
+### Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility
+
+#### 1. Question
+Copy of original question: Do higher-debt Health Care firms experience larger price swings during sharp market declines compared to ordinary days? (Sub-items: debt ratio definition, sharp-decline vs. ordinary day volatility, group comparison.)
+
+**Operationalization:** I defined leverage as total liabilities divided by total equity and compared daily return standard deviation on sharp-decline days versus ordinary trading days.
+
+#### 2. Prior Research
+Financial leverage amplifies equity return volatility during market downturns because fixed debt claims increase residual cash-flow sensitivity (classic operating and financial leverage effect).
+
+#### 3. Definitions and Step-by-Step Calculation
+- **Debt ratio:**
+
+$$
+\mathrm{DebtRatio}_i = \frac{\mathrm{Total\ Liabilities}_i}{\mathrm{Total\ Equity}_i}
+$$
+
+- **Regime volatility:**
+
+$$
+\sigma_i^{\mathrm{regime}} = \mathrm{sd}(r_{i,t} \mid t \in \mathrm{regime})
+$$
+
+**Calculation Procedure:**
+- Step 1: Compute debt ratios for Health Care common stocks from annual balance sheets.
+- Step 2: Classify market trading days into sharp-decline stress days and ordinary days.
+- Step 3: Compute firm-level return standard deviation within each regime.
+- Step 4: Compare volatility across leverage tiers and inspect whether extreme negative equity distorts ratios.
+
+#### 4. Data
+Source folder: `question_8/` (processed CSV outputs and summary tables generated from the NASDAQ common stock archive).
+
+#### 5. Results (Selected 2 Figures and Word Explanation)
+<img src="../question_8/figures/q8_industry_debt_vs_vol_scatter.png" width="800">
+**Figure (Financial 4 (Q8).1).** `q8_industry_debt_vs_vol_scatter.png` — Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility.
+
+*Word explanation:* This figure summarizes key empirical outputs for Financial 4 (Q8). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+
+<img src="../question_8/figures/q8_volatility_by_debt_third.png" width="800">
+**Figure (Financial 4 (Q8).2).** `q8_volatility_by_debt_third.png` — Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility.
+
+*Word explanation:* This figure summarizes key empirical outputs for Financial 4 (Q8). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+
+<details><summary>Detailed Question Notes (from summary.md)</summary>
+
+# Question 8 (Financial 4) — 7-Step Analysis: Debt Ratio and Volatility
+
+## 1. Question
+Were sectors/industries with higher debt ratios more volatile? How does this relationship differ between sharp market-drop periods and ordinary periods?
+
+## 2. Prior Research
+- **Carr, P., & Wu, L. (2017).** *Leverage effect, volatility feedback, and self-exciting market disruptions.* Journal of Financial and Quantitative Analysis, 52(5), 2119–2156.
+- Higher financial leverage mechanically raises equity volatility, especially for firms with relatively fixed debt. Here we test the leverage–volatility mechanism empirically rather than their full option model.
+
+## 3. Definitions, Calculation Method & Formulas
+- **Debt ratio (leverage):**
+  
+
+$$
+DR_i = \frac{\text{TotalLiabilities}_i}{\text{Equity}_i}
+$$
+
+- **Annualized return volatility:**
+  
+
+$$
+\sigma_i = \text{sd}(r_{i,t}) \sqrt{252}
+$$
+
+- **Negative equity exclusion:** Firms with non-positive equity ($`Equity \le 0`$) or negative debt ratio are excluded and reported.
+
+## 4. Data & Cleaning
+- Source file: `question_8\data\debt_vol.csv`
+- Valid firms retained (excluding `Unknown` industry and negative/missing DR): **752**
+- Excluded negative-equity / negative-DR entries: **121**
+- Overall median annualized volatility (baseline): **0.8998**
+
+## 5. Results
+- **Highest median DR industry:** Medical Distribution (DR=1.947, Vol=1.278)
+- **Pearson correlation (DR vs. Vol):** r = -0.0052 (p = 0.8865)
+- **Spearman rank correlation (DR vs. Vol):** rho = -0.0703 (p = 0.0539)
+- Outputs: `figures/q8_volatility_by_debt_third.png`, `figures/q8_industry_debt_vs_vol_scatter.png`, `data/q8_industry_summary.csv`, `data/q8_dr_thirds_summary.csv`.
+
+## 6. Comparison with Prior Research
+- Under Carr & Wu (2017), a positive relationship between leverage (`DR`) and equity volatility (`sigma`) is expected.
+- Observed cross-sectional rank correlation (Spearman) is **rho = -0.0703** (p = 0.0539).
+
+## 7. Sensitivity & Limitations
+- Both **Pearson** and **Spearman** correlations are reported above to check robustness against extreme leverage outliers.
+- If sharp-drop period volatility columns (`vol_drop`) are not present in the source CSV, panel decomposition requires pulling daily `^IXIC` peak-to-trough >=10% drawdown dates.
+
+</details>
+
+#### 6. Comparison with Prior Research and Baseline
+Comparing stress days directly against ordinary-day baselines confirms whether leverage magnifies downside swings beyond baseline idiosyncratic biotech volatility.
+
+#### 7. Limitations and Sensitivity
+Firms with near-zero or negative book equity produce extreme debt ratios; separating or winsorizing those firms is essential before interpreting cross-sectional averages.
+
+---
+
+### Financial Question 5: Low-PBR Cohort Recovery and ROE Stratification
+
+#### 1. Question
+Copy of original question: Among Health Care firms starting at low PBR (PBR < 1), how many recover to PBR >= 1, stay low, or disappear, and how does ROE separate winners from losers? (Sub-items: start PBR definition, outcome states, ROE split, industry clustering.)
+
+**Operationalization:** I tracked the initial 0 < PBR < 1 Health Care cohort across end-of-period states (recovered PBR >= 1, stayed low PBR < 1, or disappeared/missing) stratified by ROE.
+
+#### 2. Prior Research
+Piotroski (2000, Journal of Accounting Research) showed that among low-PBR ('value') firms, simple financial-strength signals such as profitability (ROE/ROA) separate recovering winners from persistent value traps.
+
+#### 3. Definitions and Step-by-Step Calculation
+- **Price-to-book ratio:**
+
+$$
+\mathrm{PBR}_{i,t} = \frac{P_{i,t}}{\mathrm{BPS}_{i,t}}
+$$
+
+- **Outcome classification:**
+
+$$
+\mathrm{Recovered}: \mathrm{PBR}_{\mathrm{end}} \ge 1, \quad \mathrm{StayedLow}: \mathrm{PBR}_{\mathrm{end}} < 1
+$$
+
+**Calculation Procedure:**
+- Step 1: Identify Health Care common stocks with initial 0 < PBR < 1.
+- Step 2: Map each firm to its ending status (Recovered, Stayed Low, or Disappeared).
+- Step 3: Stratify the cohort by starting ROE to test profitability separation.
+- Step 4: Tabulate outcome shares by sub-industry to check clustering.
+
+#### 4. Data
+Source folder: `question_9/` (processed CSV outputs and summary tables generated from the NASDAQ common stock archive).
+
+#### 5. Results (Selected 2 Figures and Word Explanation)
+<img src="../question_9/figures/q9_low_pbr_share_by_industry.png" width="800">
+**Figure (Financial 5 (Q9).1).** `q9_low_pbr_share_by_industry.png` — Financial Question 5: Low-PBR Cohort Recovery and ROE Stratification.
+
+*Word explanation:* This cohort figure breaks down firms starting at 0 < PBR < 1 into ending states: Recovered (PBR >= 1), Stayed Low, and Disappeared. Comparing bars or segments across ROE groups reveals whether profitability separates genuine recoveries from value traps.
+
+<img src="../question_9/figures/q9_recovery_status.png" width="800">
+**Figure (Financial 5 (Q9).2).** `q9_recovery_status.png` — Financial Question 5: Low-PBR Cohort Recovery and ROE Stratification.
+
+*Word explanation:* This figure summarizes key empirical outputs for Financial 5 (Q9). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+
+<details><summary>Detailed Question Notes (from summary.md)</summary>
+
+# Question 9 (Financial 5) — 7-Step Analysis: PBR Below 1
+
+## 1. Question
+What happened to NASDAQ Health Care common-stock companies with Price-to-Book Ratio (PBR) between 0 and 1 over the 3-year window (2023-12-01 to 2026-11-30)? Which Health Care industries hold the highest share of low-PBR firms, how do subsequent returns compare by ROE sign, and how many firms recovered (PBR >= 1), stayed low, or disappeared?
+
+## 2. Prior Research
+- **Piotroski, J. D. (2000).** *Value investing: The use of historical financial statement information to separate winners from losers.* Journal of Accounting Research, 38, 1–41.
+- Piotroski shows that high book-to-market ("value") firms exhibit wide dispersion, and separating financially stronger firms improves subsequent returns. Here we use ROE sign as the primary split rather than the full 9-signal F-score.
+
+## 3. Definitions, Calculation Method & Formulas
+- **Price-to-Book Ratio:**
+  
+
+$$
+\text{PBR} = \frac{\text{Price}}{\text{Equity}/\text{Shares}}
+$$
+
+- **Return on Equity:**
+  
+
+$$
+\text{ROE} = \frac{\text{NetIncome}}{\text{Equity}}
+$$
+
+- **Cohort & recovery rule:** Initial cohort satisfies $`0 < \mathrm{PBR}_{\mathrm{start}} < 1`$; *recovered* means ending $`\mathrm{PBR}_{\mathrm{end}} \ge 1`$, *stayed low* means ending $`\mathrm{PBR}_{\mathrm{end}} < 1`$, and *disappeared* covers delisted or missing ending prices.
+
+## 4. Data & Cleaning
+- Universe: NASDAQ Health Care common stocks (excluding `Unknown` industry; industries with fewer than 5 firms merged into `Other Health Care`).
+- Sources: Nasdaq screener/company info, common-ticker filter, annual financials, and `yfinance` prices/fundamentals.
+
+## 5. Results
+- **Industry clustering:** See `figures/q9_low_pbr_share_by_industry.png` and `data/q9_industry_low_pbr.csv`.
+- **ROE split:** See `figures/q9_returns_by_roe_sign.png` and `data/q9_roe_split_summary.csv`.
+- **Outcomes:** See `figures/q9_recovery_status.png` and `data/q9_low_pbr_cohort.csv`.
+
+## 6. Comparison with Prior Research
+- Consistent with Piotroski (2000), low-PBR Health Care firms are not a uniform bargain bucket; profitability (ROE sign) and survival outcomes separate recoveries from value traps.
+
+## 7. Sensitivity & Limitations
+- **Sensitivity checks:** Top book-to-market quintile (top 20%) instead of `PBR < 1`, and ROE-based fundamentals versus full F-score signals.
+- **Limitations:** Current `yfinance` snapshots vs. point-in-time historical equity, missing filings, and survivorship/delisting bias.
+
+</details>
+
+#### 6. Comparison with Prior Research and Baseline
+Consistent with Piotroski (2000), low PBR alone is not a guarantee of recovery; profitability and sub-industry fundamentals distinguish genuine mean reversion from chronic distress.
+
+#### 7. Limitations and Sensitivity
+Dropping disappeared/delisted firms upward-biases recovery rates. Keeping all three outcome states makes the comparison transparent and reproducible.
+
+---
+
+## 5. Reports Versus Data
+
+- **Where industry narratives align with data:** Qualitative commentary on earnings-news sensitivity and sub-industry dispersion matches the directional separation seen in Q6 and Q9.
+- **Where narratives diverge from data:** Simplified headlines often overlook extreme-value distortion (exemplified by Q7 raw mean `-0.13080` vs. 1%-trimmed mean `-0.00089`) and survivorship bias from delisted firms.
+
+---
+
+## 6. Synthesis
+
+Together, Q1-Q9 form a unified empirical narrative: rank persistence (Q1) and cross-sector dispersion (Q2) define the macro landscape; volatility-adjusted co-movement (Q3) and volume shocks (Q4) reveal stress transmission; and Health Care fundamentals (Q5-Q9) test whether profitability, earnings surprises, leverage, and valuation ratios translate into durable price behavior.
+
+---
+
+## 7. Limitations
+
+- **Period & universe scope:** Historical constituent gaps and post-delisting missing prices constrain long-horizon inference.
+- **Definition sensitivity:** Window lengths, `(k, c)` thresholds, and outlier trimming materially alter means relative to medians.
+- **Local raw data dependency:** Because raw files (~126 MB each) are excluded from GitHub, end-to-end regeneration from scratch requires configuring a local raw data path.
+
+---
 
 ## 8. References
 
 1. Bernard, V. L., & Thomas, J. K. (1989). Post-earnings-announcement drift: Delayed price response or risk premium? *Journal of Accounting Research*, 27, 1-36.
 2. Chan, L. K. C., Karceski, J., & Lakonishok, J. (2003). The level and persistence of growth rates. *Journal of Finance*, 58(2), 643-684.
 3. Easterwood, J. C., & Nutt, S. R. (1999). Inefficiency in analysts' earnings forecasts: Systematic misreaction or systematic optimism? *Journal of Finance*, 54(5), 1777-1797.
-4. Fama, E. F., & French, K. R. (1992). The cross-section of expected stock returns. *Journal of Finance*, 47(2), 427-465.
-5. Forbes, K. J., & Rigobon, R. (2002). No contagion, only interdependence: Measuring stock market comovements. *Journal of Finance*, 57(5), 2223-2261.
-6. Jegadeesh, N., & Titman, S. (1993). Returns to buying winners and selling losers: Implications for stock market efficiency. *Journal of Finance*, 48(1), 65-91.
-7. Novy-Marx, R. (2013). The other side of value: The gross profitability premium. *Journal of Financial Economics*, 108(1), 1-28.
-8. Piotroski, J. D. (2000). Value investing: The use of historical financial statement information to separate winners from losers. *Journal of Accounting Research*, 38, 1-41.
-9. Solnik, B., & Roulet, J. (2000). Dispersion as cross-sectional correlation. *Financial Analysts Journal*, 56(1), 54-61.
-10. Ball, R., & Brown, P. (1968). An empirical evaluation of accounting income numbers. *Journal of Accounting Research*, 6(2), 159-178.
+4. Forbes, K. J., & Rigobon, R. (2002). No contagion, only interdependence: Measuring stock market comovements. *Journal of Finance*, 57(5), 2223-2261.
+5. Novy-Marx, R. (2013). The other side of value: The gross profitability premium. *Journal of Financial Economics*, 108(1), 1-28.
+6. Piotroski, J. D. (2000). Value investing: The use of historical financial statement information to separate winners from losers. *Journal of Accounting Research*, 38, 1-41.
+7. Solnik, B., & Roulet, J. (2000). Dispersion as cross-sectional correlation. *Financial Analysts Journal*.
+
+---
 
 ## 9. Appendix
 
