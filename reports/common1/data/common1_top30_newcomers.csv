@@ -1,0 +1,23 @@
+Ticker,ShortName,Sector,rank_start,rank_end,abs_rank_change,Company
+AVGO,Broadcom Inc.,Technology,36.0,8.0,28.0,Broadcom Inc.
+WMT,Walmart Inc.,Consumer Defensive,37.0,10.0,27.0,Walmart Inc.
+MU,"Micron Technology, Inc.",Technology,82.0,11.0,71.0,"Micron Technology, Inc."
+AMD,"Advanced Micro Devices, Inc.",Technology,50.0,12.0,38.0,"Advanced Micro Devices, Inc."
+ASML,ASML Holding N.V.,Technology,41.0,13.0,28.0,ASML Holding N.V.
+CSCO,"Cisco Systems, Inc.",Technology,44.0,14.0,30.0,"Cisco Systems, Inc."
+COST,Costco Wholesale Corporation,Consumer Defensive,40.0,15.0,25.0,Costco Wholesale Corporation
+PLTR,Palantir Technologies Inc.,Technology,126.0,16.0,110.0,Palantir Technologies Inc.
+PANW,"Palo Alto Networks, Inc.",Technology,60.0,17.0,43.0,"Palo Alto Networks, Inc."
+INTC,Intel Corporation,Technology,47.0,18.0,29.0,Intel Corporation
+AMGN,Amgen Inc.,Healthcare,64.0,19.0,45.0,Amgen Inc.
+NFLX,"Netflix, Inc.",Communication Services,52.0,20.0,32.0,"Netflix, Inc."
+CRWD,"CrowdStrike Holdings, Inc.",Technology,103.0,21.0,82.0,"CrowdStrike Holdings, Inc."
+TXN,Texas Instruments Incorporated,Technology,68.0,22.0,46.0,Texas Instruments Incorporated
+AMAT,"Applied Materials, Inc.",Technology,80.0,23.0,57.0,"Applied Materials, Inc."
+LIN,Linde plc,Basic Materials,54.0,24.0,30.0,Linde plc
+SHOP,Shopify Inc.,Technology,72.0,25.0,47.0,Shopify Inc.
+LRCX,Lam Research Corporation,Technology,96.0,26.0,70.0,Lam Research Corporation
+GILD,"Gilead Sciences, Inc.",Healthcare,87.0,27.0,60.0,"Gilead Sciences, Inc."
+PEP,"Pepsico, Inc.",Consumer Defensive,45.0,28.0,17.0,"Pepsico, Inc."
+KLAC,KLA Corporation,Technology,102.0,29.0,73.0,KLA Corporation
+ARM,Arm Holdings plc,Technology,104.0,30.0,74.0,Arm Holdings plc

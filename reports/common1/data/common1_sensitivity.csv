@@ -1,0 +1,6 @@
+﻿spec,n_stocks,retained,perm_mean,perm_p025,perm_p975,mean_abs_rank_change
+main_top30_20d_p1,2604,8,23.23,20.0,26.0,426.94
+sens_top20,2604,3,15.12,12.0,18.0,426.94
+sens_top50,2604,17,37.03,33.0,41.0,426.94
+sens_1day_cap,2595,7,23.04,20.0,26.0,431.22
+sens_price_5usd,2079,8,23.06,19.0,26.0,353.62
