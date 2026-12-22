@@ -51,51 +51,20 @@ Round 1 analyzes NASDAQ common stocks across market prices, market-cap snapshots
 | Financial 4 (Q8) | `question_8/` | 4 | 1,642 | 2 |
 | Financial 5 (Q9) | `question_9/` | 5 | 1,857 | 3 |
 
-
 ### 2.2 Data Defects and Handling (One-Page Summary)
 
 - **Missing trading days & delistings:** Handled with explicit status flags / outer joins rather than silent survivorship filtering.
 - **Splits & extreme single-day moves:** Adjusted price series are used where available, and rolling windows are checked for single-day step artifacts.
 - **Large raw files (>100 MB):** `data/raw/nasdaq_annual_financials.csv` (~126 MB) and `data/raw/checkpoints/annual_fin_ckpt.csv` (~126 MB) are excluded via `.gitignore` to comply with GitHub limits.
-- **Reproducibility & path hygiene:** Tickers are treated as strings; local Windows paths (`./ are stripped from active docs; LaTeX display equations use standalone `$$...$$` blocks for clean GitHub rendering.
-
-### 2.3 Saved Intermediate CSV Files
-
-| File | Rows | Sample Columns |
-| :--- | ---: | :--- |
-
-| `question 1-4/q1/data/q1_market_cap_ranks.csv` | 3,415 | `ticker, sector, cap_start, cap_end, rank_end, ...` |
-| `question 1-4/q1/data/q1_sector_summary.csv` | 11 | `sector, n_firms, total_mcap, mean_abs_rank_move` |
-| `question 1-4/q1/data/q1_top30_company_comparison.csv` | 36 | `ticker, sector, cap_start, cap_end, rank_end, ...` |
-| `question 1-4/q1/data/q1_top30_end_status.csv` | 30 | `ticker, sector, cap_start, cap_end, rank_end, ...` |
-| `question 1-4/q2/data/q2_final_returns.csv` | 11 | `Unnamed: 0, cum_return` |
-| `question 1-4/q2/data/q2_monthly_dispersion.csv` | 35 | `date, monthly_dispersion` |
-| `question 1-4/q2/data/q2_sector_cum_returns.csv` | 750 | `Date, Basic Materials, Communication Services, Consumer Cyclical, Consumer Defensive, ...` |
-| `question 1-4/q3/data/q3_pairwise_corr.csv` | 11 | `Unnamed: 0, Basic Materials, Communication Services, Consumer Cyclical, Consumer Defensive, ...` |
-| `question 1-4/q3/data/q3_rolling_corr.csv` | 690 | `date, rolling_60d_avg_corr` |
-| `question 1-4/q4/data/q4_car_summary.csv` | 3 | `horizon_days, mean_pre_car, mean_post_car, n_events` |
-| `question 1-4/q4/data/q4_volume_spike_events.csv` | 68,611 | `ticker, sector, date, pre_5d, post_5d, ...` |
-| `question 5-6/q5/data/q5_gpa_tertiles_summary.csv` | 3 | `gpa_group, n_firms, mean_ret` |
-| `question 5-6/q5/data/q5_hc_raw.csv` | 885 | `ticker, industry, opm, gpa, ret_3y` |
-| `question 5-6/q5/data/q5_opm_tertiles_summary.csv` | 3 | `opm_group, n_firms, median_opm, mean_ret_3y, median_ret_3y` |
-| `question 5-6/q6/data/q6_pead_event_cars.csv` | 1,655 | `ticker, date, group, d_-5, d_-4, ...` |
-| `question_7/data/eps_errors.csv` | 15,193 | `ticker, industry, earnings_date, est_eps, actual_eps, ...` |
-| `question_7/data/q7_errors_calculated.csv` | 15,193 | `ticker, industry, est_eps, actual_eps, price_t_minus_11, ...` |
-| `question_7/data/q7_industry_summary.csv` | 11 | `industry, n_obs, median_err, mean_err, iqr_err, ...` |
-| `question_8/data/debt_vol.csv` | 876 | `ticker, sector, industry, total_liabilities, equity, ...` |
-| `question_8/data/q8_debt_vol_clean.csv` | 752 | `ticker, sector, industry, debt_ratio, volatility, ...` |
-| `question_8/data/q8_dr_thirds_summary.csv` | 3 | `dr_third, n_firms, median_vol, median_vol_normal, median_vol_drop` |
-| `question_8/data/q8_industry_summary.csv` | 11 | `industry, n_firms, median_dr, median_vol, mean_vol` |
-| `question_9/data/q9_checkpoint.csv` | 885 | `ticker, industry, status, p_start, p_end, ...` |
-| `question_9/data/q9_industry_low_pbr.csv` | 11 | `industry_grp, n_valid, n_low_pbr, low_pbr_share` |
-| `question_9/data/q9_low_pbr_cohort.csv` | 74 | `ticker, industry, status, p_start, p_end, ...` |
-| `question_9/data/q9_pbr_raw.csv` | 885 | `ticker, industry, status, p_start, p_end, ...` |
-| `question_9/data/q9_roe_split_summary.csv` | 2 | `roe_sign, n_firms, mean_ret_3y, median_ret_3y, mean_excess_ret` |
+- **Reproducibility & path hygiene:** Tickers are treated as strings; local Windows paths (`./ are stripped from active docs; LaTeX display equations use standalone `
+$$
+...
+$$
+` blocks for clean GitHub rendering.
 
 ---
 
 ## 3. First Round: Common Questions 1-4
-
 
 ### Common Question 1: Market-Cap Rank Persistence and Sector Mobility
 
@@ -111,7 +80,7 @@ Chan, Karceski, and Lakonishok (2003, Journal of Finance) examined the level and
 - **Market-cap rank at date t:**
 
 $$
-R_{i,t} = \operatorname{rank}(-\mathrm{MarketCap}_{i,t})
+R_{i,t} = \mathrm{rank}(-\mathrm{MarketCap}_{i,t})
 $$
 
 - **Individual rank shift & absolute mobility:**
@@ -322,7 +291,7 @@ Forbes and Rigobon (2002, Journal of Finance) demonstrated that sample correlati
 - **Mean pairwise sector correlation:**
 
 $$
-\bar{\rho} = \frac{2}{K(K-1)}\sum_{a<b}\rho_{a,b}
+\overline{\rho} = \frac{2}{K(K-1)}\sum_{a<b}\rho_{a,b}
 $$
 
 - **Relative variance increase on big-move days:**
@@ -484,11 +453,9 @@ Consecutive surge days can double-count the same news event. Applying a cooldown
 
 ## 4. Second Round: Your Sector (Health Care)
 
-
 ### Positioning Health Care Within Round 1
 
 Within the NASDAQ common stock universe, **Health Care** displays a distinct risk-return profile relative to mega-cap Technology and cyclical Industrials. Its mix of commercialized providers and R&D-intensive biotech creates pronounced dispersion in operating margins (Q5), earnings reactions (Q6), forecast errors (Q7), leverage sensitivity (Q8), and low-PBR recovery paths (Q9).
-
 
 ### Financial Question 1: Operating Margin and Long-Run Returns in Health Care
 
