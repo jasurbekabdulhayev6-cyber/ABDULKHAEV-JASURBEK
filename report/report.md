@@ -1,14 +1,14 @@
-# Financial Statistics Final Report: NASDAQ Common Stocks & Health Care Sector (Thesis Edition)
+# Financial Statistics Final Report: NASDAQ Common Stocks & Health Care Sector
 
-- **Muallif / Repozitoriy:** ABDULKHAEV-JASURBEK (GitHub)
-- **Topshirish muddati va yakuniy tag:** 2026-yil 26-dekabr
-- **Asosiy yo‘nalish:** 1-raund — NASDAQ oddiy aksiyalari (Common 1–4); 2-raund — Health Care sektori (Financial 1–5)
+- **Repository:** ABDULKHAEV-JASURBEK
+- **Deadline & Final Tag Target:** December 26, 2026
+- **Scope:** Round 1 — NASDAQ common stocks (Common 1-4); Round 2 — Health Care sector (Financial 1-5)
 
-## Mundarija
+## Table of Contents
 
 1. [Summary](#1-summary)
 2. [Data](#2-data)
-3. [First Round: Common Questions 1–4](#3-first-round-common-questions-14)
+3. [First Round: Common Questions 1-4](#3-first-round-common-questions-1-4)
 4. [Second Round: Your Sector (Health Care)](#4-second-round-your-sector-health-care)
 5. [Reports Versus Data](#5-reports-versus-data)
 6. [Synthesis](#6-synthesis)
@@ -20,27 +20,27 @@
 
 ## 1. Summary
 
-> Izoh: Yo‘riqnomaga muvofiq Summary bo‘limi eng oxirida yakuniy raqamlar va GitHub’da tekshirilgan grafiklar asosida sinxronlanadi; quyidagi xulosalar har bir savol uchun bir jumlali raqamli tayanch xulosalardir.
+> Note: Per course instructions, the Summary is finalized last after syncing exact numbers from each question's `summary.md` and verifying GitHub-rendered figures and tags.
 
-- **Common 1 (Q1):** ~Dec 2023 dan Dec 2026 gacha Top-30 bozor kapitallashuvi tarkibida 24 kompaniya saqlanib qoldi (6 yangi, 6 chiqib ketgan) va o‘rtacha |reyting siljishi| 14.18 bo‘lib, 1,000-shuffle tasodifiy bazasidan (33.05, p = 0.0000) keskin farq qildi.
-- **Common 2 (Q2):** Sektorlararo kümülatif daromad tafovuti Technology (+177.1%) va Industrials (+9.0%) o‘rtasida keng bo‘lib, bozor daromadining sektorlar bo‘yicha notekis taqsimlanishini ko‘rsatdi.
-- **Common 3 (Q3):** Volatillik yuqori bo‘lgan davrlarda sektorlararo korrelyatsiyalar ko‘tariladi, biroq bu o‘sishning bir qismi dispersiya kengayishiga bog‘liq ekanini Forbes–Rigobon tuzatishisiz baholash xatoga olib keladi.
-- **Common 4 (Q4):** Savdo hajmi sakrashlari `(k, c)` chegaralari bo‘yicha baholanganda, keyingi `h = 5, 10, 20` kunlik daromadlar baza darajasiga nisbatan bir xil kuchda saqlanmaydi.
-- **Financial 1 (Q5):** Health Care sektorida operatsion marja va 3 yillik daromadlar o‘rtasidagi bog‘liqlik sub-sektorlar kesimida sezilarli farqlanib, ekstremal qiymatlar winsorizatsiya qilinganda barqarorlashadi.
-- **Financial 2 (Q6):** 1,655 ta Health Care foyda e’loni (`[-5, +20]` oyna) bo‘yicha Beat va Miss guruhlari o‘rtasidagi kümülatif anormal daromad (CAR) farqi XLV benchmarkiga nisbatan tahlil qilindi.
-- **Financial 3 (Q7):** 15,003 ta yaroqli EPS prognoz kuzatuvida narxga masshtablangan xatolikning xom o‘rtachasi -0.13080 (medianasi -0.00077), 1% kesilgan o‘rtachasi esa -0.00089 bo‘ldi.
-- **Financial 4 (Q8):** Health Care oddiy aksiyalari bo‘yicha qarz nisbati va keskin pasayish kunlaridagi volatillik o‘rtasidagi munosabat oddiy kunlardagi bazaga nisbatan alohida tekshirildi.
-- **Financial 5 (Q9):** Boshlang‘ich `0 < PBR < 1` Health Care kohortida tiklanish (`PBR >= 1`), pastda qolish va delisting/yo‘qolish natijalari ROE va sub-sektor kesimida ajratildi.
+- **Common 1 (Q1):** From ~Dec 2023 to Dec 2026, Top-30 market-cap persistence retained 24 firms (6 newcomers, 6 dropouts) with an observed mean |rank move| of 14.18 versus a 1,000-shuffle baseline of 33.05 (empirical p = 0.0000).
+- **Common 2 (Q2):** Cross-sector cumulative returns span from Technology (+177.1%) to Industrials (+9.0%), confirming wide dispersion across NASDAQ common stocks.
+- **Common 3 (Q3):** Rolling cross-sector correlations rise in high-volatility regimes, and Forbes-Rigobon adjustment is required to separate variance inflation from true co-movement.
+- **Common 4 (Q4):** Volume-surge events evaluated under `(k, c)` thresholds show post-event horizons (`h = 5, 10, 20`) differ materially from baseline drift.
+- **Financial 1 (Q5):** Health Care operating margins and 3-year returns diverge across sub-industries, stabilizing once extreme observations are winsorized.
+- **Financial 2 (Q6):** Across 1,655 Health Care earnings events (`[-5, +20]` window), Beat-minus-Miss cumulative abnormal return (CAR) spreads are benchmarked against XLV.
+- **Financial 3 (Q7):** Across 15,003 valid EPS forecast observations, raw price-scaled error mean is -0.13080 (median -0.00077) and 1%-trimmed mean is -0.00089.
+- **Financial 4 (Q8):** Health Care leverage and sharp-decline volatility are contrasted against ordinary-day baselines using debt-ratio splits.
+- **Financial 5 (Q9):** Initial `0 < PBR < 1` Health Care cohorts are tracked across recovery (`PBR >= 1`), stayed-low, and disappeared outcomes with ROE and industry clustering.
 
 ---
 
 ## 2. Data
 
-### 2.1 Manbalar, davr va tanlanma inventari
+### 2.1 Sources, Period, and Universe Inventory
 
-Ushbu tezisda 1-raundda NASDAQ oddiy aksiyalarining keng qamrovi (narxlar, bozor kapitallashuvi, sektorlar), 2-raundda esa **Health Care** sektorining moliyaviy ko‘rsatkichlari, foyda e’lonlari va konsensus/haqiqiy EPS jadvali tahlil qilindi. Arxivdagi alohida eski papkalar (`question 1`–`question 6`) va vaqtinchalik tozalash skriptlari `addiditional/` ostiga jamlandi.
+Round 1 covers NASDAQ common stocks (prices, market-cap snapshots, sector tags), and Round 2 narrows to the **Health Care** sector (annual fundamentals, earnings dates, and consensus/actual EPS errors). Legacy separate folders (`question 1`-`question 6`) and temporary cleanup scripts were archived under `addiditional/`.
 
-| Bosqich / Savol | Papka | CSV fayllar | Taxminiy qatorlar | PNG grafiklar |
+| Scope | Folder | CSV Files | Approx. Rows | PNG Figures |
 | :--- | :--- | ---: | ---: | ---: |
 
 | Common 1 (Q1) | `question 1-4/q1/` | 4 | 3,492 | 4 |
@@ -53,16 +53,16 @@ Ushbu tezisda 1-raundda NASDAQ oddiy aksiyalarining keng qamrovi (narxlar, bozor
 | Financial 4 (Q8) | `question_8/` | 4 | 1,642 | 2 |
 | Financial 5 (Q9) | `question_9/` | 5 | 1,857 | 3 |
 
-### 2.2 Ma’lumotlar nuqsonlari va ularni bartaraf etish (1 betlik tahlil)
+### 2.2 Data Defects and Handling (One-Page Summary)
 
-- **Savdo kunlarining tushib qolishi va delisting:** Omon qolganlik tarafkashligini kamaytirish uchun bo‘sh sanalar va yakuniy narxi yo‘q kompaniyalar alohida toifalarga ajratildi.
-- **Splitlar va korporativ harakatlar:** Tuzatilgan narx qatorlari ustuvor qo‘llandi; bitta ekstremal kun sirpanuvchi oynada uzun «zinapoya» hosil qilmasligi alohida tekshirildi.
-- **Katta raw fayllar va xavfsizlik:** `data/raw/nasdaq_annual_financials.csv` (~126 MB) va `data/raw/checkpoints/annual_fin_ckpt.csv` (~126 MB) GitHub’ning 100 MB cheklovi sababli `.gitignore` orqali chetlatildi.
-- **GitHub render va yo‘llar:** Shaxsiy `C:\Users\...` yo‘llari faol hujjatlardan tozalandi; ko‘p pastki chiziqli formulalar display blok (`$$...$$`) yoki backtick bilan himoyalandi.
+- **Missing trading days & delistings:** Outer joins and explicit status flags preserve delisted or missing-price firms instead of silent survivorship filtering.
+- **Splits & corporate actions:** Adjusted prices are prioritized where available, and single-day extremes are checked against rolling-window step artifacts.
+- **Large raw files & hygiene:** `data/raw/nasdaq_annual_financials.csv` (~126 MB) and `data/raw/checkpoints/annual_fin_ckpt.csv` (~126 MB) are excluded via `.gitignore` to satisfy GitHub's 100 MB limit.
+- **GitHub rendering & paths:** Local Windows paths (`C:\Users\...`) are stripped from active docs, and multi-underscore math uses display blocks (`$$...$$`) or backticked inline formulas.
 
-### 2.3 Saqlangan oraliq CSV fayllar
+### 2.3 Saved Intermediate CSV Files
 
-| Fayl | Qatorlar | Namuna ustunlar |
+| File | Rows | Sample Columns |
 | :--- | ---: | :--- |
 
 | `question 1-4/q1/data/q1_market_cap_ranks.csv` | 3,415 | `ticker, sector, cap_start, cap_end, rank_end, ...` |
@@ -95,7 +95,7 @@ Ushbu tezisda 1-raundda NASDAQ oddiy aksiyalarining keng qamrovi (narxlar, bozor
 
 ---
 
-## 3. First Round: Common Questions 1–4
+## 3. First Round: Common Questions 1-4
 
 
 ### Common 1 (Q1)
@@ -148,12 +148,12 @@ $$
 - **Company-level chart:** `figures/q1_top30_company_rank_comparison.png`
 - **Company-level table:** `data/q1_top30_company_comparison.csv`
 
-#### Grafiklar, o‘zgaruvchilar va chiziqlar talqini (Word Explanation)
+#### Figures, Variables, and Line Interpretation
 
-- **Grafik 1 (`question 1-4/q1/figures/q1_firm_count_by_sector.png`):** Tahliliy grafik: tanlangan o‘zgaruvchilarning taqsimoti, vaqtinchalik o‘zgarishi va mos baza/taqqoslash chiziqlari. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
-- **Grafik 2 (`question 1-4/q1/figures/q1_rank_move_by_sector.png`):** Bozor kapitallashuvi reytingi taqqoslovi: boshlang‘ich va yakuniy Top-30 tarkibi, siljish chiziqlari/ustunlari va tasodifiy permutatsiya bazasi bilan farq. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
-- **Grafik 3 (`question 1-4/q1/figures/q1_top30_company_rank_comparison.png`):** Bozor kapitallashuvi reytingi taqqoslovi: boshlang‘ich va yakuniy Top-30 tarkibi, siljish chiziqlari/ustunlari va tasodifiy permutatsiya bazasi bilan farq. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
-- **Grafik 4 (`question 1-4/q1/figures/q1_top30_newcomers_by_sector.png`):** Bozor kapitallashuvi reytingi taqqoslovi: boshlang‘ich va yakuniy Top-30 tarkibi, siljish chiziqlari/ustunlari va tasodifiy permutatsiya bazasi bilan farq. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
+- **Figure 1 (`question 1-4/q1/figures/q1_firm_count_by_sector.png`):** Analytical chart summarizing variable distributions, temporal paths, and reference baselines. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
+- **Figure 2 (`question 1-4/q1/figures/q1_rank_move_by_sector.png`):** Market-cap rank comparison showing start vs. end Top-30 membership, rank-shift trajectories/bars, and the permutation baseline. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
+- **Figure 3 (`question 1-4/q1/figures/q1_top30_company_rank_comparison.png`):** Market-cap rank comparison showing start vs. end Top-30 membership, rank-shift trajectories/bars, and the permutation baseline. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
+- **Figure 4 (`question 1-4/q1/figures/q1_top30_newcomers_by_sector.png`):** Market-cap rank comparison showing start vs. end Top-30 membership, rank-shift trajectories/bars, and the permutation baseline. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
 
 
 
@@ -189,10 +189,10 @@ $$
 ## 7. Sensitivity & Limitations
 - Uses top-15 constituents per sector for fetch reliability; full-universe weights may shift exact levels.
 
-#### Grafiklar, o‘zgaruvchilar va chiziqlar talqini (Word Explanation)
+#### Figures, Variables, and Line Interpretation
 
-- **Grafik 1 (`question 1-4/q2/figures/q2_monthly_dispersion.png`):** Sektorlararo dispersiya va tarqoqlik: markaziy chiziq/mediana o‘rtacha darajani, yoyilma/kvartillar esa sektorlar orasidagi tafovutni ko‘rsatadi. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
-- **Grafik 2 (`question 1-4/q2/figures/q2_sector_cum_returns.png`):** Tahliliy grafik: tanlangan o‘zgaruvchilarning taqsimoti, vaqtinchalik o‘zgarishi va mos baza/taqqoslash chiziqlari. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
+- **Figure 1 (`question 1-4/q2/figures/q2_monthly_dispersion.png`):** Cross-sector dispersion and spread where the center/median line tracks the average regime and quartiles/whiskers capture inter-sector gap. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
+- **Figure 2 (`question 1-4/q2/figures/q2_sector_cum_returns.png`):** Analytical chart summarizing variable distributions, temporal paths, and reference baselines. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
 
 
 
@@ -221,10 +221,10 @@ Do NASDAQ sectors move together, and does sharp-day correlation remain elevated 
 ## 7. Sensitivity & Limitations
 - Equal/cap-weighted sector composites depend on constituent coverage.
 
-#### Grafiklar, o‘zgaruvchilar va chiziqlar talqini (Word Explanation)
+#### Figures, Variables, and Line Interpretation
 
-- **Grafik 1 (`question 1-4/q3/figures/q3_corr_heatmap.png`):** Sirpanuvchi korrelyatsiya va baza chiziq: yuqori chiziq xom/o‘rtacha korrelyatsiyani, pastki/vertikal urg‘ular esa bozor tebranish kunlarini (Forbes–Rigobon nazorati bilan) aks ettiradi. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
-- **Grafik 2 (`question 1-4/q3/figures/q3_rolling_sector_corr.png`):** Sirpanuvchi korrelyatsiya va baza chiziq: yuqori chiziq xom/o‘rtacha korrelyatsiyani, pastki/vertikal urg‘ular esa bozor tebranish kunlarini (Forbes–Rigobon nazorati bilan) aks ettiradi. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
+- **Figure 1 (`question 1-4/q3/figures/q3_corr_heatmap.png`):** Rolling correlation and baseline where the main curve tracks average co-movement and sharp-swing markers reflect volatility regimes (Forbes-Rigobon context). Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
+- **Figure 2 (`question 1-4/q3/figures/q3_rolling_sector_corr.png`):** Rolling correlation and baseline where the main curve tracks average co-movement and sharp-swing markers reflect volatility regimes (Forbes-Rigobon context). Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
 
 
 
@@ -255,10 +255,10 @@ Around volume spikes on NASDAQ common stocks, do abnormal returns concentrate be
 ## 7. Sensitivity & Limitations
 - Subsetted to top-15 constituents per sector for download speed; delisted tickers excluded.
 
-#### Grafiklar, o‘zgaruvchilar va chiziqlar talqini (Word Explanation)
+#### Figures, Variables, and Line Interpretation
 
-- **Grafik 1 (`question 1-4/q4/figures/q4_post10d_car_by_sector.png`):** Hodisa atrofi dinamikasi: 0-nuqta e’lon/sakrash kuni, ijobiy/salbiy chiziqlar Beat vs. Miss yoki kümülatif anormal daromad (CAR) yo‘nalishini ko‘rsatadi. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
-- **Grafik 2 (`question 1-4/q4/figures/q4_volume_spike_car.png`):** Hodisa atrofi dinamikasi: 0-nuqta e’lon/sakrash kuni, ijobiy/salbiy chiziqlar Beat vs. Miss yoki kümülatif anormal daromad (CAR) yo‘nalishini ko‘rsatadi. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
+- **Figure 1 (`question 1-4/q4/figures/q4_post10d_car_by_sector.png`):** Event-study dynamics anchored at day 0, where positive/negative series contrast Beat vs. Miss or cumulative abnormal return (CAR) paths. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
+- **Figure 2 (`question 1-4/q4/figures/q4_volume_spike_car.png`):** Event-study dynamics anchored at day 0, where positive/negative series contrast Beat vs. Miss or cumulative abnormal return (CAR) paths. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
 
 
 
@@ -266,9 +266,9 @@ Around volume spikes on NASDAQ common stocks, do abnormal returns concentrate be
 
 ## 4. Second Round: Your Sector (Health Care)
 
-### Health Care sektorining 1-raunddagi o‘rni
+### Positioning Health Care in Round 1
 
-NASDAQ bozorida **Health Care** sektori bir tomondan yuqori o‘sishli texnologiya kompaniyalaridan farqli kapital aylanishiga ega bo‘lsa, ikkinchi tomondan siklik sanoatlarga nisbatan alohida regulyator va klinik risk profilini namoyon etadi. Shu bois 2-raundda barcha 5 ta moliyaviy savol (Q5–Q9) aynan Health Care ichidagi sub-sektorlar va kohortlar bo‘yicha chuqurlashtirildi.
+Within NASDAQ common stocks, **Health Care** exhibits distinct capital turnover and regulatory/clinical risk profiles relative to high-growth technology and cyclical industrials, motivating dedicated Financial Statement analysis across Q5-Q9.
 
 
 ### Financial 1 (Q5)
@@ -302,12 +302,12 @@ Do Health Care common stocks with higher operating margins (`OPM`) deliver stron
 ## 7. Sensitivity & Limitations
 - Uses current `yfinance` margin snapshots rather than strictly lagged historical filing dates; survivorship bias applies.
 
-#### Grafiklar, o‘zgaruvchilar va chiziqlar talqini (Word Explanation)
+#### Figures, Variables, and Line Interpretation
 
-- **Grafik 1 (`question 5-6/q5/figures/q5_industry_returns.png`):** Tahliliy grafik: tanlangan o‘zgaruvchilarning taqsimoti, vaqtinchalik o‘zgarishi va mos baza/taqqoslash chiziqlari. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
-- **Grafik 2 (`question 5-6/q5/figures/q5_opm_vs_ret3y_scatter.png`):** Tahliliy grafik: tanlangan o‘zgaruvchilarning taqsimoti, vaqtinchalik o‘zgarishi va mos baza/taqqoslash chiziqlari. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
-- **Grafik 3 (`question 5-6/q5/figures/q5_returns_by_gpa_tertile.png`):** Tahliliy grafik: tanlangan o‘zgaruvchilarning taqsimoti, vaqtinchalik o‘zgarishi va mos baza/taqqoslash chiziqlari. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
-- **Grafik 4 (`question 5-6/q5/figures/q5_returns_by_opm_tertile.png`):** Tahliliy grafik: tanlangan o‘zgaruvchilarning taqsimoti, vaqtinchalik o‘zgarishi va mos baza/taqqoslash chiziqlari. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
+- **Figure 1 (`question 5-6/q5/figures/q5_industry_returns.png`):** Analytical chart summarizing variable distributions, temporal paths, and reference baselines. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
+- **Figure 2 (`question 5-6/q5/figures/q5_opm_vs_ret3y_scatter.png`):** Analytical chart summarizing variable distributions, temporal paths, and reference baselines. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
+- **Figure 3 (`question 5-6/q5/figures/q5_returns_by_gpa_tertile.png`):** Analytical chart summarizing variable distributions, temporal paths, and reference baselines. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
+- **Figure 4 (`question 5-6/q5/figures/q5_returns_by_opm_tertile.png`):** Analytical chart summarizing variable distributions, temporal paths, and reference baselines. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
 
 
 
@@ -348,10 +348,10 @@ $$
 ## 7. Sensitivity & Limitations
 - Uses `yfinance` earnings dates and `XLV` as benchmark; 8-K Item 2.02 intraday timing and micro-cap delistings are not included.
 
-#### Grafiklar, o‘zgaruvchilar va chiziqlar talqini (Word Explanation)
+#### Figures, Variables, and Line Interpretation
 
-- **Grafik 1 (`question 5-6/q6/figures/q6_pead_beat_vs_miss.png`):** Hodisa atrofi dinamikasi: 0-nuqta e’lon/sakrash kuni, ijobiy/salbiy chiziqlar Beat vs. Miss yoki kümülatif anormal daromad (CAR) yo‘nalishini ko‘rsatadi. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
-- **Grafik 2 (`question 5-6/q6/figures/q6_pead_spread_gap.png`):** Hodisa atrofi dinamikasi: 0-nuqta e’lon/sakrash kuni, ijobiy/salbiy chiziqlar Beat vs. Miss yoki kümülatif anormal daromad (CAR) yo‘nalishini ko‘rsatadi. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
+- **Figure 1 (`question 5-6/q6/figures/q6_pead_beat_vs_miss.png`):** Event-study dynamics anchored at day 0, where positive/negative series contrast Beat vs. Miss or cumulative abnormal return (CAR) paths. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
+- **Figure 2 (`question 5-6/q6/figures/q6_pead_spread_gap.png`):** Event-study dynamics anchored at day 0, where positive/negative series contrast Beat vs. Miss or cumulative abnormal return (CAR) paths. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
 
 
 
@@ -404,11 +404,11 @@ $$
 - **1%-trimmed `e_abs_actual`:** mean = -0.18361, median = -0.04104
 - Alpha Vantage free tier (25 requests/day) was expanded to the full Health Care common stock universe (yfinance earnings-dates coverage and missing-price exclusions still apply).
 
-#### Grafiklar, o‘zgaruvchilar va chiziqlar talqini (Word Explanation)
+#### Figures, Variables, and Line Interpretation
 
-- **Grafik 1 (`question_7/figures/q7_error_boxplot_by_industry.png`):** Sektorlararo dispersiya va tarqoqlik: markaziy chiziq/mediana o‘rtacha darajani, yoyilma/kvartillar esa sektorlar orasidagi tafovutni ko‘rsatadi. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
-- **Grafik 2 (`question_7/figures/q7_error_distribution_comparison.png`):** Operatsion marja va rentabellik: ustunlar/nuqtalar sub-sektorlar bo‘yicha rentabellik farqini va winsorlangan daromad bilan bog‘liqligini ko‘rsatadi. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
-- **Grafik 3 (`question_7/figures/q7_optimism_share_by_industry.png`):** Tahliliy grafik: tanlangan o‘zgaruvchilarning taqsimoti, vaqtinchalik o‘zgarishi va mos baza/taqqoslash chiziqlari. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
+- **Figure 1 (`question_7/figures/q7_error_boxplot_by_industry.png`):** Cross-sector dispersion and spread where the center/median line tracks the average regime and quartiles/whiskers capture inter-sector gap. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
+- **Figure 2 (`question_7/figures/q7_error_distribution_comparison.png`):** Operating margin and profitability view comparing sub-industry levels against winsorized return outcomes. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
+- **Figure 3 (`question_7/figures/q7_optimism_share_by_industry.png`):** Analytical chart summarizing variable distributions, temporal paths, and reference baselines. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
 
 
 
@@ -460,10 +460,10 @@ $$
 - Both **Pearson** and **Spearman** correlations are reported above to check robustness against extreme leverage outliers.
 - If sharp-drop period volatility columns (`vol_drop`) are not present in the source CSV, panel decomposition requires pulling daily `^IXIC` peak-to-trough >=10% drawdown dates.
 
-#### Grafiklar, o‘zgaruvchilar va chiziqlar talqini (Word Explanation)
+#### Figures, Variables, and Line Interpretation
 
-- **Grafik 1 (`question_8/figures/q8_industry_debt_vs_vol_scatter.png`):** Tahliliy grafik: tanlangan o‘zgaruvchilarning taqsimoti, vaqtinchalik o‘zgarishi va mos baza/taqqoslash chiziqlari. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
-- **Grafik 2 (`question_8/figures/q8_volatility_by_debt_third.png`):** Tahliliy grafik: tanlangan o‘zgaruvchilarning taqsimoti, vaqtinchalik o‘zgarishi va mos baza/taqqoslash chiziqlari. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
+- **Figure 1 (`question_8/figures/q8_industry_debt_vs_vol_scatter.png`):** Analytical chart summarizing variable distributions, temporal paths, and reference baselines. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
+- **Figure 2 (`question_8/figures/q8_volatility_by_debt_third.png`):** Analytical chart summarizing variable distributions, temporal paths, and reference baselines. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
 
 
 
@@ -511,11 +511,11 @@ $$
 - **Sensitivity checks:** Top book-to-market quintile (top 20%) instead of `PBR < 1`, and ROE-based fundamentals versus full F-score signals.
 - **Limitations:** Current `yfinance` snapshots vs. point-in-time historical equity, missing filings, and survivorship/delisting bias.
 
-#### Grafiklar, o‘zgaruvchilar va chiziqlar talqini (Word Explanation)
+#### Figures, Variables, and Line Interpretation
 
-- **Grafik 1 (`question_9/figures/q9_low_pbr_share_by_industry.png`):** Past PBR kohorti tahlili: boshlang‘ich `0 < PBR < 1` guruhning tiklanish (`PBR >= 1`), pastda qolish yoki chiqib ketish ulushlari. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
-- **Grafik 2 (`question_9/figures/q9_recovery_status.png`):** Tahliliy grafik: tanlangan o‘zgaruvchilarning taqsimoti, vaqtinchalik o‘zgarishi va mos baza/taqqoslash chiziqlari. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
-- **Grafik 3 (`question_9/figures/q9_returns_by_roe_sign.png`):** Past PBR kohorti tahlili: boshlang‘ich `0 < PBR < 1` guruhning tiklanish (`PBR >= 1`), pastda qolish yoki chiqib ketish ulushlari. O‘qish qoidasi: avval o‘zgaruvchilarning o‘lchov birligi (ulush/foiz/indeks) va baza chiziq bilan solishtirmasini tekshiring; agar keskin sakrash ko‘rinsa, uni alohida hodisa yoki oyna uzunligi ta’siri bilan bog‘lang.
+- **Figure 1 (`question_9/figures/q9_low_pbr_share_by_industry.png`):** Low-PBR cohort breakdown separating recovery (PBR >= 1), stayed-low, and disappeared outcomes across ROE and industry groups. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
+- **Figure 2 (`question_9/figures/q9_recovery_status.png`):** Analytical chart summarizing variable distributions, temporal paths, and reference baselines. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
+- **Figure 3 (`question_9/figures/q9_returns_by_roe_sign.png`):** Low-PBR cohort breakdown separating recovery (PBR >= 1), stayed-low, and disappeared outcomes across ROE and industry groups. Reading guide: verify axis units (share, percent, or index) and compare against the baseline; check whether any spike reflects a single-day shock or a rolling-window artifact.
 
 
 
@@ -523,41 +523,39 @@ $$
 
 ## 5. Reports Versus Data
 
-Sanoat va kompaniya hisobotlarida ko‘p uchraydigan «barqaror tiklanish» yoki «prognozlarning bir xil yo‘nalishdagi siljishi» tezislari empirik ma’lumotlar bilan **qisman mos keladi, qisman esa sezilarli farqlanadi**:
-
-- **Mos keladigan jihatlar:** E’lon atrofidagi narx reaksiyalarining ishorasi va sub-sektorlar orasidagi o‘zgaruvchanlik umumiy bozor sharhlari bilan uyg‘un.
-- **Farq qiladigan jihatlar:** Ekstremal qiymatlar (ayniqsa Q7’dagi xom o‘rtacha `-0.13080` va 1% kesilgan o‘rtacha `-0.00089` tafovuti) va delisting/yo‘qolgan narxlar hisobotlardagi soddalashtirilgan xulosalarni o‘zgartiradi.
+- **Where narratives align with data:** Directionality around earnings events and sub-industry dispersion broadly match qualitative commentary on biotech vs. commercial providers.
+- **Where narratives diverge from data:** Extreme values (notably Q7 raw mean `-0.13080` vs. 1%-trimmed mean `-0.00089`) and delisting/missing-price handling materially alter headline claims.
 
 ---
 
 ## 6. Synthesis
 
-To‘qqizta savolning natijalari yagona mantiqiy zanjirni tashkil etadi: bozor kapitallashuvi reytingining barqarorligi (Q1) va sektorlararo dispersiya (Q2) makrotuzilmani belgilaydi; tebranish davrlarida korrelyatsiya va hajm sakrashlari (Q3–Q4) riskning jamlanishini ko‘rsatadi; Health Care kesimida esa rentabellik, PEAD, EPS xatoliklari, qarz/volatillik va PBR tiklanishi (Q5–Q9) fundamental omillarning haqiqiy narxga qanday singishini ochib beradi.
+Across Q1-Q9, rank persistence (Q1) and cross-sector dispersion (Q2) establish structural market context, volatility-linked correlation and volume spikes (Q3-Q4) capture stress transmission, and Health Care fundamentals (Q5-Q9) test how margins, surprises, leverage, and valuation cohorts resolve.
 
 ---
 
 ## 7. Limitations
 
-- **Davr va tanlanma chegaralari:** Tarixiy indeks tarkibining to‘liq bo‘lmagan nuqtalari va delistingdan keyingi ma’lumotlarning yo‘qligi uzoq muddatli xulosalarga cheklov qo‘yadi.
-- **Metodologik sezgirlik:** Oyna uzunligi, `(k, c)` chegaralari va outlierlarni kesish qoidasi o‘rtacha qiymatlarga medianalarga qaraganda kuchliroq ta’sir qiladi.
-- **To‘liq lokal qayta tiklash:** 126 MB hajmdagi raw fayllar GitHub’da saqlanmagani sababli, to‘liq nol-dan qayta hisoblash uchun lokal muhitda xom fayllar yo‘li ko‘rsatilishi zarur.
+- **Period & universe limits:** Incomplete historical index snapshots and missing post-delisting prices constrain long-horizon inference.
+- **Definition sensitivity:** Window lengths, `(k, c)` thresholds, and outlier trimming affect means far more than medians.
+- **Full local rebuild:** Because 126 MB raw files are excluded from GitHub, end-to-end regeneration requires configuring the local raw archive path.
 
 ---
 
 ## 8. References
 
-1. Bernard, V. L., & Thomas, J. K. (1989). Post-earnings-announcement drift: Delayed price response or risk premium? *Journal of Accounting Research*, 27, 1–36.
-2. Chan, L. K. C., Karceski, J., & Lakonishok, J. (2003). The level and persistence of growth rates. *Journal of Finance*, 58(2), 643–684.
-3. Easterwood, J. C., & Nutt, S. R. (1999). Inefficiency in analysts' earnings forecasts: Systematic misreaction or systematic optimism? *Journal of Finance*, 54(5), 1777–1797.
-4. Forbes, K. J., & Rigobon, R. (2002). No contagion, only interdependence: Measuring stock market comovements. *Journal of Finance*, 57(5), 2223–2261.
-5. Novy-Marx, R. (2013). The other side of value: The gross profitability premium. *Journal of Financial Economics*, 108(1), 1–28.
-6. Piotroski, J. D. (2000). Value investing: The use of historical financial statement information to separate winners from losers. *Journal of Accounting Research*, 38, 1–41.
+1. Bernard, V. L., & Thomas, J. K. (1989). Post-earnings-announcement drift: Delayed price response or risk premium? *Journal of Accounting Research*, 27, 1-36.
+2. Chan, L. K. C., Karceski, J., & Lakonishok, J. (2003). The level and persistence of growth rates. *Journal of Finance*, 58(2), 643-684.
+3. Easterwood, J. C., & Nutt, S. R. (1999). Inefficiency in analysts' earnings forecasts: Systematic misreaction or systematic optimism? *Journal of Finance*, 54(5), 1777-1797.
+4. Forbes, K. J., & Rigobon, R. (2002). No contagion, only interdependence: Measuring stock market comovements. *Journal of Finance*, 57(5), 2223-2261.
+5. Novy-Marx, R. (2013). The other side of value: The gross profitability premium. *Journal of Financial Economics*, 108(1), 1-28.
+6. Piotroski, J. D. (2000). Value investing: The use of historical financial statement information to separate winners from losers. *Journal of Accounting Research*, 38, 1-41.
 7. Solnik, B., & Roulet, J. (2000). Dispersion as cross-sectional correlation. *Financial Analysts Journal*.
 
 ---
 
 ## 9. Appendix
 
-- **AI foydalanish jurnali:** [docs/ai_log.md](../docs/ai_log.md)
-- **Talab qilingan paketlar:** [requirements.txt](../requirements.txt)
-- **Arxiv va yordamchi materiallar:** `addiditional/` (eski 1–6 papkalar va tozalash skriptlari), shuningdek har bir savol papkasidagi CSV va PNG fayllar.
+- **AI Use Log:** [docs/ai_log.md](../docs/ai_log.md)
+- **Package Requirements:** [requirements.txt](../requirements.txt)
+- **Archive & Artifacts:** `addiditional/` (legacy Q1-Q6 folders and cleanup scripts), plus per-question CSV and PNG outputs.
