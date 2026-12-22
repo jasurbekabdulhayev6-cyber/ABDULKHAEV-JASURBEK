@@ -12,7 +12,7 @@ In which Health Care industry were analysts' EPS estimates most wrong? How were 
   $$e_{i,q} = \frac{Est_{i,q} - Actual_{i,q}}{|Actual_{i,q}|}$$
 - **Main price-scaled formula:**
   $$e^{P}_{i,q} = \frac{Est_{i,q} - Actual_{i,q}}{P_{i,t^*-11}}$$
-- **Optimism / Lean test:** Share of positive errors ($Est > Actual$) tested against 50% using a two-sided binomial test.
+- **Optimism / Lean test:** Share of positive errors ($`Est > Actual`$) tested against 50% using a two-sided binomial test.
 
 ## 4. Data & Cleaning
 - Source file: `question_7\data\eps_errors.csv`
@@ -22,7 +22,7 @@ In which Health Care industry were analysts' EPS estimates most wrong? How were 
 ## 5. Results
 - **Highest median error industry:** Pharmaceutical Retailers (0.00426)
 - **Lowest median error industry:** Healthcare Plans (-0.00224)
-- **Optimistic share ($Est > Actual$):** 40.6% (6089/15003), binomial test vs 50%: **p = 0.0000**
+- **Optimistic share ($`Est > Actual`$):** 40.6% (6089/15003), binomial test vs 50%: **p = 0.0000**
 - **Consensus path:** Revision columns (`est_90d`, `est_60d`, `est_30d`, `est_7d`) were not found in the input CSV; consensus path plot skipped.
 - Outputs: `figures/q7_error_boxplot_by_industry.png`, `data/q7_industry_summary.csv`, `data/q7_errors_calculated.csv`.
 

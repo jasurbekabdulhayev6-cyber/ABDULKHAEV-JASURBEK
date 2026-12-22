@@ -7,7 +7,7 @@ How persistent are NASDAQ market-cap rankings, which sectors supply Top-30 newco
 - Chan, L. K. C., Karceski, J., & Lakonishok, J. (2003). *The level and persistence of growth rates.* Journal of Finance.
 
 ## 3. Definitions, Calculation Method & Formulas
-- Rank: $R_{i,t} = \text{rank}(-\text{MarketCap}_{i,t})$; mobility: $|\Delta R_i| = |R_{i,end} - R_{i,start}|$.
+- Rank: $`R_{i,t} = \text{rank}(-\text{MarketCap}_{i,t})`$; mobility: $`|\Delta R_i| = |R_{i,end} - R_{i,start}|`$.
 
 ## 4. Data & Cleaning
 - Source: `data\raw\nasdaq_company_info.csv` | Evaluated firms: **3415** (excluding `Unknown` sector).
@@ -23,12 +23,21 @@ How persistent are NASDAQ market-cap rankings, which sectors supply Top-30 newco
 - Delisted firms and missing historical start-cap snapshots can alter Top-30 turnover.
 
 ## Formulas & Persistence Metric (Chan et al., 2003 adaptation)
-- Market-cap rank: $R_{i,t} = \mathrm{rank}(-\mathrm{MarketCap}_{i,t})$
-- Rank shift: $\Delta R_i = R_{i,\mathrm{end}} - R_{i,\mathrm{start}}$, absolute mobility: $|\Delta R_i|$
+- Market-cap rank: $`R_{i,t} = \mathrm{rank}(-\mathrm{MarketCap}_{i,t})`$
+- Rank shift: $`\Delta R_i = R_{i,\mathrm{end}} - R_{i,\mathrm{start}}`$, absolute mobility: $`|\Delta R_i|`$
 - Random baseline:
-  $$\overline{|\Delta R|}_{\mathrm{perm}} = \frac{1}{N}\sum_{i=1}^{N} \left|R_{i,\mathrm{start}} - \pi(R_{i,\mathrm{end}})\right|$$
+
+$$
+\overline{|\Delta R|}_{\mathrm{perm}} = \frac{1}{N}\sum_{i=1}^{N} \left|R_{i,\mathrm{start}} - \pi(R_{i,\mathrm{end}})\right|
+$$
+
 - Top-30 turnover:
-  $$\mathrm{Turnover}_{30} = \frac{|\mathrm{Top30}_{\mathrm{end}} \setminus \mathrm{Top30}_{\mathrm{start}}|}{30}$$
+
+$$
+\mathrm{Turnover}_{30} = \frac{|\mathrm{Top30}_{\mathrm{end}} \setminus \mathrm{Top30}_{\mathrm{start}}|}{30}
+$$
+
+
 
 ## Top-30 Company-Level Comparison (~Dec 2023 vs. Dec 2026)
 - **Survivors (in both Top-30):** 24

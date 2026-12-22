@@ -7,7 +7,7 @@ Around volume spikes on NASDAQ common stocks, do abnormal returns concentrate be
 - Gervais, S., Kaniel, R., & Mingelgrin, D. H. (2001). *The high-volume return premium.* Journal of Finance.
 
 ## 3. Definitions, Calculation Method & Formulas
-- Spike: $V_{i,t} > Q_{0.90}(V_{i, t-49..t})$; market-adjusted CAR relative to NASDAQ composite sector mean.
+- Spike: $`V_{i,t} > Q_{0.90}(V_{i, t-49..t})`$; market-adjusted CAR relative to NASDAQ composite sector mean.
 
 ## 4. Data & Cleaning
 - Total volume-spike events: **11898** across NASDAQ common stocks (no ETF proxies).

@@ -12,7 +12,7 @@ Were sectors/industries with higher debt ratios more volatile? How does this rel
   $$DR_i = \frac{\text{TotalLiabilities}_i}{\text{Equity}_i}$$
 - **Annualized return volatility:**
   $$\sigma_i = \text{sd}(r_{i,t}) \sqrt{252}$$
-- **Negative equity exclusion:** Firms with non-positive equity ($Equity \le 0$) or negative debt ratio are excluded and reported.
+- **Negative equity exclusion:** Firms with non-positive equity ($`Equity \le 0`$) or negative debt ratio are excluded and reported.
 
 ## 4. Data & Cleaning
 - Source file: `question_8\data\debt_vol.csv`

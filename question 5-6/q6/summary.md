@@ -7,11 +7,20 @@ How quickly do NASDAQ Health Care stock prices absorb earnings surprises (`Beat`
 - **Bernard, V. L., & Thomas, J. K. (1989).** *Post-earnings-announcement drift: Delayed price response or risk premium?* Journal of Accounting Research, 27, 1–36.
 
 ## 3. Definitions, Calculation Method & Formulas
-- Abnormal return: $AR_{i,\tau} = r_{i,\tau} - r_{\mathrm{XLV},\tau}$.
+- Abnormal return: $`AR_{i,\tau} = r_{i,\tau} - r_{\mathrm{XLV},\tau}`$.
 - Cumulative abnormal return:
-  $$\mathrm{CAR}_{i}[a,b] = \sum_{\tau=a}^{b} AR_{i,\tau}$$
+
+$$
+\mathrm{CAR}_{i}[a,b] = \sum_{\tau=a}^{b} AR_{i,\tau}
+$$
+
 - Surprise spread:
-  $$g(\tau) = \overline{\mathrm{CAR}}_{\mathrm{Beat}}(\tau) - \overline{\mathrm{CAR}}_{\mathrm{Miss}}(\tau)$$
+
+$$
+g(\tau) = \overline{\mathrm{CAR}}_{\mathrm{Beat}}(\tau) - \overline{\mathrm{CAR}}_{\mathrm{Miss}}(\tau)
+$$
+
+
 
 ## 4. Data & Cleaning
 - Total earnings events analyzed (days `[-5, +20]`): **1655** (sourced from `question_7/data/eps_errors.csv` + `yfinance` prices).

@@ -9,7 +9,12 @@ How wide is the cumulative return gap across NASDAQ sectors, and how does monthl
 ## 3. Definitions, Calculation Method & Formulas
 - Cap-weighted NASDAQ sector returns from constituent common stocks (no ETF proxies).
 - Monthly dispersion:
-  $$\sigma_t = \mathrm{sd}_{s}(r_{s,t})$$
+
+$$
+\sigma_t = \mathrm{sd}_{s}(r_{s,t})
+$$
+
+
 
 ## 4. Data & Cleaning
 - Built directly from NASDAQ common stocks in `data/raw/` (top 15 by market cap per sector with available price history).

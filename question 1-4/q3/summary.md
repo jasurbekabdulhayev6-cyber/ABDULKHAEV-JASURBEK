@@ -7,7 +7,7 @@ Do NASDAQ sectors move together, and does sharp-day correlation remain elevated 
 - Forbes, K. J., & Rigobon, R. (2002). *No contagion, only interdependence.* Journal of Finance.
 
 ## 3. Definitions, Calculation Method & Formulas
-- Forbes-Rigobon adjustment: $\rho^* = \rho / \sqrt{1 + \delta(1-\rho^2)}$ on NASDAQ sector return series.
+- Forbes-Rigobon adjustment: $`\rho^* = \rho / \sqrt{1 + \delta(1-\rho^2)}`$ on NASDAQ sector return series.
 
 ## 4. Data & Cleaning
 - Computed from NASDAQ common-stock sector panels (no ETF proxies).

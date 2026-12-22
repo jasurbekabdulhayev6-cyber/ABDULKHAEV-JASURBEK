@@ -8,9 +8,9 @@ Do Health Care common stocks with higher operating margins (`OPM`) deliver stron
 - Shows profitable firms outperform unprofitable peers; we test both `OPM` and Novy-Marx's gross profitability (`GPA = GrossProfit / TotalAssets`).
 
 ## 3. Definitions, Calculation Method & Formulas
-- Operating margin: $\mathrm{OPM} = \mathrm{OperatingIncome} / \mathrm{Revenue}$.
-- Gross profitability: $\mathrm{GPA} = \mathrm{GrossProfit} / \mathrm{TotalAssets}$.
-- 3-year return: $R_{3Y} = (P_{\mathrm{end}} / P_{\mathrm{start}}) - 1$, winsorized at 1%–99%.
+- Operating margin: $`\mathrm{OPM} = \mathrm{OperatingIncome} / \mathrm{Revenue}`$.
+- Gross profitability: $`\mathrm{GPA} = \mathrm{GrossProfit} / \mathrm{TotalAssets}`$.
+- 3-year return: $`R_{3Y} = (P_{\mathrm{end}} / P_{\mathrm{start}}) - 1`$, winsorized at 1%–99%.
 
 ## 4. Data & Cleaning
 - Universe: NASDAQ Health Care common stocks (**885** tickers); valid `OPM` + 3Y return pairs: **880**.
