@@ -4,3 +4,6 @@ data/processed/*
 .venv/
 __pycache__/
 *.log
+nul
+*.csv.gz
+*.pyc
