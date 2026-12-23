@@ -7,3 +7,6 @@ __pycache__/
 nul
 *.csv.gz
 *.pyc
+
+addiditional/_archive_scripts/
+
