@@ -954,44 +954,6 @@ Dropping disappeared/delisted firms upward-biases recovery rates. Keeping all th
 
 ## 5. Reports Versus Data
 
-- **Where industry narratives align with data:** Qualitative commentary on earnings-news sensitivity and sub-industry dispersion matches the directional separation seen in Q6 and Q9.
-- **Where narratives diverge from data:** Simplified headlines often overlook extreme-value distortion (exemplified by Q7 raw mean `-0.13080` vs. 1%-trimmed mean `-0.00089`) and survivorship bias from delisted firms.
-
----
-
-## 6. Synthesis
-
-Together, Q1-Q9 form a unified empirical narrative: rank persistence (Q1) and cross-sector dispersion (Q2) define the macro landscape; volatility-adjusted co-movement (Q3) and volume shocks (Q4) reveal stress transmission; and Health Care fundamentals (Q5-Q9) test whether profitability, earnings surprises, leverage, and valuation ratios translate into durable price behavior.
-
----
-
-## 7. Limitations
-
-- **Period & universe scope:** Historical constituent gaps and post-delisting missing prices constrain long-horizon inference.
-- **Definition sensitivity:** Window lengths, `(k, c)` thresholds, and outlier trimming materially alter means relative to medians.
-- **Local raw data dependency:** Because raw files (~126 MB each) are excluded from GitHub, end-to-end regeneration from scratch requires configuring a local raw data path.
-
----
-
-## 8. References
-
-1. Bernard, V. L., & Thomas, J. K. (1989). Post-earnings-announcement drift: Delayed price response or risk premium? *Journal of Accounting Research*, 27, 1-36.
-2. Chan, L. K. C., Karceski, J., & Lakonishok, J. (2003). The level and persistence of growth rates. *Journal of Finance*, 58(2), 643-684.
-3. Easterwood, J. C., & Nutt, S. R. (1999). Inefficiency in analysts' earnings forecasts: Systematic misreaction or systematic optimism? *Journal of Finance*, 54(5), 1777-1797.
-4. Forbes, K. J., & Rigobon, R. (2002). No contagion, only interdependence: Measuring stock market comovements. *Journal of Finance*, 57(5), 2223-2261.
-5. Novy-Marx, R. (2013). The other side of value: The gross profitability premium. *Journal of Financial Economics*, 108(1), 1-28.
-6. Piotroski, J. D. (2000). Value investing: The use of historical financial statement information to separate winners from losers. *Journal of Accounting Research*, 38, 1-41.
-7. Solnik, B., & Roulet, J. (2000). Dispersion as cross-sectional correlation. *Financial Analysts Journal*.
-
----
-
-## 9. Appendix
-
-- **AI Use Log:** [docs/ai_log.md](../docs/ai_log.md)
-- **Requirements:** [requirements.txt](../requirements.txt)
-- **Legacy Archive:** `addiditional/` (consolidated Q1-Q6 archive and cleanup scripts).
-## 5. Reports Versus Data
-
 This section clarifies the difference between the narrative statements in the report and the underlying NASDAQ dataset. Financial research reports naturally summarize patterns using averages, group labels, and visual trends, whereas the raw and processed CSV files contain missing values, delayed filings, extreme observations, and excluded tickers.
 
 * **Sample Coverage and Filtering:** Not every company in the initial download enters every calculation. Firms with insufficient price history, missing analyst consensus estimates, or `Unknown` industry classifications are filtered out. Consequently, a statement about "the overall market" refers strictly to the cleaned, matched subset analyzed for that specific research question.
