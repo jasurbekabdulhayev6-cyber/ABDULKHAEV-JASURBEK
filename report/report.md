@@ -1019,23 +1019,3 @@ This section clarifies the difference between the narrative statements in the re
 * **Sample Coverage and Filtering:** Not every company in the initial download enters every calculation. Firms with insufficient price history, missing analyst consensus estimates, or `Unknown` industry classifications are filtered out. Consequently, a statement about "the overall market" refers strictly to the cleaned, matched subset analyzed for that specific research question.
 * **Aggregation Effects:** When daily or quarterly records are aggregated to the sector or market level, a small number of large or highly volatile companies can disproportionately influence the reported mean. Narrative conclusions should therefore always be read alongside observation counts (`N`), medians, and dispersion measures.
 * **Consistency Between Formulas and Code:** Because small differences in event windows, scaling denominators, or missing-data handling can alter numerical outputs, each analytical section explicitly references its source folder (for example, `question 5-6/q6/` or `question_7/`) so that every reported figure can be traced directly back to its underlying output table.
-
-## 6. Synthesis
-
-Viewed together, the analyses across all research questions reveal a consistent picture of how NASDAQ stocks—and the Health Care sector in particular—behave across regimes, announcements, and valuation metrics:
-
-* **Dynamic Market Composition:** Leadership and representation in top rankings shift over time. Aggregate market performance does not reflect a fixed set of companies, making time-aware sampling essential when interpreting cross-sectional trends.
-* **Co-Movement Versus Contagion:** Raw pairwise correlations across sectors typically rise during high-volatility days. However, once variance increases are accounted for via the Forbes–Rigobon adjustment, part of that apparent jump reflects a mechanical volatility effect rather than a fundamental shift in cross-sector transmission.
-* **Post-Earnings Drift and Benchmark Sensitivity:** Stocks that beat consensus earnings estimates (`Actual > Est`) tend to follow a different post-announcement trajectory than those that miss (`Actual < Est`), consistent with Post-Earnings Announcement Drift (PEAD). At the same time, the magnitude of Cumulative Abnormal Return (CAR) depends heavily on the chosen event window (`-5` to `+20` trading days) and the sector benchmark (`XLV`).
-* **Denominator Sensitivity in Forecast Errors:** Raw earnings forecast error measures become unstable when realized EPS approaches zero. Scaling by lagged stock price (`e_price_scaled`) and pairing means with medians or `1%`-trimmed averages produces substantially more reliable comparisons.
-* **Overall Takeaway:** Robust financial conclusions require evaluating signal direction, statistical stability (robust location measures), and data quality simultaneously rather than relying on a single headline metric.
-
-## 7. Limitations
-
-Readers should interpret these findings with the following empirical and methodological limitations in mind:
-
-* **Data Completeness and Survivorship Bias:** Records with missing financial fields, short trading histories, or delisted status may be excluded from specific tests. This can make surviving, well-covered firms appear somewhat more stable than the full historical universe.
-* **Benchmark and Sub-Sector Granularity:** Using `XLV` as a single Health Care benchmark captures broad sector movement but may mask meaningful differences among sub-industries such as biotechnology, pharmaceuticals, and medical devices.
-* **Heteroskedasticity and Regime Definitions:** Financial return variance changes over time. Adjustments such as Forbes–Rigobon rely on how "ordinary" and "high-volatility" regimes are defined; alternative thresholds can shift adjusted correlation levels.
-* **Small Denominators and Extreme Values:** Ratios involving near-zero realized or estimated EPS can produce extreme spikes. While `1%` trimming and medians mitigate distortion, trimming also removes genuine tail events that may carry economic information during sharp market swings.
-* **Associational Rather Than Causal Scope:** This study documents empirical patterns, event-window dynamics, and statistical associations. It does not constitute a randomized experiment or a fully identified structural causal model.
