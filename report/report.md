@@ -320,6 +320,7 @@ $$
 $$
 
 
+
 - **Relative variance increase on big-move days:**
 
 $$
