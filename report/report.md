@@ -584,7 +584,7 @@ $$
 - **Cumulative abnormal return:**
 
 $$
-\mathrm{CAR}_i(\tau) = \sum_{t=t^{*}-5}^{t^{*+\tau}}\left(r_{i,t} - R_{\mathrm{XLV},t}\right)
+\mathrm{CAR}_i(\tau) = \sum_{t=t^{*}-5}^{t^{*}+\tau}\left(r_{i,t} - R_{\mathrm{XLV},t}\right)
 $$
 
 **Calculation Procedure:**
