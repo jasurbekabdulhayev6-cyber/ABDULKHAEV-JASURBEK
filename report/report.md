@@ -67,7 +67,11 @@ Empirical financial datasets drawn from public equities rarely satisfy textbook 
 - **Stock splits, corporate actions, and extreme single-day moves:** Raw unadjusted closing prices create artificial jumps on split or reverse-split dates, which are common among smaller Health Care and biotechnology issuers. All return and event-study calculations rely on **split- and dividend-adjusted price series** wherever available. In addition, rolling-window metrics (such as Q3's pairwise correlations) are visually and numerically audited for single-day extreme outliers that produce flat, rectangular plateaus lasting exactly one window length.
 - **Extreme accounting ratios and near-zero denominators:** Within Health Care, pre-revenue biotechnology firms and companies near breakeven frequently report tiny revenues, near-zero realized EPS, or negative book equity. Dividing by these near-zero denominators produces explosive raw ratios that dominate unadjusted means and OLS slopes (for example, in Q5 operating margins, Q7 analyst EPS forecast errors, and Q8 debt ratios). To preserve transparency, both raw and robust statistics are examined side by side: **medians, 1%-trimmed means, winsorization, and price-scaled alternatives** (such as scaling Q7 EPS errors by lagged stock price $P_{t^{*}-11}$) are used so that a handful of extreme observations do not overturn the core economic conclusion.
 - **Large raw files (>100 MB) and version-control limits:** The consolidated raw financial archive (`data/raw/nasdaq_annual_financials.csv`, ~126 MB) and its incremental extraction checkpoint (`data/raw/checkpoints/annual_fin_ckpt.csv`, ~126 MB) exceed GitHub's 100 MB single-file upload limit. Both files are explicitly excluded via `.gitignore` and stored locally outside the remote repository, while all lightweight processed CSV outputs, analytical scripts, and PNG figures required to inspect every result remain tracked inside GitHub.
-- **Identifier integrity, path hygiene, and rendering standards:** Ticker symbols are parsed strictly as **strings** to prevent accidental coercion or truncation of special symbols. All local Windows file paths (`./` prefixes and machine-specific usernames) are stripped from active documentation to ensure repository portability. Finally, mathematical formulas in GitHub-flavored Markdown use standalone `$$...$$` display blocks with GitHub-safe LaTeX macros so that every equation renders consistently without MathJax errors.
+- **Identifier integrity, path hygiene, and rendering standards:** Ticker symbols are parsed strictly as **strings** to prevent accidental coercion or truncation of special symbols. All local Windows file paths (`./` prefixes and machine-specific usernames) are stripped from active documentation to ensure repository portability. Finally, mathematical formulas in GitHub-flavored Markdown use standalone `
+$$
+...
+$$
+` display blocks with GitHub-safe LaTeX macros so that every equation renders consistently without MathJax errors.
 ---
 
 ## 3. First Round: Common Questions 1-4
@@ -75,9 +79,9 @@ Empirical financial datasets drawn from public equities rarely satisfy textbook 
 ### Common Question 1: Market-Cap Rank Persistence and Sector Mobility
 
 #### 1. Question
-Copy of original question: How persistent are top market-cap rankings over time, and how large are rank movements across sectors? (Sub-items: retention in Top-30, newcomers vs. dropouts, rank mobility by sector, comparison against a random baseline, treatment of new listings and delistings.)
+How persistent are top market-cap rankings over time, and how large are rank movements across sectors? (Sub-items: retention in Top-30, newcomers vs. dropouts, rank mobility by sector, comparison against a random baseline, treatment of new listings and delistings.)
 
-**Operationalization:** I operationalized Top-30 persistence as the count and turnover share of firms present in both the start (~Dec 2023) and end (Dec 2026) Top-30 market-cap sets, and sector rank mobility as the mean absolute rank change |R_end - R_start|.
+**Measurement Approach:** I measured Top-30 persistence as the count and turnover share of firms present in both the start (~Dec 2023) and end (Dec 2026) Top-30 market-cap sets, and sector rank mobility as the mean absolute rank change |R_end - R_start|.
 
 #### 2. Prior Research
 Chan, Karceski, and Lakonishok (2003, Journal of Finance) examined the level and persistence of corporate growth rates and size leadership, showing that historical dominance decays slowly rather than resetting randomly each period. No separate Korean-market equivalent study was cited for this NASDAQ universe, which is explicitly noted as a scope boundary.
@@ -86,7 +90,7 @@ Chan, Karceski, and Lakonishok (2003, Journal of Finance) examined the level and
 - **Market-cap rank at date t:**
 
 $$
-R_{i,t} = \operatorname{rank}(-\mathrm{MarketCap}_{i,t})
+R_{i,t} = \mathrm{rank}(-\mathrm{MarketCap}_{i,t})
 $$
 
 - **Individual rank shift & absolute mobility:**
@@ -191,9 +195,9 @@ Restricting the sample strictly to surviving firms (inner join) mechanically und
 ### Common Question 2: Cross-Sector Return Dispersion and Driving Sectors
 
 #### 1. Question
-Copy of original question: How did sector returns diverge over the period, and which sectors drove the gap? (Sub-items: market-cap weighted vs. equal-weighted sector returns, cross-sector variance/dispersion over time, cumulative return gap between leading and lagging sectors.)
+How did sector returns diverge over the period, and which sectors drove the gap? (Sub-items: market-cap weighted vs. equal-weighted sector returns, cross-sector variance/dispersion over time, cumulative return gap between leading and lagging sectors.)
 
-**Operationalization:** I measured sector performance using cumulative simple returns over the 3-year window and cross-sector dispersion as the variance of sector returns around the cross-sectional mean.
+**Measurement Approach:** I measured sector performance using cumulative simple returns over the 3-year window and cross-sector dispersion as the variance of sector returns around the cross-sectional mean.
 
 #### 2. Prior Research
 Solnik and Roulet (2000, Financial Analysts Journal) framed cross-sectional return dispersion as a structural counterpart to correlation, showing that wide dispersion implies sector-specific shocks dominate common market movement.
@@ -282,9 +286,9 @@ Using equal-weighted instead of market-cap weighted sector returns reduces the i
 ### Common Question 3: Sector Co-Movement and Forbes-Rigobon Adjustment
 
 #### 1. Question
-Copy of original question: How do pairwise correlations between sectors change during sharp market swings compared to ordinary days? (Sub-items: rolling average correlation, ordinary vs. high-volatility days, down days vs. up days, Forbes-Rigobon heteroskedasticity adjustment.)
+How do pairwise correlations between sectors change during sharp market swings compared to ordinary days? (Sub-items: rolling average correlation, ordinary vs. high-volatility days, down days vs. up days, Forbes-Rigobon heteroskedasticity adjustment.)
 
-**Operationalization:** I measured sector co-movement using mean pairwise return correlation across K sectors and evaluated high-volatility regimes both raw and after the Forbes-Rigobon (2002) adjustment.
+**Measurement Approach:** I measured sector co-movement using mean pairwise return correlation across K sectors and evaluated high-volatility regimes both raw and after the Forbes-Rigobon (2002) adjustment.
 
 #### 2. Prior Research
 Forbes and Rigobon (2002, Journal of Finance) demonstrated that sample correlation automatically rises during high-volatility episodes even when the true underlying transmission mechanism is unchanged ('no contagion, only interdependence').
@@ -293,7 +297,7 @@ Forbes and Rigobon (2002, Journal of Finance) demonstrated that sample correlati
 - **Mean pairwise sector correlation:**
 
 $$
-\bar{\rho} = \frac{2}{K(K-1)}\sum_{a<b}\rho_{a,b}
+\overline{\rho} = \frac{2}{K(K-1)}\sum_{a<b}\rho_{a,b}
 $$
 
 - **Relative variance increase on big-move days:**
@@ -366,9 +370,9 @@ Rolling-window plots must be checked against single extreme shock days, which cr
 ### Common Question 4: Volume Surges and Post-Spike Return Behavior
 
 #### 1. Question
-Copy of original question: What happens to stock returns following unusual trading volume surges? (Sub-items: definition of surge using lookback window k and multiplier c, post-surge horizons h = 5, 10, 20 trading days, excess return vs. market baseline, sensitivity to k and c.)
+What happens to stock returns following unusual trading volume surges? (Sub-items: definition of surge using lookback window k and multiplier c, post-surge horizons h = 5, 10, 20 trading days, excess return vs. market baseline, sensitivity to k and c.)
 
-**Operationalization:** I defined a volume surge day as trading volume exceeding c times the trailing k-day average volume, then tracked cumulative raw and excess returns over h = 5, 10, and 20 days.
+**Measurement Approach:** I defined a volume surge day as trading volume exceeding c times the trailing k-day average volume, then tracked cumulative raw and excess returns over h = 5, 10, and 20 days.
 
 #### 2. Prior Research
 Prior event-study literature links abnormal trading volume shocks to information arrival and investor attention, where initial price pressure can either continue (momentum/underreaction) or partially reverse (liquidity shock) over subsequent trading weeks.
@@ -458,9 +462,9 @@ Within the NASDAQ common stock universe, **Health Care** displays a distinct ris
 ### Financial Question 1: Operating Margin and Long-Run Returns in Health Care
 
 #### 1. Question
-Copy of original question: How does operating profitability relate to subsequent stock returns within Health Care? (Sub-items: operating margin definition, margin change vs. originally high margin, sub-industry differences, winsorization / outlier treatment.)
+How does operating profitability relate to subsequent stock returns within Health Care? (Sub-items: operating margin definition, margin change vs. originally high margin, sub-industry differences, winsorization / outlier treatment.)
 
-**Operationalization:** I measured operating profitability via operating margin (OPM) and gross profitability proxies, linking them to 3-year Health Care stock returns across sub-industries.
+**Measurement Approach:** I measured operating profitability via operating margin (OPM) and gross profitability proxies, linking them to 3-year Health Care stock returns across sub-industries.
 
 #### 2. Prior Research
 Novy-Marx (2013, Journal of Financial Economics) showed that profitability ratios predict cross-sectional returns alongside value factors, motivating tests of whether high or improving Health Care margins earn superior subsequent returns.
@@ -542,9 +546,9 @@ Raw mean returns and OLS slopes are heavily pulled by a handful of extreme Healt
 ### Financial Question 2: Post-Earnings Announcement Drift (PEAD) in Health Care
 
 #### 1. Question
-Copy of original question: How do Health Care stock prices react before and after earnings announcements? (Sub-items: announcement date t*, Beat vs. Miss earnings surprise, cumulative abnormal return window around t*, duration of reaction.)
+How do Health Care stock prices react before and after earnings announcements? (Sub-items: announcement date t*, Beat vs. Miss earnings surprise, cumulative abnormal return window around t*, duration of reaction.)
 
-**Operationalization:** I tracked 1,655 Health Care earnings events over the [-5, +20] trading-day window around announcement date t*, benchmarking abnormal returns against the XLV Health Care ETF.
+**Measurement Approach:** I tracked 1,655 Health Care earnings events over the [-5, +20] trading-day window around announcement date t*, benchmarking abnormal returns against the XLV Health Care ETF.
 
 #### 2. Prior Research
 Bernard and Thomas (1989, Journal of Accounting Research) documented post-earnings-announcement drift (PEAD), where positive earnings surprises continue to outperform negative surprises for weeks after the initial release.
@@ -559,7 +563,7 @@ $$
 - **Cumulative abnormal return:**
 
 $$
-\mathrm{CAR}_i(\tau) = \sum_{t=t^*-5}^{t^*+\tau}\left(r_{i,t} - R_{\mathrm{XLV},t}\right)
+\mathrm{CAR}_i(\tau) = \sum_{t=t^{*}-5}^{t^{*+\tau}}\left(r_{i,t} - R_{\mathrm{XLV},t}\right)
 $$
 
 **Calculation Procedure:**
@@ -632,9 +636,9 @@ Extending or shortening the event window and excluding small-cap illiquid biotec
 ### Financial Question 3: Analyst EPS Forecast Errors and Optimism Bias
 
 #### 1. Question
-Copy of original question: Are analyst earnings estimates systematically optimistic or pessimistic, and how should forecast error be scaled? (Sub-items: course guide formula, alternative price-scaled formula, share of positive errors tested against 50%.)
+Are analyst earnings estimates systematically optimistic or pessimistic, and how should forecast error be scaled? (Sub-items: course guide formula, alternative price-scaled formula, share of positive errors tested against 50%.)
 
-**Operationalization:** I evaluated 15,003 valid Health Care EPS forecast observations using both the |Actual|-scaled course formula and a price-scaled error formula, checking optimism with a two-sided binomial test.
+**Measurement Approach:** I evaluated 15,003 valid Health Care EPS forecast observations using both the |Actual|-scaled course formula and a price-scaled error formula, checking optimism with a two-sided binomial test.
 
 #### 2. Prior Research
 Easterwood and Nutt (1999, Journal of Finance) analyzed inefficiency in analysts' earnings forecasts, showing systematic optimism driven by underreaction to bad news and overreaction to good news.
@@ -649,7 +653,7 @@ $$
 - **Main price-scaled formula:**
 
 $$
-e^{P}_{i,q} = \frac{\mathrm{Est}_{i,q} - \mathrm{Actual}_{i,q}}{P_{i,t^*-11}}
+e^{P}_{i,q} = \frac{\mathrm{Est}_{i,q} - \mathrm{Actual}_{i,q}}{P_{i,t^{*-11}}}
 $$
 
 **Calculation Procedure:**
@@ -694,7 +698,7 @@ $$
 - Main price-scaled formula:
 
 $$
-e^{P}_{i,q} = \frac{\mathrm{Est}_{i,q} - \mathrm{Actual}_{i,q}}{P_{i,t^*-11}}
+e^{P}_{i,q} = \frac{\mathrm{Est}_{i,q} - \mathrm{Actual}_{i,q}}{P_{i,t^{*-11}}}
 $$
 
 - **Optimism / Lean test:** Share of positive errors ($`Est > Actual`$) tested against 50% using a two-sided binomial test.
@@ -734,9 +738,9 @@ This is a textbook case where changing a single definition (raw mean vs. 1%-trim
 ### Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility
 
 #### 1. Question
-Copy of original question: Do higher-debt Health Care firms experience larger price swings during sharp market declines compared to ordinary days? (Sub-items: debt ratio definition, sharp-decline vs. ordinary day volatility, group comparison.)
+Do higher-debt Health Care firms experience larger price swings during sharp market declines compared to ordinary days? (Sub-items: debt ratio definition, sharp-decline vs. ordinary day volatility, group comparison.)
 
-**Operationalization:** I defined leverage as total liabilities divided by total equity and compared daily return standard deviation on sharp-decline days versus ordinary trading days.
+**Measurement Approach:** I defined leverage as total liabilities divided by total equity and compared daily return standard deviation on sharp-decline days versus ordinary trading days.
 
 #### 2. Prior Research
 Financial leverage amplifies equity return volatility during market downturns because fixed debt claims increase residual cash-flow sensitivity (classic operating and financial leverage effect).
@@ -835,9 +839,9 @@ Firms with near-zero or negative book equity produce extreme debt ratios; separa
 ### Financial Question 5: Low-PBR Cohort Recovery and ROE Stratification
 
 #### 1. Question
-Copy of original question: Among Health Care firms starting at low PBR (PBR < 1), how many recover to PBR >= 1, stay low, or disappear, and how does ROE separate winners from losers? (Sub-items: start PBR definition, outcome states, ROE split, industry clustering.)
+Among Health Care firms starting at low PBR (PBR < 1), how many recover to PBR >= 1, stay low, or disappear, and how does ROE separate winners from losers? (Sub-items: start PBR definition, outcome states, ROE split, industry clustering.)
 
-**Operationalization:** I tracked the initial 0 < PBR < 1 Health Care cohort across end-of-period states (recovered PBR >= 1, stayed low PBR < 1, or disappeared/missing) stratified by ROE.
+**Measurement Approach:** I tracked the initial 0 < PBR < 1 Health Care cohort across end-of-period states (recovered PBR >= 1, stayed low PBR < 1, or disappeared/missing) stratified by ROE.
 
 #### 2. Prior Research
 Piotroski (2000, Journal of Accounting Research) showed that among low-PBR ('value') firms, simple financial-strength signals such as profitability (ROE/ROA) separate recovering winners from persistent value traps.
