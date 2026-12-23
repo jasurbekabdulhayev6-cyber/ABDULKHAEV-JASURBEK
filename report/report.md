@@ -319,10 +319,6 @@ $$
 \bar{\rho} = \frac{2}{K(K-1)} \sum_{a < b} \rho_{a,b}
 $$
 
-
-
-
-
 - **Relative variance increase on big-move days:**
 
 $$
@@ -586,10 +582,8 @@ $$
 - **Cumulative abnormal return:**
 
 $$
-$$\mathrm{CAR}_i(\tau) = \sum_{t = t^{*} - 5}^{t^{*} + \tau} (r_{i,t} - R_{\mathrm{XLV},t})$$
+\mathrm{CAR}_i(\tau) = \sum_{t = t^{*} - 5}^{t^{*} + \tau} (r_{i,t} - R_{\mathrm{XLV},t})
 $$
-
-
 
 **Calculation Procedure:**
 - Step 1: Anchor each quarterly announcement at event day t* = 0.
@@ -626,10 +620,8 @@ How quickly do NASDAQ Health Care stock prices absorb earnings surprises (`Beat`
 - Cumulative abnormal return:
 
 $$
-$$\mathrm{CAR}_i(\tau) = \sum_{t = t^{*} - 5}^{t^{*} + \tau} (r_{i,t} - R_{\mathrm{XLV},t})$$
+\mathrm{CAR}_i(\tau) = \sum_{t = t^{*} - 5}^{t^{*} + \tau} (r_{i,t} - R_{\mathrm{XLV},t})
 $$
-
-
 
 - Surprise spread:
 
