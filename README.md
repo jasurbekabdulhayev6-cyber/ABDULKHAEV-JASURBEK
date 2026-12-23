@@ -20,3 +20,48 @@ Final project for statistical consultation on NASDAQ common stocks and the Healt
 1. pip install -r requirements.txt
 2. Set raw data path via environment variable (not hardcoded).
 3. Run scripts in code/ in numerical order.
+
+## Figure ? Code ? CSV Mapping
+
+| Figure | Code | Source CSV |
+| :--- | :--- | :--- |
+| `figures/fig01_common1_sector_snapshot.png` | `code/02_download_prices_and_common1.py / code/06_common1_market_cap.py` | `data/processed/` |
+| `figures/fig01_top30_slope.png` | `code/02_download_prices_and_common1.py / code/06_common1_market_cap.py` | `data/processed/` |
+| `figures/fig02_sector_rank_moves.png` | `code/` | `data/processed/` |
+| `question 1-4/q1/figures/q1_firm_count_by_sector.png` | `code/` | `data/processed/` |
+| `question 1-4/q1/figures/q1_rank_move_by_sector.png` | `code/` | `data/processed/` |
+| `question 1-4/q1/figures/q1_top30_company_rank_comparison.png` | `code/02_download_prices_and_common1.py / code/06_common1_market_cap.py` | `data/processed/` |
+| `question 1-4/q1/figures/q1_top30_newcomers_by_sector.png` | `code/02_download_prices_and_common1.py / code/06_common1_market_cap.py` | `data/processed/` |
+| `question 1-4/q2/figures/q2_monthly_dispersion.png` | `code/` | `data/processed/` |
+| `question 1-4/q2/figures/q2_sector_cum_returns.png` | `code/` | `data/processed/` |
+| `question 1-4/q3/figures/q3_corr_heatmap.png` | `code/` | `data/processed/` |
+| `question 1-4/q3/figures/q3_rolling_sector_corr.png` | `code/` | `data/processed/` |
+| `question 1-4/q4/figures/q4_post10d_car_by_sector.png` | `code/` | `data/processed/` |
+| `question 1-4/q4/figures/q4_volume_spike_car.png` | `code/` | `data/processed/` |
+| `question 5-6/q5/figures/q5_industry_returns.png` | `code/` | `data/processed/` |
+| `question 5-6/q5/figures/q5_opm_vs_ret3y_scatter.png` | `code/` | `data/processed/` |
+| `question 5-6/q5/figures/q5_returns_by_gpa_tertile.png` | `code/` | `data/processed/` |
+| `question 5-6/q5/figures/q5_returns_by_opm_tertile.png` | `code/` | `data/processed/` |
+| `question 5-6/q6/figures/q6_pead_beat_vs_miss.png` | `code/` | `data/processed/` |
+| `question 5-6/q6/figures/q6_pead_spread_gap.png` | `code/` | `data/processed/` |
+| `question 8/output/chart1_asset_turnover_by_sector.png` | `question 8/question8_analysis.py` | `question 8/output/question8_results.csv` |
+| `question 8/output/chart2_at_positive_vs_negative.png` | `question 8/question8_analysis.py` | `question 8/output/question8_results.csv` |
+| `question 8/output/chart3_top_bottom_at_sectors.png` | `question 8/question8_analysis.py` | `question 8/output/question8_results.csv` |
+| `question 8/output/chart4_at_quintile_by_sector.png` | `question 8/question8_analysis.py` | `question 8/output/question8_results.csv` |
+| `question 8/output/chart5_at_vs_revenue_growth.png` | `question 8/question8_analysis.py` | `question 8/output/question8_results.csv` |
+| `question 9/output/chart1_pb_by_sector.png` | `question 9/question9_analysis.py` | `question 9/output/question9_results.csv` |
+| `question 9/output/chart2_pb_lt1_vs_ge1.png` | `question 9/question9_analysis.py` | `question 9/output/question9_results.csv` |
+| `question 9/output/chart3_top_bottom_pb_sectors.png` | `question 9/question9_analysis.py` | `question 9/output/question9_results.csv` |
+| `question 9/output/chart4_pb_quintile_by_sector.png` | `question 9/question9_analysis.py` | `question 9/output/question9_results.csv` |
+| `question 9/output/chart5_pb_vs_marketcap.png` | `question 9/question9_analysis.py` | `question 9/output/question9_results.csv` |
+| `question_7/figures/q7_error_boxplot_by_industry.png` | `code/` | `data/processed/` |
+| `question_7/figures/q7_error_distribution_comparison.png` | `code/` | `data/processed/` |
+| `question_7/figures/q7_optimism_share_by_industry.png` | `code/` | `data/processed/` |
+| `question_8/figures/q8_industry_debt_vs_vol_scatter.png` | `code/` | `data/processed/` |
+| `question_8/figures/q8_volatility_by_debt_third.png` | `code/` | `data/processed/` |
+| `question_9/figures/q9_low_pbr_share_by_industry.png` | `code/` | `data/processed/` |
+| `question_9/figures/q9_recovery_status.png` | `code/` | `data/processed/` |
+| `question_9/figures/q9_returns_by_roe_sign.png` | `code/` | `data/processed/` |
+| `reports/common1/common1_sector_moves.png` | `code/02_download_prices_and_common1.py / code/06_common1_market_cap.py` | `data/processed/` |
+| `reports/common1/common1_sensitivity.png` | `code/02_download_prices_and_common1.py / code/06_common1_market_cap.py` | `data/processed/` |
+| `reports/common1/common1_top30_newcomers.png` | `code/02_download_prices_and_common1.py / code/06_common1_market_cap.py` | `data/processed/` |
