@@ -678,7 +678,7 @@ $$
 **Calculation Procedure:**
 - Step 1: Match each quarterly consensus estimate Est_i,q with realized Actual_i,q (15,003 valid rows after excluding Unknown industry).
 - Step 2: Compute raw e_abs_actual and observe severe denominator blow-up when Actual EPS approaches zero.
-- Step 3: Scale by lagged stock price P_{i,t*-11} to compute e_price_scaled.
+- Step 3: Scale by lagged stock price P_i,t*-11 to compute e_price_scaled.
 - Step 4: Compare raw vs. 1%-trimmed means and medians, and run a two-sided binomial test on the share of positive errors (Est > Actual) versus 50%.
 
 #### 4. Data
