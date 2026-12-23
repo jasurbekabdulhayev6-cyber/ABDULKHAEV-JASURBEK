@@ -68,43 +68,9 @@ Empirical financial datasets drawn from public equities rarely satisfy textbook 
 - **Extreme accounting ratios and near-zero denominators:** Within Health Care, pre-revenue biotechnology firms and companies near breakeven frequently report tiny revenues, near-zero realized EPS, or negative book equity. Dividing by these near-zero denominators produces explosive raw ratios that dominate unadjusted means and OLS slopes (for example, in Q5 operating margins, Q7 analyst EPS forecast errors, and Q8 debt ratios). To preserve transparency, both raw and robust statistics are examined side by side: **medians, 1%-trimmed means, winsorization, and price-scaled alternatives** (such as scaling Q7 EPS errors by lagged stock price $P_{t^{*}-11}$) are used so that a handful of extreme observations do not overturn the core economic conclusion.
 - **Large raw files (>100 MB) and version-control limits:** The consolidated raw financial archive (`data/raw/nasdaq_annual_financials.csv`, ~126 MB) and its incremental extraction checkpoint (`data/raw/checkpoints/annual_fin_ckpt.csv`, ~126 MB) exceed GitHub's 100 MB single-file upload limit. Both files are explicitly excluded via `.gitignore` and stored locally outside the remote repository, while all lightweight processed CSV outputs, analytical scripts, and PNG figures required to inspect every result remain tracked inside GitHub.
 - **Identifier integrity, path hygiene, and rendering standards:** Ticker symbols are parsed strictly as **strings** to prevent accidental coercion or truncation of special symbols. All local Windows file paths (`./` prefixes and machine-specific usernames) are stripped from active documentation to ensure repository portability. Finally, mathematical formulas in GitHub-flavored Markdown use standalone `$$...$$` display blocks with GitHub-safe LaTeX macros so that every equation renders consistently without MathJax errors.
-### 2.3 Saved Intermediate CSV Files
-
-| File | Rows | Sample Columns |
-| :--- | ---: | :--- |
-
-| `question 1-4/q1/data/q1_market_cap_ranks.csv` | 3,415 | `ticker, sector, cap_start, cap_end, rank_end, ...` |
-| `question 1-4/q1/data/q1_sector_summary.csv` | 11 | `sector, n_firms, total_mcap, mean_abs_rank_move` |
-| `question 1-4/q1/data/q1_top30_company_comparison.csv` | 36 | `ticker, sector, cap_start, cap_end, rank_end, ...` |
-| `question 1-4/q1/data/q1_top30_end_status.csv` | 30 | `ticker, sector, cap_start, cap_end, rank_end, ...` |
-| `question 1-4/q2/data/q2_final_returns.csv` | 11 | `Unnamed: 0, cum_return` |
-| `question 1-4/q2/data/q2_monthly_dispersion.csv` | 35 | `date, monthly_dispersion` |
-| `question 1-4/q2/data/q2_sector_cum_returns.csv` | 750 | `Date, Basic Materials, Communication Services, Consumer Cyclical, Consumer Defensive, ...` |
-| `question 1-4/q3/data/q3_pairwise_corr.csv` | 11 | `Unnamed: 0, Basic Materials, Communication Services, Consumer Cyclical, Consumer Defensive, ...` |
-| `question 1-4/q3/data/q3_rolling_corr.csv` | 690 | `date, rolling_60d_avg_corr` |
-| `question 1-4/q4/data/q4_car_summary.csv` | 3 | `horizon_days, mean_pre_car, mean_post_car, n_events` |
-| `question 1-4/q4/data/q4_volume_spike_events.csv` | 68,611 | `ticker, sector, date, pre_5d, post_5d, ...` |
-| `question 5-6/q5/data/q5_gpa_tertiles_summary.csv` | 3 | `gpa_group, n_firms, mean_ret` |
-| `question 5-6/q5/data/q5_hc_raw.csv` | 885 | `ticker, industry, opm, gpa, ret_3y` |
-| `question 5-6/q5/data/q5_opm_tertiles_summary.csv` | 3 | `opm_group, n_firms, median_opm, mean_ret_3y, median_ret_3y` |
-| `question 5-6/q6/data/q6_pead_event_cars.csv` | 1,655 | `ticker, date, group, d_-5, d_-4, ...` |
-| `question_7/data/eps_errors.csv` | 15,193 | `ticker, industry, earnings_date, est_eps, actual_eps, ...` |
-| `question_7/data/q7_errors_calculated.csv` | 15,193 | `ticker, industry, est_eps, actual_eps, price_t_minus_11, ...` |
-| `question_7/data/q7_industry_summary.csv` | 11 | `industry, n_obs, median_err, mean_err, iqr_err, ...` |
-| `question_8/data/debt_vol.csv` | 876 | `ticker, sector, industry, total_liabilities, equity, ...` |
-| `question_8/data/q8_debt_vol_clean.csv` | 752 | `ticker, sector, industry, debt_ratio, volatility, ...` |
-| `question_8/data/q8_dr_thirds_summary.csv` | 3 | `dr_third, n_firms, median_vol, median_vol_normal, median_vol_drop` |
-| `question_8/data/q8_industry_summary.csv` | 11 | `industry, n_firms, median_dr, median_vol, mean_vol` |
-| `question_9/data/q9_checkpoint.csv` | 885 | `ticker, industry, status, p_start, p_end, ...` |
-| `question_9/data/q9_industry_low_pbr.csv` | 11 | `industry_grp, n_valid, n_low_pbr, low_pbr_share` |
-| `question_9/data/q9_low_pbr_cohort.csv` | 74 | `ticker, industry, status, p_start, p_end, ...` |
-| `question_9/data/q9_pbr_raw.csv` | 885 | `ticker, industry, status, p_start, p_end, ...` |
-| `question_9/data/q9_roe_split_summary.csv` | 2 | `roe_sign, n_firms, mean_ret_3y, median_ret_3y, mean_excess_ret` |
-
 ---
 
 ## 3. First Round: Common Questions 1-4
-
 
 ### Common Question 1: Market-Cap Rank Persistence and Sector Mobility
 
@@ -485,11 +451,9 @@ Consecutive surge days can double-count the same news event. Applying a cooldown
 
 ## 4. Second Round: Your Sector (Health Care)
 
-
 ### Positioning Health Care Within Round 1
 
 Within the NASDAQ common stock universe, **Health Care** displays a distinct risk-return profile relative to mega-cap Technology and cyclical Industrials. Its mix of commercialized providers and R&D-intensive biotech creates pronounced dispersion in operating margins (Q5), earnings reactions (Q6), forecast errors (Q7), leverage sensitivity (Q8), and low-PBR recovery paths (Q9).
-
 
 ### Financial Question 1: Operating Margin and Long-Run Returns in Health Care
 
