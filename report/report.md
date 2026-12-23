@@ -1,4 +1,4 @@
-# Financial Statistics Final Report: NASDAQ Common Stocks & Health Care Sector
+# STATISTICAL CONSULTING FINAL REPORT
 
 - **Author / Repository:** ABDULKHAEV-JASURBEK
 - **Structure:** Round 1 — NASDAQ Common Stocks (Common 1-4); Round 2 — Health Care Sector (Financial 1-5)
