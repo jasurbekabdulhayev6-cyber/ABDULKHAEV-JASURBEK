@@ -315,9 +315,7 @@ Forbes and Rigobon (2002, Journal of Finance) demonstrated that sample correlati
 #### 3. Definitions and Step-by-Step Calculation
 - **Mean pairwise sector correlation:**
 
-$$
-\overline{\rho} = \frac{2}{K(K-1)}\sum_{a<b}\rho_{a,b}
-$$
+$$\overline{\rho} = \frac{2}{K(K-1)} \sum_{a<b} \rho_{a,b}$$
 
 - **Relative variance increase on big-move days:**
 
