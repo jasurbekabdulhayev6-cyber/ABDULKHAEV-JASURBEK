@@ -36,22 +36,29 @@
 
 ### 2.1 Sources, Period, and Universe Inventory
 
-Round 1 analyzes NASDAQ common stocks across market prices, market-cap snapshots, and sector labels. Round 2 zooms into **Health Care** common stocks using annual financial statements, quarterly earnings announcement dates (`t*`), and consensus/actual EPS datasets.
+Round 1 examines the broad **NASDAQ common stock** universe using daily price series, market-capitalization snapshots, and sector classifications. Round 2 narrows the scope to **Health Care common stocks**, integrating annual financial statements (`data/raw/nasdaq_annual_financials.csv` and checkpointed extracts maintained locally outside GitHub), quarterly earnings announcement dates ($t^{*}$), and analyst consensus versus realized EPS records.
 
-| Question | Folder | CSV Files | Approx. Rows | PNG Figures |
-| :--- | :--- | ---: | ---: | ---: |
+#### Rationale for the 3-Year Sample Window (Post-COVID Regime)
 
-| Common 1 (Q1) | `question 1-4/q1/` | 4 | 3,492 | 4 |
-| Common 2 (Q2) | `question 1-4/q2/` | 3 | 796 | 2 |
-| Common 3 (Q3) | `question 1-4/q3/` | 2 | 701 | 2 |
-| Common 4 (Q4) | `question 1-4/q4/` | 2 | 68,614 | 2 |
-| Financial 1 (Q5) | `question 5-6/q5/` | 3 | 891 | 4 |
-| Financial 2 (Q6) | `question 5-6/q6/` | 1 | 1,655 | 2 |
-| Financial 3 (Q7) | `question_7/` | 3 | 30,397 | 3 |
-| Financial 4 (Q8) | `question_8/` | 4 | 1,642 | 2 |
-| Financial 5 (Q9) | `question_9/` | 5 | 1,857 | 3 |
+A natural methodological question is why the empirical window spans approximately **three years** (~Dec 2023 to Dec 2026) rather than a longer multi-decade span. The primary justification is **post-COVID regime alignment**:
 
+- **Avoiding structural distortion from pandemic shocks:** The 2020-2022 period was dominated by emergency monetary stimulus, lockdowns, supply-chain freezes, and temporary demand spikes (especially in testing, diagnostics, and telehealth within Health Care). Pooling those years with normal trading regimes would blend two distinct data-generating processes.
+- **Post-normalization rate and pricing environment:** By anchoring the study in the post-pandemic normalization phase, return dispersion, valuation multiples, and earnings-surprise reactions reflect current financing costs, reimbursement pressures, and competitive dynamics rather than one-off pandemic anomalies.
+- **Balanced panel coverage and cross-source consistency:** Three years provides enough trading days for rolling correlations, event windows, and multi-horizon drift tests while preserving consistent ticker, sector, and earnings-calendar coverage across the NASDAQ universe.
 
+#### Scope and File Inventory
+
+| Scope | Folder | CSV Files | Approx. Rows | PNG Figures | Primary Contents |
+| :--- | :--- | ---: | ---: | ---: | :--- |
+| Common 1 (Q1) | `question 1-4/q1/` | 4 | 3,492 | 4 | Market-cap rankings, Top-30 retention, newcomers/dropouts, and rank-shift summaries |
+| Common 2 (Q2) | `question 1-4/q2/` | 3 | 796 | 2 | Sector cumulative returns, monthly cross-sector dispersion, and trend diagnostics |
+| Common 3 (Q3) | `question 1-4/q3/` | 2 | 701 | 2 | Pairwise sector correlations, rolling co-movement, and stress-regime comparisons |
+| Common 4 (Q4) | `question 1-4/q4/` | 2 | 68,614 | 2 | Volume-surge event logs, `(k, c)` threshold runs, and post-spike return horizons |
+| Financial 1 (Q5) | `question 5-6/q5/` | 3 | 891 | 4 | Health Care operating margins, winsorized returns, and sub-industry groupings |
+| Financial 2 (Q6) | `question 5-6/q6/` | 1 | 1,655 | 2 | Earnings-event CAR trajectories (`[-5, +20]`) benchmarked against XLV |
+| Financial 3 (Q7) | `question_7/` | 3 | 30,397 | 3 | Consensus vs. actual EPS errors, scaling checks, and optimism-bias tests |
+| Financial 4 (Q8) | `question_8/` | 4 | 1,642 | 2 | Balance-sheet leverage ratios and stress-day vs. ordinary-day return volatility |
+| Financial 5 (Q9) | `question_9/` | 5 | 1,857 | 3 | Initial `0 < PBR < 1` cohorts, recovery/stayed-low/disappeared states, and ROE splits |
 ### 2.2 Data Defects and Handling (One-Page Summary)
 
 - **Missing trading days & delistings:** Handled with explicit status flags / outer joins rather than silent survivorship filtering.
