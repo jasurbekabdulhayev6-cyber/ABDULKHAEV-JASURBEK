@@ -243,7 +243,7 @@ $$
 **Calculation Procedure:**
 - Step 1: Compute adjusted daily returns $r_{i,t}$ for each NASDAQ common stock.
 - Step 2: Aggregate returns by sector using lagged market-cap weights $w_{i,t-1}$ alongside an equal-weighted check.
-- Step 3: Track cumulative returns $$CR_s$ = \prod_{t}(1 + R_{s,t}) - 1$ across sectors.
+- Step 3: Track cumulative returns $CR_s$ = \prod_{t}(1 + R_{s,t}) - 1$ across sectors.
 - Step 4: Compute cross-sector variance $D_t$ to identify periods of peak divergence and the sectors driving the top-minus-bottom spread.
 
 #### 4. Data
