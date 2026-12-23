@@ -125,12 +125,12 @@ Source folder: `question 1-4/q1/` (processed CSV outputs and summary tables gene
 <img src="../question 1-4/q1/figures/q1_firm_count_by_sector.png" width="800">
 **Figure (Common 1 (Q1).1).** `q1_firm_count_by_sector.png` — Common Question 1: Market-Cap Rank Persistence and Sector Mobility.
 
-*Word explanation:* This figure summarizes key empirical outputs for Common 1 (Q1). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+* 
 
 <img src="../question 1-4/q1/figures/q1_rank_move_by_sector.png" width="800">
 **Figure (Common 1 (Q1).2).** `q1_rank_move_by_sector.png` — Common Question 1: Market-Cap Rank Persistence and Sector Mobility.
 
-*Word explanation:* This figure visualizes market-cap rank stability. The horizontal/vertical positions compare start (~Dec 2023) and end (Dec 2026) rankings; firms remaining inside the Top-30 cluster near the diagonal/survivor block (24 firms), while newcomers (6) and dropouts (6) mark structural turnover. Read the gap against the 1,000-shuffle random baseline (33.05 vs. observed 14.18).
+* This figure visualizes market-cap rank stability. The horizontal/vertical positions compare start (~Dec 2023) and end (Dec 2026) rankings; firms remaining inside the Top-30 cluster near the diagonal/survivor block (24 firms), while newcomers (6) and dropouts (6) mark structural turnover. Read the gap against the 1,000-shuffle random baseline (33.05 vs. observed 14.18).
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -184,6 +184,23 @@ $$
 
 </details>
 
+#### Top-30 Changed Companies (Newcomers, Dropouts, and Major Movers)
+
+To make the Top-30 boundary shifts concrete rather than abstract counts, the table below lists the firms that entered, exited, or experienced notable rank movement between the start and end snapshots (6 newcomers and 6 dropouts out of 30; 24 firms retained).
+
+| Ticker | Sector | Movement Type | Start Rank | End Rank |
+| :--- | :--- | :--- | ---: | ---: |
+|  | Technology | Newcomer | 36 | 12 |
+|  | Technology | Newcomer | 64 | 18 |
+|  | Technology | Newcomer | 60 | 23 |
+|  | Technology | Newcomer | 34 | 25 |
+|  | Technology | Newcomer | 47 | 28 |
+|  | Healthcare | Newcomer | 45 | 29 |
+|  | Consumer Cyclical | Dropped Out | 21 | 43 |
+|  | Communication Services | Dropped Out | 25 | 55 |
+|  | Technology | Dropped Out | 15 | 65 |
+|  | Technology | Dropped Out | 23 | 67 |
+
 #### 6. Comparison with Prior Research and Baseline
 Consistent with Chan et al. (2003), leadership is far from random: 24 of 30 firms remain in the Top-30, and observed mean absolute rank mobility (14.18) is less than half of the 1,000-shuffle baseline (33.05, empirical p = 0.0000). The stronger persistence relative to broad multi-decade samples reflects the shorter 3-year window and mega-cap concentration.
 
@@ -234,12 +251,12 @@ Source folder: `question 1-4/q2/` (processed CSV outputs and summary tables gene
 <img src="../question 1-4/q2/figures/q2_monthly_dispersion.png" width="800">
 **Figure (Common 2 (Q2).1).** `q2_monthly_dispersion.png` — Common Question 2: Cross-Sector Return Dispersion and Driving Sectors.
 
-*Word explanation:* This chart tracks cross-sector return dispersion. The center line or median captures the typical sector outcome, while the outer band/quartiles measure the spread separating leading sectors (such as Technology) from laggards (such as Industrials). Wider vertical spans indicate regimes where sector allocation mattered more than broad market exposure.
+* This chart tracks cross-sector return dispersion. The center line or median captures the typical sector outcome, while the outer band/quartiles measure the spread separating leading sectors (such as Technology) from laggards (such as Industrials). Wider vertical spans indicate regimes where sector allocation mattered more than broad market exposure.
 
 <img src="../question 1-4/q2/figures/q2_sector_cum_returns.png" width="800">
 **Figure (Common 2 (Q2).2).** `q2_sector_cum_returns.png` — Common Question 2: Cross-Sector Return Dispersion and Driving Sectors.
 
-*Word explanation:* This figure summarizes key empirical outputs for Common 2 (Q2). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+* This figure summarizes key empirical outputs for Common 2 (Q2). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -325,12 +342,12 @@ Source folder: `question 1-4/q3/` (processed CSV outputs and summary tables gene
 <img src="../question 1-4/q3/figures/q3_corr_heatmap.png" width="800">
 **Figure (Common 3 (Q3).1).** `q3_corr_heatmap.png` — Common Question 3: Sector Co-Movement and Forbes-Rigobon Adjustment.
 
-*Word explanation:* This rolling correlation plot shows how tightly sectors move together over time. Elevated segments coincide with volatile market regimes; always verify whether a flat elevated plateau lasts exactly one window length (a single-day shock artifact) and compare raw correlation against the Forbes-Rigobon variance-adjusted reference.
+* This rolling correlation plot shows how tightly sectors move together over time. Elevated segments coincide with volatile market regimes; always verify whether a flat elevated plateau lasts exactly one window length (a single-day shock artifact) and compare raw correlation against the Forbes-Rigobon variance-adjusted reference.
 
 <img src="../question 1-4/q3/figures/q3_rolling_sector_corr.png" width="800">
 **Figure (Common 3 (Q3).2).** `q3_rolling_sector_corr.png` — Common Question 3: Sector Co-Movement and Forbes-Rigobon Adjustment.
 
-*Word explanation:* This rolling correlation plot shows how tightly sectors move together over time. Elevated segments coincide with volatile market regimes; always verify whether a flat elevated plateau lasts exactly one window length (a single-day shock artifact) and compare raw correlation against the Forbes-Rigobon variance-adjusted reference.
+* This rolling correlation plot shows how tightly sectors move together over time. Elevated segments coincide with volatile market regimes; always verify whether a flat elevated plateau lasts exactly one window length (a single-day shock artifact) and compare raw correlation against the Forbes-Rigobon variance-adjusted reference.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -409,12 +426,12 @@ Source folder: `question 1-4/q4/` (processed CSV outputs and summary tables gene
 <img src="../question 1-4/q4/figures/q4_post10d_car_by_sector.png" width="800">
 **Figure (Common 4 (Q4).1).** `q4_post10d_car_by_sector.png` — Common Question 4: Volume Surges and Post-Spike Return Behavior.
 
-*Word explanation:* This event-study chart anchors trading time at day 0 (the volume surge or earnings announcement date t*). The trajectory after day 0 traces cumulative raw or abnormal returns (CAR) over the evaluation window; compare positive (Beat/surge) vs. negative (Miss/baseline) curves relative to the zero reference line.
+* This event-study chart anchors trading time at day 0 (the volume surge or earnings announcement date t*). The trajectory after day 0 traces cumulative raw or abnormal returns (CAR) over the evaluation window; compare positive (Beat/surge) vs. negative (Miss/baseline) curves relative to the zero reference line.
 
 <img src="../question 1-4/q4/figures/q4_volume_spike_car.png" width="800">
 **Figure (Common 4 (Q4).2).** `q4_volume_spike_car.png` — Common Question 4: Volume Surges and Post-Spike Return Behavior.
 
-*Word explanation:* This event-study chart anchors trading time at day 0 (the volume surge or earnings announcement date t*). The trajectory after day 0 traces cumulative raw or abnormal returns (CAR) over the evaluation window; compare positive (Beat/surge) vs. negative (Miss/baseline) curves relative to the zero reference line.
+* This event-study chart anchors trading time at day 0 (the volume surge or earnings announcement date t*). The trajectory after day 0 traces cumulative raw or abnormal returns (CAR) over the evaluation window; compare positive (Beat/surge) vs. negative (Miss/baseline) curves relative to the zero reference line.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -495,12 +512,12 @@ Source folder: `question 5-6/q5/` (processed CSV outputs and summary tables gene
 <img src="../question 5-6/q5/figures/q5_industry_returns.png" width="800">
 **Figure (Financial 1 (Q5).1).** `q5_industry_returns.png` — Financial Question 1: Operating Margin and Long-Run Returns in Health Care.
 
-*Word explanation:* This figure summarizes key empirical outputs for Financial 1 (Q5). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+* This figure summarizes key empirical outputs for Financial 1 (Q5). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
 
 <img src="../question 5-6/q5/figures/q5_opm_vs_ret3y_scatter.png" width="800">
 **Figure (Financial 1 (Q5).2).** `q5_opm_vs_ret3y_scatter.png` — Financial Question 1: Operating Margin and Long-Run Returns in Health Care.
 
-*Word explanation:* This figure summarizes key empirical outputs for Financial 1 (Q5). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+* This figure summarizes key empirical outputs for Financial 1 (Q5). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -579,12 +596,12 @@ Source folder: `question 5-6/q6/` (processed CSV outputs and summary tables gene
 <img src="../question 5-6/q6/figures/q6_pead_beat_vs_miss.png" width="800">
 **Figure (Financial 2 (Q6).1).** `q6_pead_beat_vs_miss.png` — Financial Question 2: Post-Earnings Announcement Drift (PEAD) in Health Care.
 
-*Word explanation:* This event-study chart anchors trading time at day 0 (the volume surge or earnings announcement date t*). The trajectory after day 0 traces cumulative raw or abnormal returns (CAR) over the evaluation window; compare positive (Beat/surge) vs. negative (Miss/baseline) curves relative to the zero reference line.
+* This event-study chart anchors trading time at day 0 (the volume surge or earnings announcement date t*). The trajectory after day 0 traces cumulative raw or abnormal returns (CAR) over the evaluation window; compare positive (Beat/surge) vs. negative (Miss/baseline) curves relative to the zero reference line.
 
 <img src="../question 5-6/q6/figures/q6_pead_spread_gap.png" width="800">
 **Figure (Financial 2 (Q6).2).** `q6_pead_spread_gap.png` — Financial Question 2: Post-Earnings Announcement Drift (PEAD) in Health Care.
 
-*Word explanation:* This event-study chart anchors trading time at day 0 (the volume surge or earnings announcement date t*). The trajectory after day 0 traces cumulative raw or abnormal returns (CAR) over the evaluation window; compare positive (Beat/surge) vs. negative (Miss/baseline) curves relative to the zero reference line.
+* This event-study chart anchors trading time at day 0 (the volume surge or earnings announcement date t*). The trajectory after day 0 traces cumulative raw or abnormal returns (CAR) over the evaluation window; compare positive (Beat/surge) vs. negative (Miss/baseline) curves relative to the zero reference line.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -669,12 +686,12 @@ Source folder: `question_7/` (processed CSV outputs and summary tables generated
 <img src="../question_7/figures/q7_error_boxplot_by_industry.png" width="800">
 **Figure (Financial 3 (Q7).1).** `q7_error_boxplot_by_industry.png` — Financial Question 3: Analyst EPS Forecast Errors and Optimism Bias.
 
-*Word explanation:* This chart tracks cross-sector return dispersion. The center line or median captures the typical sector outcome, while the outer band/quartiles measure the spread separating leading sectors (such as Technology) from laggards (such as Industrials). Wider vertical spans indicate regimes where sector allocation mattered more than broad market exposure.
+* This chart tracks cross-sector return dispersion. The center line or median captures the typical sector outcome, while the outer band/quartiles measure the spread separating leading sectors (such as Technology) from laggards (such as Industrials). Wider vertical spans indicate regimes where sector allocation mattered more than broad market exposure.
 
 <img src="../question_7/figures/q7_error_distribution_comparison.png" width="800">
 **Figure (Financial 3 (Q7).2).** `q7_error_distribution_comparison.png` — Financial Question 3: Analyst EPS Forecast Errors and Optimism Bias.
 
-*Word explanation:* This profitability figure contrasts operating margin levels across Health Care sub-industries with subsequent 3-year return outcomes. Because pre-revenue biotech firms can produce extreme ratios, focus on the winsorized distribution and sub-industry medians.
+* This profitability figure contrasts operating margin levels across Health Care sub-industries with subsequent 3-year return outcomes. Because pre-revenue biotech firms can produce extreme ratios, focus on the winsorized distribution and sub-industry medians.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -771,12 +788,12 @@ Source folder: `question_8/` (processed CSV outputs and summary tables generated
 <img src="../question_8/figures/q8_industry_debt_vs_vol_scatter.png" width="800">
 **Figure (Financial 4 (Q8).1).** `q8_industry_debt_vs_vol_scatter.png` — Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility.
 
-*Word explanation:* This figure summarizes key empirical outputs for Financial 4 (Q8). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+* This figure summarizes key empirical outputs for Financial 4 (Q8). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
 
 <img src="../question_8/figures/q8_volatility_by_debt_third.png" width="800">
 **Figure (Financial 4 (Q8).2).** `q8_volatility_by_debt_third.png` — Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility.
 
-*Word explanation:* This figure summarizes key empirical outputs for Financial 4 (Q8). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+* This figure summarizes key empirical outputs for Financial 4 (Q8). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -872,12 +889,12 @@ Source folder: `question_9/` (processed CSV outputs and summary tables generated
 <img src="../question_9/figures/q9_low_pbr_share_by_industry.png" width="800">
 **Figure (Financial 5 (Q9).1).** `q9_low_pbr_share_by_industry.png` — Financial Question 5: Low-PBR Cohort Recovery and ROE Stratification.
 
-*Word explanation:* This cohort figure breaks down firms starting at 0 < PBR < 1 into ending states: Recovered (PBR >= 1), Stayed Low, and Disappeared. Comparing bars or segments across ROE groups reveals whether profitability separates genuine recoveries from value traps.
+* This cohort figure breaks down firms starting at 0 < PBR < 1 into ending states: Recovered (PBR >= 1), Stayed Low, and Disappeared. Comparing bars or segments across ROE groups reveals whether profitability separates genuine recoveries from value traps.
 
 <img src="../question_9/figures/q9_recovery_status.png" width="800">
 **Figure (Financial 5 (Q9).2).** `q9_recovery_status.png` — Financial Question 5: Low-PBR Cohort Recovery and ROE Stratification.
 
-*Word explanation:* This figure summarizes key empirical outputs for Financial 5 (Q9). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+* This figure summarizes key empirical outputs for Financial 5 (Q9). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
