@@ -582,7 +582,7 @@ $$
 - **Cumulative abnormal return:**
 
 $$
-\mathrm{CAR}_i(\tau) = \sum_{t = t^{*} - 5}^{t^{*} + \tau} (r_{i,t} - R_{\mathrm{XLV},t})
+\mathrm{CAR}_i(\tau) = \sum_{t = t^* - 5}^{t^* + \tau} (r_{i,t} - R_{\mathrm{XLV},t})
 $$
 
 **Calculation Procedure:**
@@ -620,7 +620,7 @@ How quickly do NASDAQ Health Care stock prices absorb earnings surprises (`Beat`
 - Cumulative abnormal return:
 
 $$
-\mathrm{CAR}_i(\tau) = \sum_{t = t^{*} - 5}^{t^{*} + \tau} (r_{i,t} - R_{\mathrm{XLV},t})
+\mathrm{CAR}_i(\tau) = \sum_{t = t^* - 5}^{t^* + \tau} (r_{i,t} - R_{\mathrm{XLV},t})
 $$
 
 - Surprise spread:
