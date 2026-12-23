@@ -1012,10 +1012,5 @@ Readers should interpret these findings with the following empirical and methodo
 - **AI Use Log:** [docs/ai_log.md](../docs/ai_log.md)
 - **Requirements:** [requirements.txt](../requirements.txt)
 - **Legacy Archive:** `addiditional/` (consolidated Q1-Q6 archive and cleanup scripts).
-## 5. Reports Versus Data
 
-This section clarifies the difference between the narrative statements in the report and the underlying NASDAQ dataset. Financial research reports naturally summarize patterns using averages, group labels, and visual trends, whereas the raw and processed CSV files contain missing values, delayed filings, extreme observations, and excluded tickers.
 
-* **Sample Coverage and Filtering:** Not every company in the initial download enters every calculation. Firms with insufficient price history, missing analyst consensus estimates, or `Unknown` industry classifications are filtered out. Consequently, a statement about "the overall market" refers strictly to the cleaned, matched subset analyzed for that specific research question.
-* **Aggregation Effects:** When daily or quarterly records are aggregated to the sector or market level, a small number of large or highly volatile companies can disproportionately influence the reported mean. Narrative conclusions should therefore always be read alongside observation counts (`N`), medians, and dispersion measures.
-* **Consistency Between Formulas and Code:** Because small differences in event windows, scaling denominators, or missing-data handling can alter numerical outputs, each analytical section explicitly references its source folder (for example, `question 5-6/q6/` or `question_7/`) so that every reported figure can be traced directly back to its underlying output table.
