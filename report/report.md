@@ -315,7 +315,10 @@ Forbes and Rigobon (2002, Journal of Finance) demonstrated that sample correlati
 #### 3. Definitions and Step-by-Step Calculation
 - **Mean pairwise sector correlation:**
 
-`mean(rho) = [2 / (K * (K - 1))] * sum_{a < b} rho_{a, b}`
+$$
+\bar{\rho} = \frac{2}{K(K-1)} \sum_{a < b} \rho_{a,b}
+$$
+
 
 
 
@@ -582,7 +585,10 @@ $$
 
 - **Cumulative abnormal return:**
 
-`CAR_i(tau) = sum_{t = t* - 5}^{t* + tau} (r_{i, t} - R_{XLV, t})`
+$$
+\mathrm{CAR}_i(\tau) = \sum_{t = t^{*} - 5}^{t^{*} + \tau} (r_{i,t} - R_{\mathrm{XLV},t})
+$$
+
 
 
 **Calculation Procedure:**
@@ -619,7 +625,10 @@ How quickly do NASDAQ Health Care stock prices absorb earnings surprises (`Beat`
 - Abnormal return: $`AR_{i,\tau} = r_{i,\tau} - r_{\mathrm{XLV},\tau}`$.
 - Cumulative abnormal return:
 
-`CAR_i(tau) = sum_{t = t* - 5}^{t* + tau} (r_{i, t} - R_{XLV, t})`
+$$
+\mathrm{CAR}_i(\tau) = \sum_{t = t^{*} - 5}^{t^{*} + \tau} (r_{i,t} - R_{\mathrm{XLV},t})
+$$
+
 
 
 - Surprise spread:
