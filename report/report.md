@@ -190,18 +190,18 @@ $$
 
 **Figure:** `q1_top30_company_rank_comparison.png` — Top-30 entrants, exits, and rank shifts between the start and end snapshots.
 
-- **MU** — Newcomer: rank `36` -> `12`
-- **PLTR** — Newcomer: rank `64` -> `18`
-- **CRWD** — Newcomer: rank `60` -> `23`
-- **AMAT** — Newcomer: rank `34` -> `25`
-- **LRCX** — Newcomer: rank `47` -> `28`
-- **GILD** — Newcomer: rank `45` -> `29`
-- **TMUS** — Dropped Out: rank `24` -> `33`
-- **QCOM** — Dropped Out: rank `29` -> `34`
-- **PDD** — Dropped Out: rank `21` -> `43`
-- **CMCSA** — Dropped Out: rank `25` -> `55`
-- **ADBE** — Dropped Out: rank `15` -> `65`
-- **INTU** — Dropped Out: rank `23` -> `67`
+- **MU (Micron Technology, Inc.)** — Newcomer: rank `36` -> `12`
+- **PLTR (Palantir Technologies Inc.)** — Newcomer: rank `64` -> `18`
+- **CRWD (CrowdStrike Holdings, Inc.)** — Newcomer: rank `60` -> `23`
+- **AMAT (Applied Materials, Inc.)** — Newcomer: rank `34` -> `25`
+- **LRCX (Lam Research Corporation)** — Newcomer: rank `47` -> `28`
+- **GILD (Gilead Sciences, Inc.)** — Newcomer: rank `45` -> `29`
+- **TMUS (T-Mobile US, Inc.)** — Dropped Out: rank `24` -> `33`
+- **QCOM (QUALCOMM Incorporated)** — Dropped Out: rank `29` -> `34`
+- **PDD (PDD Holdings Inc.)** — Dropped Out: rank `21` -> `43`
+- **CMCSA (Comcast Corporation)** — Dropped Out: rank `25` -> `55`
+- **ADBE (Adobe Inc.)** — Dropped Out: rank `15` -> `65`
+- **INTU (Intuit Inc.)** — Dropped Out: rank `23` -> `67`
 
 #### 6. Comparison with Prior Research and Baseline
 Consistent with Chan et al. (2003), leadership is far from random: 24 of 30 firms remain in the Top-30, and observed mean absolute rank mobility (14.18) is less than half of the 1,000-shuffle baseline (33.05, empirical p = 0.0000). The stronger persistence relative to broad multi-decade samples reflects the shorter 3-year window and mega-cap concentration.
