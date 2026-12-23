@@ -1,7 +1,6 @@
 # Financial Statistics Final Report: NASDAQ Common Stocks & Health Care Sector
 
 - **Author / Repository:** ABDULKHAEV-JASURBEK
-- **Deadline & Final Tag:** December 26, 2026
 - **Structure:** Round 1 — NASDAQ Common Stocks (Common 1-4); Round 2 — Health Care Sector (Financial 1-5)
 
 ## Table of Contents
