@@ -121,7 +121,7 @@ $$
 #### 4. Data
 Source folder: `question 1-4/q1/` (processed CSV outputs and summary tables generated from the NASDAQ common stock archive).
 
-#### 5. Results (Selected 2 Figures and Word Explanation)
+#### 5. Results and Figure Interpretation
 <img src="../question 1-4/q1/figures/q1_firm_count_by_sector.png" width="800">
 **Figure (Common 1 (Q1).1).** `q1_firm_count_by_sector.png` — Common Question 1: Market-Cap Rank Persistence and Sector Mobility.
 
@@ -241,15 +241,15 @@ D_t = \frac{1}{K}\sum_{s=1}^{K}\left(R_{s,t} - \bar{R}_t\right)^2
 $$
 
 **Calculation Procedure:**
-- Step 1: Compute adjusted daily returns r_i,t for each NASDAQ common stock.
-- Step 2: Aggregate returns by sector using lagged market-cap weights w_i,t-1 alongside an equal-weighted check.
-- Step 3: Track cumulative returns CR_s = prod(1 + R_s,t) - 1 across sectors.
-- Step 4: Compute cross-sector variance D_t to identify periods of peak divergence and the sectors driving the top-minus-bottom spread.
+- Step 1: Compute adjusted daily returns $r_{i,t}$ for each NASDAQ common stock.
+- Step 2: Aggregate returns by sector using lagged market-cap weights $w_{i,t-1}$ alongside an equal-weighted check.
+- Step 3: Track cumulative returns $$CR_s$ = \prod_{t}(1 + R_{s,t}) - 1$ across sectors.
+- Step 4: Compute cross-sector variance $D_t$ to identify periods of peak divergence and the sectors driving the top-minus-bottom spread.
 
 #### 4. Data
 Source folder: `question 1-4/q2/` (processed CSV outputs and summary tables generated from the NASDAQ common stock archive).
 
-#### 5. Results (Selected 2 Figures and Word Explanation)
+#### 5. Results and Figure Interpretation
 <img src="../question 1-4/q2/figures/q2_monthly_dispersion.png" width="800">
 **Figure (Common 2 (Q2).1).** `q2_monthly_dispersion.png` — Common Question 2: Cross-Sector Return Dispersion and Driving Sectors.
 
@@ -340,7 +340,7 @@ $$
 #### 4. Data
 Source folder: `question 1-4/q3/` (processed CSV outputs and summary tables generated from the NASDAQ common stock archive).
 
-#### 5. Results (Selected 2 Figures and Word Explanation)
+#### 5. Results and Figure Interpretation
 <img src="../question 1-4/q3/figures/q3_corr_heatmap.png" width="800">
 **Figure (Common 3 (Q3).1).** `q3_corr_heatmap.png` — Common Question 3: Sector Co-Movement and Forbes-Rigobon Adjustment.
 
@@ -424,7 +424,7 @@ $$
 #### 4. Data
 Source folder: `question 1-4/q4/` (processed CSV outputs and summary tables generated from the NASDAQ common stock archive).
 
-#### 5. Results (Selected 2 Figures and Word Explanation)
+#### 5. Results and Figure Interpretation
 <img src="../question 1-4/q4/figures/q4_post10d_car_by_sector.png" width="800">
 **Figure (Common 4 (Q4).1).** `q4_post10d_car_by_sector.png` — Common Question 4: Volume Surges and Post-Spike Return Behavior.
 
@@ -510,7 +510,7 @@ $$
 #### 4. Data
 Source folder: `question 5-6/q5/` (processed CSV outputs and summary tables generated from the NASDAQ common stock archive).
 
-#### 5. Results (Selected 2 Figures and Word Explanation)
+#### 5. Results and Figure Interpretation
 <img src="../question 5-6/q5/figures/q5_industry_returns.png" width="800">
 **Figure (Financial 1 (Q5).1).** `q5_industry_returns.png` — Financial Question 1: Operating Margin and Long-Run Returns in Health Care.
 
@@ -594,7 +594,7 @@ $$
 #### 4. Data
 Source folder: `question 5-6/q6/` (processed CSV outputs and summary tables generated from the NASDAQ common stock archive).
 
-#### 5. Results (Selected 2 Figures and Word Explanation)
+#### 5. Results and Figure Interpretation
 <img src="../question 5-6/q6/figures/q6_pead_beat_vs_miss.png" width="800">
 **Figure (Financial 2 (Q6).1).** `q6_pead_beat_vs_miss.png` — Financial Question 2: Post-Earnings Announcement Drift (PEAD) in Health Care.
 
@@ -684,7 +684,7 @@ $$
 #### 4. Data
 Source folder: `question_7/` (processed CSV outputs and summary tables generated from the NASDAQ common stock archive).
 
-#### 5. Results (Selected 2 Figures and Word Explanation)
+#### 5. Results and Figure Interpretation
 <img src="../question_7/figures/q7_error_boxplot_by_industry.png" width="800">
 **Figure (Financial 3 (Q7).1).** `q7_error_boxplot_by_industry.png` — Financial Question 3: Analyst EPS Forecast Errors and Optimism Bias.
 
@@ -786,7 +786,7 @@ $$
 #### 4. Data
 Source folder: `question_8/` (processed CSV outputs and summary tables generated from the NASDAQ common stock archive).
 
-#### 5. Results (Selected 2 Figures and Word Explanation)
+#### 5. Results and Figure Interpretation
 <img src="../question_8/figures/q8_industry_debt_vs_vol_scatter.png" width="800">
 **Figure (Financial 4 (Q8).1).** `q8_industry_debt_vs_vol_scatter.png` — Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility.
 
@@ -887,7 +887,7 @@ $$
 #### 4. Data
 Source folder: `question_9/` (processed CSV outputs and summary tables generated from the NASDAQ common stock archive).
 
-#### 5. Results (Selected 2 Figures and Word Explanation)
+#### 5. Results and Figure Interpretation
 <img src="../question_9/figures/q9_low_pbr_share_by_industry.png" width="800">
 **Figure (Financial 5 (Q9).1).** `q9_low_pbr_share_by_industry.png` — Financial Question 5: Low-PBR Cohort Recovery and ROE Stratification.
 
