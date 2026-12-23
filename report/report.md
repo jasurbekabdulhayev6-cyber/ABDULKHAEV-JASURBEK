@@ -184,22 +184,24 @@ $$
 
 </details>
 
-#### Top-30 Changed Companies (Newcomers, Dropouts, and Major Movers)
+#### Top-30 Changed Companies (Figure and Company List)
 
-To make the Top-30 boundary shifts concrete rather than abstract counts, the table below lists the firms that entered, exited, or experienced notable rank movement between the start and end snapshots (6 newcomers and 6 dropouts out of 30; 24 firms retained).
+<img src="../question 1-4/q1/figures/q1_top30_company_rank_comparison.png" width="800">
 
-| Ticker | Sector | Movement Type | Start Rank | End Rank |
-| :--- | :--- | :--- | ---: | ---: |
-|  | Technology | Newcomer | 36 | 12 |
-|  | Technology | Newcomer | 64 | 18 |
-|  | Technology | Newcomer | 60 | 23 |
-|  | Technology | Newcomer | 34 | 25 |
-|  | Technology | Newcomer | 47 | 28 |
-|  | Healthcare | Newcomer | 45 | 29 |
-|  | Consumer Cyclical | Dropped Out | 21 | 43 |
-|  | Communication Services | Dropped Out | 25 | 55 |
-|  | Technology | Dropped Out | 15 | 65 |
-|  | Technology | Dropped Out | 23 | 67 |
+**Figure:** `q1_top30_company_rank_comparison.png` — Top-30 entrants, exits, and rank shifts between the start and end snapshots.
+
+- **MU** — Newcomer: rank `36` -> `12`
+- **PLTR** — Newcomer: rank `64` -> `18`
+- **CRWD** — Newcomer: rank `60` -> `23`
+- **AMAT** — Newcomer: rank `34` -> `25`
+- **LRCX** — Newcomer: rank `47` -> `28`
+- **GILD** — Newcomer: rank `45` -> `29`
+- **TMUS** — Dropped Out: rank `24` -> `33`
+- **QCOM** — Dropped Out: rank `29` -> `34`
+- **PDD** — Dropped Out: rank `21` -> `43`
+- **CMCSA** — Dropped Out: rank `25` -> `55`
+- **ADBE** — Dropped Out: rank `15` -> `65`
+- **INTU** — Dropped Out: rank `23` -> `67`
 
 #### 6. Comparison with Prior Research and Baseline
 Consistent with Chan et al. (2003), leadership is far from random: 24 of 30 firms remain in the Top-30, and observed mean absolute rank mobility (14.18) is less than half of the 1,000-shuffle baseline (33.05, empirical p = 0.0000). The stronger persistence relative to broad multi-decade samples reflects the shorter 3-year window and mega-cap concentration.
