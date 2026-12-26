@@ -122,15 +122,9 @@ Source folder: `question 1-4/q1/` (processed CSV outputs and summary tables gene
 
 #### 5. Results and Figure Interpretation
 <img src="../question 1-4/q1/figures/q1_firm_count_by_sector.png" width="800">
-**Figure 1.** `q1_firm_count_by_sector.png` — Common Question 1: Market-Cap Rank Persistence and Sector Mobility.
-* Counts of Top-30 firms by sector (SPCX and SKHY treated as 2026 new listings).
-
-
+**Figure 1.** Counts of Top-30 firms by sector (SPCX and SKHY treated as 2026 new listings).
 <img src="../question 1-4/q1/figures/q1_rank_move_by_sector.png" width="800">
-**Figure 2.** `q1_rank_move_by_sector.png` — Common Question 1: Market-Cap Rank Persistence and Sector Mobility.
-
-* Comparison of market-cap rank-movement magnitudes across sectors.
-
+**Figure 2.** Comparison of market-cap rank-movement magnitudes across sectors.
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
 # Question 1 (Common 1) — 7-Step Analysis: Market-Cap Ranking
@@ -187,21 +181,7 @@ $$
 
 <img src="../question 1-4/q1/figures/q1_top30_company_rank_comparison.png" width="800">
 
-**Figure 3.** `q1_top30_company_rank_comparison.png` — Top-30 entrants, exits, and rank shifts between the start and end snapshots.
-
-- **MU (Micron Technology, Inc.)** — Newcomer: rank `36` -> `12`
-- **PLTR (Palantir Technologies Inc.)** — Newcomer: rank `64` -> `18`
-- **CRWD (CrowdStrike Holdings, Inc.)** — Newcomer: rank `60` -> `23`
-- **AMAT (Applied Materials, Inc.)** — Newcomer: rank `34` -> `25`
-- **LRCX (Lam Research Corporation)** — Newcomer: rank `47` -> `28`
-- **GILD (Gilead Sciences, Inc.)** — Newcomer: rank `45` -> `29`
-- **TMUS (T-Mobile US, Inc.)** — Dropped Out: rank `24` -> `33`
-- **QCOM (QUALCOMM Incorporated)** — Dropped Out: rank `29` -> `34`
-- **PDD (PDD Holdings Inc.)** — Dropped Out: rank `21` -> `43`
-- **CMCSA (Comcast Corporation)** — Dropped Out: rank `25` -> `55`
-- **ADBE (Adobe Inc.)** — Dropped Out: rank `15` -> `65`
-- **INTU (Intuit Inc.)** — Dropped Out: rank `23` -> `67`
-
+**Figure 3.** Rank shifts for Top-30 firms between the initial and final periods.
 #### 6. Comparison with Prior Research and Baseline
 Consistent with Chan et al. (2003), leadership is far from random: 22 of 30 firms remain in the Top-30, and observed mean absolute rank mobility (14.18) is less than half of the 1,000-shuffle baseline (33.05, empirical p = 0.0000). The stronger persistence relative to broad multi-decade samples reflects the shorter 3-year window and mega-cap concentration.
 
@@ -250,15 +230,9 @@ Source folder: `question 1-4/q2/` (processed CSV outputs and summary tables gene
 
 #### 5. Results and Figure Interpretation
 <img src="../question 1-4/q2/figures/q2_monthly_dispersion.png" width="800">
-**Figure 4.** `q2_monthly_dispersion.png` — Common Question 2: Cross-Sector Return Dispersion and Driving Sectors.
-
-* Monthly cross-sector return dispersion over time.
-
+**Figure 4.** Monthly cross-sector return dispersion over time.
 <img src="../question 1-4/q2/figures/q2_sector_cum_returns.png" width="800">
-**Figure 5.** `q2_sector_cum_returns.png` — Common Question 2: Cross-Sector Return Dispersion and Driving Sectors.
-
-* Cumulative sector return trajectories led by Health Care.
-
+**Figure 5.** Cumulative sector return trajectories led by Health Care.
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
 # Question 2 (Common 2) — 7-Step Analysis (NASDAQ Common Stocks)
@@ -341,15 +315,9 @@ Source folder: `question 1-4/q3/` (processed CSV outputs and summary tables gene
 
 #### 5. Results and Figure Interpretation
 <img src="../question 1-4/q3/figures/q3_corr_heatmap.png" width="800">
-**Figure 6.** `q3_corr_heatmap.png` — Common Question 3: Sector Co-Movement and Forbes-Rigobon Adjustment.
-
-* Pairwise cross-sector correlation heatmap.
-
+**Figure 6.** Pairwise cross-sector correlation heatmap.
 <img src="../question 1-4/q3/figures/q3_rolling_sector_corr.png" width="800">
-**Figure 7.** `q3_rolling_sector_corr.png` — Common Question 3: Sector Co-Movement and Forbes-Rigobon Adjustment.
-
-* Rolling sector correlations isolating co-movement during sharp declines.
-
+**Figure 7.** Rolling sector correlations isolating co-movement during sharp declines.
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
 # Question 3 (Common 3) — 7-Step Analysis (NASDAQ Common Stocks)
@@ -425,15 +393,9 @@ Source folder: `question 1-4/q4/` (processed CSV outputs and summary tables gene
 
 #### 5. Results and Figure Interpretation
 <img src="../question 1-4/q4/figures/q4_post10d_car_by_sector.png" width="800">
-**Figure 8.** `q4_post10d_car_by_sector.png` — Common Question 4: Volume Surges and Post-Spike Return Behavior.
-
-* Post-surge 10-day cumulative abnormal returns across sectors.
-
+**Figure 8.** Post-surge 10-day cumulative abnormal returns across sectors.
 <img src="../question 1-4/q4/figures/q4_volume_spike_car.png" width="800">
-**Figure 9.** `q4_volume_spike_car.png` — Common Question 4: Volume Surges and Post-Spike Return Behavior.
-
-* Post-spike return paths under (k, c) volume-surge thresholds.
-
+**Figure 9.** Post-spike return paths under (k, c) volume-surge thresholds.
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
 # Question 4 (Common 4) — 7-Step Analysis (NASDAQ Common Stocks)
@@ -511,15 +473,9 @@ Source folder: `question 5-6/q5/` (processed CSV outputs and summary tables gene
 
 #### 5. Results and Figure Interpretation
 <img src="../question 5-6/q5/figures/q5_industry_returns.png" width="800">
-**Figure 10.** `q5_industry_returns.png` — Financial Question 1: Operating Margin and Long-Run Returns in Health Care.
-
-* Three-year return differences across Health Care sub-industries.
-
+**Figure 10.** Three-year return differences across Health Care sub-industries.
 <img src="../question 5-6/q5/figures/q5_opm_vs_ret3y_scatter.png" width="800">
-**Figure 11.** `q5_opm_vs_ret3y_scatter.png` — Financial Question 1: Operating Margin and Long-Run Returns in Health Care.
-
-* Scatter plot of operating margin (OPM) versus 3-year returns.
-
+**Figure 11.** Scatter plot of operating margin (OPM) versus 3-year returns.
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
 # Question 5 (Financial 1) — 7-Step Analysis: Operating Margin and Returns
@@ -595,15 +551,9 @@ Source folder: `question 5-6/q6/` (processed CSV outputs and summary tables gene
 
 #### 5. Results and Figure Interpretation
 <img src="../question 5-6/q6/figures/q6_pead_beat_vs_miss.png" width="800">
-**Figure 12.** `q6_pead_beat_vs_miss.png` — Financial Question 2: Post-Earnings Announcement Drift (PEAD) in Health Care.
-
-* Post-earnings [-5, +20] CAR trajectories for Beat versus Miss Health Care cohorts.
-
+**Figure 12.** Post-earnings [-5, +20] CAR trajectories for Beat versus Miss Health Care cohorts.
 <img src="../question 5-6/q6/figures/q6_pead_spread_gap.png" width="800">
-**Figure 13.** `q6_pead_spread_gap.png` — Financial Question 2: Post-Earnings Announcement Drift (PEAD) in Health Care.
-
-* Beat-minus-Miss abnormal return spread across post-announcement horizons.
-
+**Figure 13.** Beat-minus-Miss abnormal return spread across post-announcement horizons.
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
 # Question 6 (Financial 2) — 7-Step Analysis: Reaction Time After Earnings
@@ -685,15 +635,9 @@ Source folder: `question_7/` (processed CSV outputs and summary tables generated
 
 #### 5. Results and Figure Interpretation
 <img src="../question_7/figures/q7_error_boxplot_by_industry.png" width="800">
-**Figure 14.** `q7_error_boxplot_by_industry.png` — Financial Question 3: Analyst EPS Forecast Errors and Optimism Bias.
-
-* Distribution and medians of EPS forecast errors and optimism bias by industry.
-
+**Figure 14.** Distribution and medians of EPS forecast errors and optimism bias by industry.
 <img src="../question_7/figures/q7_error_distribution_comparison.png" width="800">
-**Figure 15.** `q7_error_distribution_comparison.png` — Financial Question 3: Analyst EPS Forecast Errors and Optimism Bias.
-
-* Comparison of raw versus trimmed EPS forecast error distributions.
-
+**Figure 15.** Comparison of raw versus trimmed EPS forecast error distributions.
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
 # Question 7 (Financial 3) — 7-Step Analysis: Analyst EPS Estimate Errors
@@ -787,15 +731,9 @@ Source folder: `question_8/` (processed CSV outputs and summary tables generated
 
 #### 5. Results and Figure Interpretation
 <img src="../question_8/figures/q8_industry_debt_vs_vol_scatter.png" width="800">
-**Figure 16.** `q8_industry_debt_vs_vol_scatter.png` — Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility.
-
-* Health Care leverage versus return volatility across sub-industries.
-
+**Figure 16.** Health Care leverage versus return volatility across sub-industries.
 <img src="../question_8/figures/q8_volatility_by_debt_third.png" width="800">
-**Figure 17.** `q8_volatility_by_debt_third.png` — Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility.
-
-* Ordinary-day versus stress-day volatility stratified by debt terciles.
-
+**Figure 17.** Ordinary-day versus stress-day volatility stratified by debt terciles.
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
 # Question 8 (Financial 4) — 7-Step Analysis: Debt Ratio and Volatility
@@ -888,15 +826,9 @@ Source folder: `question_9/` (processed CSV outputs and summary tables generated
 
 #### 5. Results and Figure Interpretation
 <img src="../question_9/figures/q9_low_pbr_share_by_industry.png" width="800">
-**Figure 18.** `q9_low_pbr_share_by_industry.png` — Financial Question 5: Low-PBR Cohort Recovery and ROE Stratification.
-
-* Share of 0 < PBR < 1 firms across industries.
-
+**Figure 18.** Share of 0 < PBR < 1 firms across industries.
 <img src="../question_9/figures/q9_recovery_status.png" width="800">
-**Figure 19.** `q9_recovery_status.png` — Financial Question 5: Low-PBR Cohort Recovery and ROE Stratification.
-
-* Recovery, persistent low-PBR, and delisting outcomes for initial low-PBR cohorts.
-
+**Figure 19.** Recovery, persistent low-PBR, and delisting outcomes for initial low-PBR cohorts.
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
 # Question 9 (Financial 5) — 7-Step Analysis: PBR Below 1
