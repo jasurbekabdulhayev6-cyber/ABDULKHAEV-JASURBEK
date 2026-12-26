@@ -123,7 +123,7 @@ Source folder: `question 1-4/q1/` (processed CSV outputs and summary tables gene
 #### 5. Results and Figure Interpretation
 <img src="../question 1-4/q1/figures/q1_firm_count_by_sector.png" width="800">
 **Figure (Common 1 (Q1).1).** `q1_firm_count_by_sector.png` — Common Question 1: Market-Cap Rank Persistence and Sector Mobility.
-* Note: SPCX and SKHY are treated as 2026 new listings rather than Dec 2023 Top-30 survivors.
+* Top-30 ro'yxatidagi kompaniyalarning sektorlar bo'yicha sonini ko'rsatadi (SPCX va SKHY 2026-yilgi yangi listing sifatida olingan).
 
 * 
 
@@ -598,12 +598,12 @@ Source folder: `question 5-6/q6/` (processed CSV outputs and summary tables gene
 <img src="../question 5-6/q6/figures/q6_pead_beat_vs_miss.png" width="800">
 **Figure (Financial 2 (Q6).1).** `q6_pead_beat_vs_miss.png` — Financial Question 2: Post-Earnings Announcement Drift (PEAD) in Health Care.
 
-* This event-study chart anchors trading time at day 0 (the volume surge or earnings announcement date t*). The trajectory after day 0 traces cumulative raw or abnormal returns (CAR) over the evaluation window; compare positive (Beat/surge) vs. negative (Miss/baseline) curves relative to the zero reference line.
+* Hisobotdan keyin Beat va Miss guruhlarining [-5, +20] kunlik CAR traektoriyasini solishtiradi.
 
 <img src="../question 5-6/q6/figures/q6_pead_spread_gap.png" width="800">
 **Figure (Financial 2 (Q6).2).** `q6_pead_spread_gap.png` — Financial Question 2: Post-Earnings Announcement Drift (PEAD) in Health Care.
 
-* This event-study chart anchors trading time at day 0 (the volume surge or earnings announcement date t*). The trajectory after day 0 traces cumulative raw or abnormal returns (CAR) over the evaluation window; compare positive (Beat/surge) vs. negative (Miss/baseline) curves relative to the zero reference line.
+* Beat minus Miss farqining (spread) e'lon ufqlarida qanday o'zgarishini ko'rsatadi.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -688,12 +688,12 @@ Source folder: `question_7/` (processed CSV outputs and summary tables generated
 <img src="../question_7/figures/q7_error_boxplot_by_industry.png" width="800">
 **Figure (Financial 3 (Q7).1).** `q7_error_boxplot_by_industry.png` — Financial Question 3: Analyst EPS Forecast Errors and Optimism Bias.
 
-* This chart tracks cross-sector return dispersion. The center line or median captures the typical sector outcome, while the outer band/quartiles measure the spread separating leading sectors (such as Technology) from laggards (such as Industrials). Wider vertical spans indicate regimes where sector allocation mattered more than broad market exposure.
+* Tarmoqlar bo'yicha EPS prognoz xatolari va optimizm og'ishining median hamda yoyilishini ko'rsatadi.
 
 <img src="../question_7/figures/q7_error_distribution_comparison.png" width="800">
 **Figure (Financial 3 (Q7).2).** `q7_error_distribution_comparison.png` — Financial Question 3: Analyst EPS Forecast Errors and Optimism Bias.
 
-* This profitability figure contrasts operating margin levels across Health Care sub-industries with subsequent 3-year return outcomes. Because pre-revenue biotech firms can produce extreme ratios, focus on the winsorized distribution and sub-industry medians.
+* Xom va trimlangan EPS xatolari taqsimotini solishtirib, ekstremal qiymatlar ta'sirini ko'rsatadi.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -790,12 +790,12 @@ Source folder: `question_8/` (processed CSV outputs and summary tables generated
 <img src="../question_8/figures/q8_industry_debt_vs_vol_scatter.png" width="800">
 **Figure (Financial 4 (Q8).1).** `q8_industry_debt_vs_vol_scatter.png` — Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility.
 
-* Health Care leverage versus return volatility across sub-industries (AssetTurnover summary: n=881, mean=0.3385).
+* Qarz yuklamasi va qaytish volatilligi o'rtasidagi bog'liqlikni tarmoqlar bo'yicha chizadi.
 
 <img src="../question_8/figures/q8_volatility_by_debt_third.png" width="800">
 **Figure (Financial 4 (Q8).2).** `q8_volatility_by_debt_third.png` — Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility.
 
-* Stress-day and ordinary return volatility stratified by debt terciles in Health Care.
+* Qarz uchliklari bo'yicha oddiy va stress kunlaridagi volatillikni solishtiradi.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -891,12 +891,12 @@ Source folder: `question_9/` (processed CSV outputs and summary tables generated
 <img src="../question_9/figures/q9_low_pbr_share_by_industry.png" width="800">
 **Figure (Financial 5 (Q9).1).** `q9_low_pbr_share_by_industry.png` — Financial Question 5: Low-PBR Cohort Recovery and ROE Stratification.
 
-* This cohort figure breaks down firms starting at 0 < PBR < 1 into ending states: Recovered (PBR >= 1), Stayed Low, and Disappeared. Comparing bars or segments across ROE groups reveals whether profitability separates genuine recoveries from value traps.
+* 0 < PBR < 1 holatidagi kompaniyalar ulushini tarmoqlar bo'yicha ko'rsatadi.
 
 <img src="../question_9/figures/q9_recovery_status.png" width="800">
 **Figure (Financial 5 (Q9).2).** `q9_recovery_status.png` — Financial Question 5: Low-PBR Cohort Recovery and ROE Stratification.
 
-* Cohort transition outcomes (recovered, stayed low, disappeared) for initial low-PBR Health Care firms.
+* Past PBR kohortining tiklanish, past qolish va chiqib ketish natijalarini ko'rsatadi.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
