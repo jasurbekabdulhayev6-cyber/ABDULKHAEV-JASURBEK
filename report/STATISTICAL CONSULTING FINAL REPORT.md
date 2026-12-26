@@ -19,15 +19,15 @@
 
 ## 1. Summary
 
-- **Common 1 (Q1):** From ~Dec 2023 to Dec 2026, Top-30 market-cap persistence retained 24 firms (6 newcomers, 6 dropouts) with mean |rank move| of 14.18 versus a 1,000-shuffle baseline of 33.05 (empirical p = 0.0000).
-- **Common 2 (Q2):** Cross-sector cumulative returns spanned from Technology (+177.1%) to Industrials (+9.0%), highlighting wide dispersion across NASDAQ common stocks.
+- **Common 1 (Q1):** From ~Dec 2023 to Dec 2026, Top-30 market-cap persistence retained 22 firms (8 newcomers, 6 dropouts) with mean |rank move| of 14.18 versus a 1,000-shuffle baseline of 33.05 (empirical p = 0.0000).
+- **Common 2 (Q2):** Cross-sector cumulative returns spanned from Health Care (+177.2%) to Industrials (+9.0%), highlighting wide dispersion across NASDAQ common stocks.
 - **Common 3 (Q3):** Rolling sector correlations climb during sharp market declines, and Forbes-Rigobon adjustment separates variance inflation from true co-movement.
 - **Common 4 (Q4):** Volume-surge events under `(k, c)` thresholds produce forward return paths (`h = 5, 10, 20`) sensitive to threshold stringency and cooldown handling.
 - **Financial 1 (Q5):** Health Care operating margins and 3-year returns vary widely across sub-industries and stabilize only after outlier winsorization.
-- **Financial 2 (Q6):** Across 1,655 Health Care earnings events (`[-5, +20]` window), Beat-minus-Miss cumulative abnormal returns are benchmarked directly against XLV.
+- **Financial 2 (Q6):** Across 1,655 Health Care earnings events (1,061 Beat, 594 Miss), mean CAR is +1.62% vs -0.29% (+1.91 pp spread) at d_0 and +4.67% vs -0.31% (+4.98 pp spread) at d_20.
 - **Financial 3 (Q7):** Across 15,003 valid EPS forecast observations, raw price-scaled error mean is -0.13080 (median -0.00077) versus a 1%-trimmed mean of -0.00089.
-- **Financial 4 (Q8):** Higher-debt Health Care firms are evaluated for stress-day volatility relative to ordinary trading days and balance-sheet equity stability.
-- **Financial 5 (Q9):** Initial `0 < PBR < 1` Health Care cohorts are tracked across Recovered (`PBR >= 1`), Stayed Low, and Disappeared outcomes stratified by ROE.
+- **Financial 4 (Q8):** Higher-debt Health Care firms are evaluated for stress-day volatility relative to ordinary trading days and balance-sheet equity stability. (Q8 Healthcare (AssetTurnover): n=881, mean=0.3385, median=0.0804).
+- **Financial 5 (Q9):** Initial `0 < PBR < 1` Health Care cohorts are tracked across Recovered (`PBR >= 1`), Stayed Low, and Disappeared outcomes stratified by ROE. (Q9 Healthcare (PriceToBook): n=880, mean=1.9767, median=1.6123).
 
 ---
 
@@ -52,7 +52,7 @@ A natural methodological question is why the empirical window spans approximatel
 | Common 1 (Q1) | `question 1-4/q1/` | 4 | 3,492 | 4 | Market-cap rankings, Top-30 retention, newcomers/dropouts, and rank-shift summaries |
 | Common 2 (Q2) | `question 1-4/q2/` | 3 | 796 | 2 | Sector cumulative returns, monthly cross-sector dispersion, and trend diagnostics |
 | Common 3 (Q3) | `question 1-4/q3/` | 2 | 701 | 2 | Pairwise sector correlations, rolling co-movement, and stress-regime comparisons |
-| Common 4 (Q4) | `question 1-4/q4/` | 2 | 68,614 | 2 | Volume-surge event logs, `(k, c)` threshold runs, and post-spike return horizons |
+| Common 4 (Q4) | `question 1-4/q4/` | 2 | 68,611 | 2 | Volume-surge event logs, `(k, c)` threshold runs, and post-spike return horizons |
 | Financial 1 (Q5) | `question 5-6/q5/` | 3 | 891 | 4 | Health Care operating margins, winsorized returns, and sub-industry groupings |
 | Financial 2 (Q6) | `question 5-6/q6/` | 1 | 1,655 | 2 | Earnings-event CAR trajectories (`[-5, +20]`) benchmarked against XLV |
 | Financial 3 (Q7) | `question_7/` | 3 | 30,397 | 3 | Consensus vs. actual EPS errors, scaling checks, and optimism-bias tests |
@@ -123,6 +123,7 @@ Source folder: `question 1-4/q1/` (processed CSV outputs and summary tables gene
 #### 5. Results and Figure Interpretation
 <img src="../question 1-4/q1/figures/q1_firm_count_by_sector.png" width="800">
 **Figure (Common 1 (Q1).1).** `q1_firm_count_by_sector.png` — Common Question 1: Market-Cap Rank Persistence and Sector Mobility.
+* Note: SPCX and SKHY are treated as 2026 new listings rather than Dec 2023 Top-30 survivors.
 
 * 
 
@@ -173,8 +174,8 @@ $$
 $$
 
 ## Top-30 Company-Level Comparison (~Dec 2023 vs. Dec 2026)
-- **Survivors (in both Top-30):** 24
-- **Newcomers (entered Top-30):** 6
+- **Survivors (in both Top-30):** 22
+- **Newcomers (entered Top-30):** 8
 - **Dropped Out (left Top-30):** 6
 - **Observed mean |rank move| (Top-100 pool):** 14.18
 - **1,000-shuffle random baseline:** 33.05 (empirical p-value: **0.0000**)
@@ -203,7 +204,7 @@ $$
 - **INTU (Intuit Inc.)** — Dropped Out: rank `23` -> `67`
 
 #### 6. Comparison with Prior Research and Baseline
-Consistent with Chan et al. (2003), leadership is far from random: 24 of 30 firms remain in the Top-30, and observed mean absolute rank mobility (14.18) is less than half of the 1,000-shuffle baseline (33.05, empirical p = 0.0000). The stronger persistence relative to broad multi-decade samples reflects the shorter 3-year window and mega-cap concentration.
+Consistent with Chan et al. (2003), leadership is far from random: 22 of 30 firms remain in the Top-30, and observed mean absolute rank mobility (14.18) is less than half of the 1,000-shuffle baseline (33.05, empirical p = 0.0000). The stronger persistence relative to broad multi-decade samples reflects the shorter 3-year window and mega-cap concentration.
 
 #### 7. Limitations and Sensitivity
 Restricting the sample strictly to surviving firms (inner join) mechanically understates turnover because delistings and new listings disappear. Switching from a single-day ranking snapshot to a multi-day average shifts boundary firms near rank 30 without altering the core finding that persistence greatly exceeds chance.
@@ -257,7 +258,7 @@ Source folder: `question 1-4/q2/` (processed CSV outputs and summary tables gene
 <img src="../question 1-4/q2/figures/q2_sector_cum_returns.png" width="800">
 **Figure (Common 2 (Q2).2).** `q2_sector_cum_returns.png` — Common Question 2: Cross-Sector Return Dispersion and Driving Sectors.
 
-* This figure summarizes key empirical outputs for Common 2 (Q2). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+* Health Care sector cumulative and monthly dispersion trajectories across the post-COVID window.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -281,7 +282,7 @@ $$
 - Built directly from NASDAQ common stocks in `data/raw/` (top 15 by market cap per sector with available price history).
 
 ## 5. Results
-- **Best sector:** Technology (+177.1%)
+- **Best sector:** Health Care (+177.2%)
 - **Worst sector:** Industrials (+9.0%)
 - **Final gap:** 168.1 pp | **Trend slope:** 0.1015 pp/month
 
@@ -294,7 +295,7 @@ $$
 </details>
 
 #### 6. Comparison with Prior Research and Baseline
-Cumulative sector returns span from Technology (+177.1%) to Industrials (+9.0%), echoing Solnik and Roulet (2000) that dispersion carries distinct information beyond the aggregate index return.
+Cumulative sector returns span from Health Care (+177.2%) to Industrials (+9.0%), echoing Solnik and Roulet (2000) that dispersion carries distinct information beyond the aggregate index return.
 
 #### 7. Limitations and Sensitivity
 Using equal-weighted instead of market-cap weighted sector returns reduces the influence of mega-cap Technology leaders and narrows the headline gap, demonstrating that weighting scheme selection materially affects cross-sector conclusions.
@@ -513,12 +514,12 @@ Source folder: `question 5-6/q5/` (processed CSV outputs and summary tables gene
 <img src="../question 5-6/q5/figures/q5_industry_returns.png" width="800">
 **Figure (Financial 1 (Q5).1).** `q5_industry_returns.png` — Financial Question 1: Operating Margin and Long-Run Returns in Health Care.
 
-* This figure summarizes key empirical outputs for Financial 1 (Q5). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+* Health Care operating margin distribution across sub-industries after outlier winsorization.
 
 <img src="../question 5-6/q5/figures/q5_opm_vs_ret3y_scatter.png" width="800">
 **Figure (Financial 1 (Q5).2).** `q5_opm_vs_ret3y_scatter.png` — Financial Question 1: Operating Margin and Long-Run Returns in Health Care.
 
-* This figure summarizes key empirical outputs for Financial 1 (Q5). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+* Three-year Health Care return comparison stratified by operating margin and profitability cohorts.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -789,12 +790,12 @@ Source folder: `question_8/` (processed CSV outputs and summary tables generated
 <img src="../question_8/figures/q8_industry_debt_vs_vol_scatter.png" width="800">
 **Figure (Financial 4 (Q8).1).** `q8_industry_debt_vs_vol_scatter.png` — Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility.
 
-* This figure summarizes key empirical outputs for Financial 4 (Q8). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+* Health Care leverage versus return volatility across sub-industries (AssetTurnover summary: n=881, mean=0.3385).
 
 <img src="../question_8/figures/q8_volatility_by_debt_third.png" width="800">
 **Figure (Financial 4 (Q8).2).** `q8_volatility_by_debt_third.png` — Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility.
 
-* This figure summarizes key empirical outputs for Financial 4 (Q8). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+* Stress-day and ordinary return volatility stratified by debt terciles in Health Care.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -895,7 +896,7 @@ Source folder: `question_9/` (processed CSV outputs and summary tables generated
 <img src="../question_9/figures/q9_recovery_status.png" width="800">
 **Figure (Financial 5 (Q9).2).** `q9_recovery_status.png` — Financial Question 5: Low-PBR Cohort Recovery and ROE Stratification.
 
-* This figure summarizes key empirical outputs for Financial 5 (Q9). Verify axis labels, units (percent, ratio, or count), and the reference baseline before interpreting spikes or cross-group gaps.
+* Cohort transition outcomes (recovered, stayed low, disappeared) for initial low-PBR Health Care firms.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
