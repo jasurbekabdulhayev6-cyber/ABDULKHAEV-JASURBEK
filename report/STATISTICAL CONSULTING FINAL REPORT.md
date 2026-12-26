@@ -123,14 +123,14 @@ Source folder: `question 1-4/q1/` (processed CSV outputs and summary tables gene
 #### 5. Results and Figure Interpretation
 <img src="../question 1-4/q1/figures/q1_firm_count_by_sector.png" width="800">
 **Figure (Common 1 (Q1).1).** `q1_firm_count_by_sector.png` — Common Question 1: Market-Cap Rank Persistence and Sector Mobility.
-* Top-30 ro'yxatidagi kompaniyalarning sektorlar bo'yicha sonini ko'rsatadi (SPCX va SKHY 2026-yilgi yangi listing sifatida olingan).
+* Counts of Top-30 firms by sector (SPCX and SKHY treated as 2026 new listings).
 
 * 
 
 <img src="../question 1-4/q1/figures/q1_rank_move_by_sector.png" width="800">
 **Figure (Common 1 (Q1).2).** `q1_rank_move_by_sector.png` — Common Question 1: Market-Cap Rank Persistence and Sector Mobility.
 
-* This figure visualizes market-cap rank stability. The horizontal/vertical positions compare start (~Dec 2023) and end (Dec 2026) rankings; firms remaining inside the Top-30 cluster near the diagonal/survivor block (24 firms), while newcomers (6) and dropouts (6) mark structural turnover. Read the gap against the 1,000-shuffle random baseline (33.05 vs. observed 14.18).
+* Comparison of market-cap rank-movement magnitudes across sectors.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -253,12 +253,12 @@ Source folder: `question 1-4/q2/` (processed CSV outputs and summary tables gene
 <img src="../question 1-4/q2/figures/q2_monthly_dispersion.png" width="800">
 **Figure (Common 2 (Q2).1).** `q2_monthly_dispersion.png` — Common Question 2: Cross-Sector Return Dispersion and Driving Sectors.
 
-* This chart tracks cross-sector return dispersion. The center line or median captures the typical sector outcome, while the outer band/quartiles measure the spread separating leading sectors (such as Technology) from laggards (such as Industrials). Wider vertical spans indicate regimes where sector allocation mattered more than broad market exposure.
+* Monthly cross-sector return dispersion over time.
 
 <img src="../question 1-4/q2/figures/q2_sector_cum_returns.png" width="800">
 **Figure (Common 2 (Q2).2).** `q2_sector_cum_returns.png` — Common Question 2: Cross-Sector Return Dispersion and Driving Sectors.
 
-* Health Care sector cumulative and monthly dispersion trajectories across the post-COVID window.
+* Cumulative sector return trajectories led by Health Care.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -344,12 +344,12 @@ Source folder: `question 1-4/q3/` (processed CSV outputs and summary tables gene
 <img src="../question 1-4/q3/figures/q3_corr_heatmap.png" width="800">
 **Figure (Common 3 (Q3).1).** `q3_corr_heatmap.png` — Common Question 3: Sector Co-Movement and Forbes-Rigobon Adjustment.
 
-* This rolling correlation plot shows how tightly sectors move together over time. Elevated segments coincide with volatile market regimes; always verify whether a flat elevated plateau lasts exactly one window length (a single-day shock artifact) and compare raw correlation against the Forbes-Rigobon variance-adjusted reference.
+* Pairwise cross-sector correlation heatmap.
 
 <img src="../question 1-4/q3/figures/q3_rolling_sector_corr.png" width="800">
 **Figure (Common 3 (Q3).2).** `q3_rolling_sector_corr.png` — Common Question 3: Sector Co-Movement and Forbes-Rigobon Adjustment.
 
-* This rolling correlation plot shows how tightly sectors move together over time. Elevated segments coincide with volatile market regimes; always verify whether a flat elevated plateau lasts exactly one window length (a single-day shock artifact) and compare raw correlation against the Forbes-Rigobon variance-adjusted reference.
+* Rolling sector correlations isolating co-movement during sharp declines.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -428,12 +428,12 @@ Source folder: `question 1-4/q4/` (processed CSV outputs and summary tables gene
 <img src="../question 1-4/q4/figures/q4_post10d_car_by_sector.png" width="800">
 **Figure (Common 4 (Q4).1).** `q4_post10d_car_by_sector.png` — Common Question 4: Volume Surges and Post-Spike Return Behavior.
 
-* This event-study chart anchors trading time at day 0 (the volume surge or earnings announcement date t*). The trajectory after day 0 traces cumulative raw or abnormal returns (CAR) over the evaluation window; compare positive (Beat/surge) vs. negative (Miss/baseline) curves relative to the zero reference line.
+* Post-surge 10-day cumulative abnormal returns across sectors.
 
 <img src="../question 1-4/q4/figures/q4_volume_spike_car.png" width="800">
 **Figure (Common 4 (Q4).2).** `q4_volume_spike_car.png` — Common Question 4: Volume Surges and Post-Spike Return Behavior.
 
-* This event-study chart anchors trading time at day 0 (the volume surge or earnings announcement date t*). The trajectory after day 0 traces cumulative raw or abnormal returns (CAR) over the evaluation window; compare positive (Beat/surge) vs. negative (Miss/baseline) curves relative to the zero reference line.
+* Post-spike return paths under (k, c) volume-surge thresholds.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -514,12 +514,12 @@ Source folder: `question 5-6/q5/` (processed CSV outputs and summary tables gene
 <img src="../question 5-6/q5/figures/q5_industry_returns.png" width="800">
 **Figure (Financial 1 (Q5).1).** `q5_industry_returns.png` — Financial Question 1: Operating Margin and Long-Run Returns in Health Care.
 
-* Health Care operating margin distribution across sub-industries after outlier winsorization.
+* Three-year return differences across Health Care sub-industries.
 
 <img src="../question 5-6/q5/figures/q5_opm_vs_ret3y_scatter.png" width="800">
 **Figure (Financial 1 (Q5).2).** `q5_opm_vs_ret3y_scatter.png` — Financial Question 1: Operating Margin and Long-Run Returns in Health Care.
 
-* Three-year Health Care return comparison stratified by operating margin and profitability cohorts.
+* Scatter plot of operating margin (OPM) versus 3-year returns.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -598,12 +598,12 @@ Source folder: `question 5-6/q6/` (processed CSV outputs and summary tables gene
 <img src="../question 5-6/q6/figures/q6_pead_beat_vs_miss.png" width="800">
 **Figure (Financial 2 (Q6).1).** `q6_pead_beat_vs_miss.png` — Financial Question 2: Post-Earnings Announcement Drift (PEAD) in Health Care.
 
-* Hisobotdan keyin Beat va Miss guruhlarining [-5, +20] kunlik CAR traektoriyasini solishtiradi.
+* Post-earnings [-5, +20] CAR trajectories for Beat versus Miss Health Care cohorts.
 
 <img src="../question 5-6/q6/figures/q6_pead_spread_gap.png" width="800">
 **Figure (Financial 2 (Q6).2).** `q6_pead_spread_gap.png` — Financial Question 2: Post-Earnings Announcement Drift (PEAD) in Health Care.
 
-* Beat minus Miss farqining (spread) e'lon ufqlarida qanday o'zgarishini ko'rsatadi.
+* Beat-minus-Miss abnormal return spread across post-announcement horizons.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -688,12 +688,12 @@ Source folder: `question_7/` (processed CSV outputs and summary tables generated
 <img src="../question_7/figures/q7_error_boxplot_by_industry.png" width="800">
 **Figure (Financial 3 (Q7).1).** `q7_error_boxplot_by_industry.png` — Financial Question 3: Analyst EPS Forecast Errors and Optimism Bias.
 
-* Tarmoqlar bo'yicha EPS prognoz xatolari va optimizm og'ishining median hamda yoyilishini ko'rsatadi.
+* Distribution and medians of EPS forecast errors and optimism bias by industry.
 
 <img src="../question_7/figures/q7_error_distribution_comparison.png" width="800">
 **Figure (Financial 3 (Q7).2).** `q7_error_distribution_comparison.png` — Financial Question 3: Analyst EPS Forecast Errors and Optimism Bias.
 
-* Xom va trimlangan EPS xatolari taqsimotini solishtirib, ekstremal qiymatlar ta'sirini ko'rsatadi.
+* Comparison of raw versus trimmed EPS forecast error distributions.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -790,12 +790,12 @@ Source folder: `question_8/` (processed CSV outputs and summary tables generated
 <img src="../question_8/figures/q8_industry_debt_vs_vol_scatter.png" width="800">
 **Figure (Financial 4 (Q8).1).** `q8_industry_debt_vs_vol_scatter.png` — Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility.
 
-* Qarz yuklamasi va qaytish volatilligi o'rtasidagi bog'liqlikni tarmoqlar bo'yicha chizadi.
+* Health Care leverage versus return volatility across sub-industries.
 
 <img src="../question_8/figures/q8_volatility_by_debt_third.png" width="800">
 **Figure (Financial 4 (Q8).2).** `q8_volatility_by_debt_third.png` — Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility.
 
-* Qarz uchliklari bo'yicha oddiy va stress kunlaridagi volatillikni solishtiradi.
+* Ordinary-day versus stress-day volatility stratified by debt terciles.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
@@ -891,12 +891,12 @@ Source folder: `question_9/` (processed CSV outputs and summary tables generated
 <img src="../question_9/figures/q9_low_pbr_share_by_industry.png" width="800">
 **Figure (Financial 5 (Q9).1).** `q9_low_pbr_share_by_industry.png` — Financial Question 5: Low-PBR Cohort Recovery and ROE Stratification.
 
-* 0 < PBR < 1 holatidagi kompaniyalar ulushini tarmoqlar bo'yicha ko'rsatadi.
+* Share of 0 < PBR < 1 firms across industries.
 
 <img src="../question_9/figures/q9_recovery_status.png" width="800">
 **Figure (Financial 5 (Q9).2).** `q9_recovery_status.png` — Financial Question 5: Low-PBR Cohort Recovery and ROE Stratification.
 
-* Past PBR kohortining tiklanish, past qolish va chiqib ketish natijalarini ko'rsatadi.
+* Recovery, persistent low-PBR, and delisting outcomes for initial low-PBR cohorts.
 
 <details><summary>Detailed Question Notes (from summary.md)</summary>
 
