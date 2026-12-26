@@ -24,10 +24,10 @@
 - **Common 3 (Q3):** Rolling sector correlations climb during sharp market declines, and Forbes-Rigobon adjustment separates variance inflation from true co-movement.
 - **Common 4 (Q4):** Volume-surge events under `(k, c)` thresholds produce forward return paths (`h = 5, 10, 20`) sensitive to threshold stringency and cooldown handling.
 - **Financial 1 (Q5):** Health Care operating margins and 3-year returns vary widely across sub-industries and stabilize only after outlier winsorization.
-- **Financial 2 (Q6):** Across 1,655 Health Care earnings events (1,061 Beat, 594 Miss), mean CAR is +1.62% vs -0.29% (+1.91 pp spread) at d_0 and +4.67% vs -0.31% (+4.98 pp spread) at d_20.
+- **Financial 2 (Q6):** Health Care PEAD ? n=1655 (1061 Beat, 594 Miss); d_0 +1.62% vs -0.29% (+1.91 pp), d_20 +4.67% vs -0.31% (+4.98 pp).
 - **Financial 3 (Q7):** Across 15,003 valid EPS forecast observations, raw price-scaled error mean is -0.13080 (median -0.00077) versus a 1%-trimmed mean of -0.00089.
-- **Financial 4 (Q8):** Higher-debt Health Care firms are evaluated for stress-day volatility relative to ordinary trading days and balance-sheet equity stability. (Q8 Healthcare (AssetTurnover): n=881, mean=0.3385, median=0.0804).
-- **Financial 5 (Q9):** Initial `0 < PBR < 1` Health Care cohorts are tracked across Recovered (`PBR >= 1`), Stayed Low, and Disappeared outcomes stratified by ROE. (Q9 Healthcare (PriceToBook): n=880, mean=1.9767, median=1.6123).
+- **Financial 4 (Q8):** Health Care leverage & stress volatility ? n=876 (col=sector); volatility mean=42.0051, med=0.9187; vol_sharp_drop mean=1.0857, med=0.9009.
+- **Financial 5 (Q9):** Health Care low-PBR & ROE recovery ? n=2 (col=None); mean_ret_3y mean=2.8186, med=2.8186; median_ret_3y mean=0.6858, med=0.6858.
 
 ---
 
