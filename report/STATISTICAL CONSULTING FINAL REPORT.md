@@ -122,13 +122,12 @@ Source folder: `question 1-4/q1/` (processed CSV outputs and summary tables gene
 
 #### 5. Results and Figure Interpretation
 <img src="../question 1-4/q1/figures/q1_firm_count_by_sector.png" width="800">
-**Figure (Common 1 (Q1).1).** `q1_firm_count_by_sector.png` — Common Question 1: Market-Cap Rank Persistence and Sector Mobility.
+**Figure 1.** `q1_firm_count_by_sector.png` — Common Question 1: Market-Cap Rank Persistence and Sector Mobility.
 * Counts of Top-30 firms by sector (SPCX and SKHY treated as 2026 new listings).
 
-* 
 
 <img src="../question 1-4/q1/figures/q1_rank_move_by_sector.png" width="800">
-**Figure (Common 1 (Q1).2).** `q1_rank_move_by_sector.png` — Common Question 1: Market-Cap Rank Persistence and Sector Mobility.
+**Figure 2.** `q1_rank_move_by_sector.png` — Common Question 1: Market-Cap Rank Persistence and Sector Mobility.
 
 * Comparison of market-cap rank-movement magnitudes across sectors.
 
@@ -188,7 +187,7 @@ $$
 
 <img src="../question 1-4/q1/figures/q1_top30_company_rank_comparison.png" width="800">
 
-**Figure:** `q1_top30_company_rank_comparison.png` — Top-30 entrants, exits, and rank shifts between the start and end snapshots.
+**Figure 3.** `q1_top30_company_rank_comparison.png` — Top-30 entrants, exits, and rank shifts between the start and end snapshots.
 
 - **MU (Micron Technology, Inc.)** — Newcomer: rank `36` -> `12`
 - **PLTR (Palantir Technologies Inc.)** — Newcomer: rank `64` -> `18`
@@ -251,12 +250,12 @@ Source folder: `question 1-4/q2/` (processed CSV outputs and summary tables gene
 
 #### 5. Results and Figure Interpretation
 <img src="../question 1-4/q2/figures/q2_monthly_dispersion.png" width="800">
-**Figure (Common 2 (Q2).1).** `q2_monthly_dispersion.png` — Common Question 2: Cross-Sector Return Dispersion and Driving Sectors.
+**Figure 4.** `q2_monthly_dispersion.png` — Common Question 2: Cross-Sector Return Dispersion and Driving Sectors.
 
 * Monthly cross-sector return dispersion over time.
 
 <img src="../question 1-4/q2/figures/q2_sector_cum_returns.png" width="800">
-**Figure (Common 2 (Q2).2).** `q2_sector_cum_returns.png` — Common Question 2: Cross-Sector Return Dispersion and Driving Sectors.
+**Figure 5.** `q2_sector_cum_returns.png` — Common Question 2: Cross-Sector Return Dispersion and Driving Sectors.
 
 * Cumulative sector return trajectories led by Health Care.
 
@@ -342,12 +341,12 @@ Source folder: `question 1-4/q3/` (processed CSV outputs and summary tables gene
 
 #### 5. Results and Figure Interpretation
 <img src="../question 1-4/q3/figures/q3_corr_heatmap.png" width="800">
-**Figure (Common 3 (Q3).1).** `q3_corr_heatmap.png` — Common Question 3: Sector Co-Movement and Forbes-Rigobon Adjustment.
+**Figure 6.** `q3_corr_heatmap.png` — Common Question 3: Sector Co-Movement and Forbes-Rigobon Adjustment.
 
 * Pairwise cross-sector correlation heatmap.
 
 <img src="../question 1-4/q3/figures/q3_rolling_sector_corr.png" width="800">
-**Figure (Common 3 (Q3).2).** `q3_rolling_sector_corr.png` — Common Question 3: Sector Co-Movement and Forbes-Rigobon Adjustment.
+**Figure 7.** `q3_rolling_sector_corr.png` — Common Question 3: Sector Co-Movement and Forbes-Rigobon Adjustment.
 
 * Rolling sector correlations isolating co-movement during sharp declines.
 
@@ -426,12 +425,12 @@ Source folder: `question 1-4/q4/` (processed CSV outputs and summary tables gene
 
 #### 5. Results and Figure Interpretation
 <img src="../question 1-4/q4/figures/q4_post10d_car_by_sector.png" width="800">
-**Figure (Common 4 (Q4).1).** `q4_post10d_car_by_sector.png` — Common Question 4: Volume Surges and Post-Spike Return Behavior.
+**Figure 8.** `q4_post10d_car_by_sector.png` — Common Question 4: Volume Surges and Post-Spike Return Behavior.
 
 * Post-surge 10-day cumulative abnormal returns across sectors.
 
 <img src="../question 1-4/q4/figures/q4_volume_spike_car.png" width="800">
-**Figure (Common 4 (Q4).2).** `q4_volume_spike_car.png` — Common Question 4: Volume Surges and Post-Spike Return Behavior.
+**Figure 9.** `q4_volume_spike_car.png` — Common Question 4: Volume Surges and Post-Spike Return Behavior.
 
 * Post-spike return paths under (k, c) volume-surge thresholds.
 
@@ -512,12 +511,12 @@ Source folder: `question 5-6/q5/` (processed CSV outputs and summary tables gene
 
 #### 5. Results and Figure Interpretation
 <img src="../question 5-6/q5/figures/q5_industry_returns.png" width="800">
-**Figure (Financial 1 (Q5).1).** `q5_industry_returns.png` — Financial Question 1: Operating Margin and Long-Run Returns in Health Care.
+**Figure 10.** `q5_industry_returns.png` — Financial Question 1: Operating Margin and Long-Run Returns in Health Care.
 
 * Three-year return differences across Health Care sub-industries.
 
 <img src="../question 5-6/q5/figures/q5_opm_vs_ret3y_scatter.png" width="800">
-**Figure (Financial 1 (Q5).2).** `q5_opm_vs_ret3y_scatter.png` — Financial Question 1: Operating Margin and Long-Run Returns in Health Care.
+**Figure 11.** `q5_opm_vs_ret3y_scatter.png` — Financial Question 1: Operating Margin and Long-Run Returns in Health Care.
 
 * Scatter plot of operating margin (OPM) versus 3-year returns.
 
@@ -596,12 +595,12 @@ Source folder: `question 5-6/q6/` (processed CSV outputs and summary tables gene
 
 #### 5. Results and Figure Interpretation
 <img src="../question 5-6/q6/figures/q6_pead_beat_vs_miss.png" width="800">
-**Figure (Financial 2 (Q6).1).** `q6_pead_beat_vs_miss.png` — Financial Question 2: Post-Earnings Announcement Drift (PEAD) in Health Care.
+**Figure 12.** `q6_pead_beat_vs_miss.png` — Financial Question 2: Post-Earnings Announcement Drift (PEAD) in Health Care.
 
 * Post-earnings [-5, +20] CAR trajectories for Beat versus Miss Health Care cohorts.
 
 <img src="../question 5-6/q6/figures/q6_pead_spread_gap.png" width="800">
-**Figure (Financial 2 (Q6).2).** `q6_pead_spread_gap.png` — Financial Question 2: Post-Earnings Announcement Drift (PEAD) in Health Care.
+**Figure 13.** `q6_pead_spread_gap.png` — Financial Question 2: Post-Earnings Announcement Drift (PEAD) in Health Care.
 
 * Beat-minus-Miss abnormal return spread across post-announcement horizons.
 
@@ -686,12 +685,12 @@ Source folder: `question_7/` (processed CSV outputs and summary tables generated
 
 #### 5. Results and Figure Interpretation
 <img src="../question_7/figures/q7_error_boxplot_by_industry.png" width="800">
-**Figure (Financial 3 (Q7).1).** `q7_error_boxplot_by_industry.png` — Financial Question 3: Analyst EPS Forecast Errors and Optimism Bias.
+**Figure 14.** `q7_error_boxplot_by_industry.png` — Financial Question 3: Analyst EPS Forecast Errors and Optimism Bias.
 
 * Distribution and medians of EPS forecast errors and optimism bias by industry.
 
 <img src="../question_7/figures/q7_error_distribution_comparison.png" width="800">
-**Figure (Financial 3 (Q7).2).** `q7_error_distribution_comparison.png` — Financial Question 3: Analyst EPS Forecast Errors and Optimism Bias.
+**Figure 15.** `q7_error_distribution_comparison.png` — Financial Question 3: Analyst EPS Forecast Errors and Optimism Bias.
 
 * Comparison of raw versus trimmed EPS forecast error distributions.
 
@@ -788,12 +787,12 @@ Source folder: `question_8/` (processed CSV outputs and summary tables generated
 
 #### 5. Results and Figure Interpretation
 <img src="../question_8/figures/q8_industry_debt_vs_vol_scatter.png" width="800">
-**Figure (Financial 4 (Q8).1).** `q8_industry_debt_vs_vol_scatter.png` — Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility.
+**Figure 16.** `q8_industry_debt_vs_vol_scatter.png` — Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility.
 
 * Health Care leverage versus return volatility across sub-industries.
 
 <img src="../question_8/figures/q8_volatility_by_debt_third.png" width="800">
-**Figure (Financial 4 (Q8).2).** `q8_volatility_by_debt_third.png` — Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility.
+**Figure 17.** `q8_volatility_by_debt_third.png` — Financial Question 4: Leverage (Debt Ratio) and Stress-Day Volatility.
 
 * Ordinary-day versus stress-day volatility stratified by debt terciles.
 
@@ -889,12 +888,12 @@ Source folder: `question_9/` (processed CSV outputs and summary tables generated
 
 #### 5. Results and Figure Interpretation
 <img src="../question_9/figures/q9_low_pbr_share_by_industry.png" width="800">
-**Figure (Financial 5 (Q9).1).** `q9_low_pbr_share_by_industry.png` — Financial Question 5: Low-PBR Cohort Recovery and ROE Stratification.
+**Figure 18.** `q9_low_pbr_share_by_industry.png` — Financial Question 5: Low-PBR Cohort Recovery and ROE Stratification.
 
 * Share of 0 < PBR < 1 firms across industries.
 
 <img src="../question_9/figures/q9_recovery_status.png" width="800">
-**Figure (Financial 5 (Q9).2).** `q9_recovery_status.png` — Financial Question 5: Low-PBR Cohort Recovery and ROE Stratification.
+**Figure 19.** `q9_recovery_status.png` — Financial Question 5: Low-PBR Cohort Recovery and ROE Stratification.
 
 * Recovery, persistent low-PBR, and delisting outcomes for initial low-PBR cohorts.
 
