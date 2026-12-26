@@ -6,15 +6,17 @@ Final project for statistical consultation on NASDAQ common stocks and the Healt
 - AI Use Log: [docs/ai_log.md](docs/ai_log.md)
 
 ## One-Sentence Conclusions (Questions 1-9)
-1. Common 1: Retained 24 of 30 firms (6 newcomers, 6 dropouts) with mean rank move 14.18 vs. 33.05 shuffle baseline (p = 0.0000).
-2. Common 2: Cumulative sector returns ranged from Technology (+177.1%) to Industrials (+9.0%).
-3. Common 3: Rolling correlations rose on sharp-decline days; Forbes-Rigobon adjustment separates volatility inflation from co-movement.
-4. Common 4: Post-surge returns across h = 5, 10, 20 depend on (k, c) thresholds and cooldown rules.
-5. Financial 1: 3-year Health Care returns rose from Low OPM (+0.1%, n=294) to Mid OPM (+45.7%, n=420) and High OPM (+109.8%, n=166).
-6. Financial 2: Evaluated 1,655 earnings events over [-5, +20] trading days relative to XLV.
-7. Financial 3: Raw e_price_scaled mean was -0.13080 (median -0.00077), 1%-trimmed mean -0.00089.
-8. Financial 4: Leverage and volatility showed Spearman rho = -0.0703 (p = 0.0539).
-9. Financial 5: Low-PBR Health Care cohorts split by ROE separate recoveries (PBR >= 1) from persistent low-PBR and delisted firms.
+
+1. Common 1: Retained 22 of 30 firms (8 newcomers, 6 dropouts after treating SPCX and SKHY as 2026 new listings) with mean |rank move| 14.18 vs. 33.05 shuffle baseline (p = 0.0000); sources: `data/processed/common1_top30_snapshot.csv`, `data/processed/common1_market_cap_panel.csv`, `reports/common1/data/common1_top30_newcomers.csv`.
+2. Common 2: Health Care sector led with +177.2% cumulative return (vs. +9.0% Industrials) and 68,611 volume spikes; sources: `reports/common2/data/common2_sector_summary.csv`, `report/STATISTICAL CONSULTING FINAL REPORT.md`.
+3. Common 3: Rolling Health Care / cross-sector correlations rose on sharp-decline days; Forbes-Rigobon adjustment separates volatility inflation from true co-movement; source: `question 1-4/data/q3_pairwise_corr.csv`.
+4. Common 4: Post-surge returns across h = 5, 10, 20 depend on (k, c) thresholds and cooldown rules (68,611 spike log reference); sources: `question 1-4/data/q4_volume_spike_events.csv`, `report/STATISTICAL CONSULTING FINAL REPORT.md`.
+5. Financial 1: 3-year Health Care returns rose from Low OPM (+0.1%, n=294) to Mid OPM (+45.7%, n=420) and High OPM (+109.8%, n=166); sources: `question 5-6/data/q5_hc_raw.csv`, `question 5-6/data/q5_opm_tertiles_summary.csv`.
+6. Financial 2: Evaluated 1,655 Health Care earnings events (1,061 Beat, 594 Miss) over [-5, +20] days; mean CAR at d_0 is +1.62% vs -0.29% (+1.91 pp) and at d_20 is +4.67% vs -0.31% (+4.98 pp); source: `question 5-6/q6/data/q6_pead_event_cars.csv`.
+7. Financial 3: Raw e_price_scaled mean was -0.13080 (median -0.00077), 1%-trimmed mean -0.00089; source: `report/STATISTICAL CONSULTING FINAL REPORT.md`.
+8. Financial 4: Health Care AssetTurnover summary shows n=881, mean=0.3385, median=0.0804 (prior report note: Spearman rho = -0.0703, p = 0.0539); sources: GitHub `question 8/output/question8_results.csv`, `report/STATISTICAL CONSULTING FINAL REPORT.md`.
+9. Financial 5: Health Care PriceToBook summary shows n=880, mean=1.9767, median=1.6123; low-PBR cohorts split by ROE separate recoveries (PBR >= 1) from persistent low-PBR and delisted firms; sources: GitHub `question 9/output/question9_results.csv`, `report/STATISTICAL CONSULTING FINAL REPORT.md`.
+
 
 ## How to Run
 1. pip install -r requirements.txt
